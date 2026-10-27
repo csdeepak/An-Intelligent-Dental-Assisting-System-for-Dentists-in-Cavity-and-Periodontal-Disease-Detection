@@ -688,9 +688,11 @@ range.
 
 \subsection{Statistical analysis}
 All confidence intervals are 95\,\% percentile intervals from a \textbf{cluster
-bootstrap resampled over images}, 10{,}000 resamples, seed 42. Differences
-between two systems evaluated on the same images are computed as paired
-differences within each resample.
+bootstrap resampled over images}, 10{,}000 resamples, seed 42---with two
+exceptions, reported as they were run: the caries gate's average-precision
+interval used 2{,}000 resamples, and the two abstention-gain intervals used
+1{,}000 resamples with seed 0. Differences between two systems evaluated on the
+same images are computed as paired differences within each resample.
 
 \textbf{Images, not teeth, are the resampling unit, and this is the choice to
 defend.} The 936 teeth in the numbering evaluation come from 164 radiographs.
@@ -700,11 +702,11 @@ several teeth at once. Treating 936 correlated teeth as 936 independent
 observations would produce intervals far too narrow. Where a metric's clustering
 differs, the number of clusters is reported with it.
 
-Two quantities carry no interval and we say so rather than implying otherwise:
-external periodontal sensitivity, because affected-tooth counts were logged per
-split rather than per image and there is no cluster to resample; and detection
-mAP and the two classifier branches, whose per-item prediction dumps were not
-saved and which would need a re-evaluation pass to bootstrap.
+Three quantities carry no interval and we say so rather than implying otherwise:
+the detector's box mAP, for which we bootstrap detection recall instead
+(Section~\ref{sec:data}); the in-domain bone-loss figures, which come from one
+selected checkpoint scored once; and the caries gate's expected calibration
+error.
 
 %% =====================================================================
 \section{Results}
@@ -790,7 +792,7 @@ Our pipeline                 & 0.443          & 755 & 0.281 \\
 \end{table}
 
 The constant leads again, by \textbf{4.59 percentage points}, 95\,\% CI
-$[+0.60, +8.89]$. It does not achieve this by indiscriminate flagging: it flags
+$[+0.58, +8.88]$. It does not achieve this by indiscriminate flagging: it flags
 14\,\% more teeth than the pipeline at an essentially identical match rate
 (0.272 versus 0.281). Two metric families designed to measure different things
 therefore agree, which moves the observation from an artefact of one scorer to a
@@ -831,7 +833,7 @@ external to us (Section~\ref{sec:data}).
 \end{table}
 
 \textbf{The development-set result does not replicate.} Pooled, the difference is
-$-0.89$ percentage points with 95\,\% CI $[-4.88, +3.01]$: the two systems are
+$-0.89$ percentage points with 95\,\% CI $[-4.75, +3.00]$: the two systems are
 statistically indistinguishable, with the pipeline nominally ahead by an amount
 the interval cannot separate from zero.
 
@@ -863,7 +865,7 @@ images.}
 Cohort & Lesions & Pipeline & Constant & $\Delta$ (pp), 95\,\% CI \\
 \midrule
 DENTEX (development) & 479   & 0.443 & \textbf{0.489} & $+4.6\ [+0.6, +8.9]$ \\
-Ningxia (4 hospitals) & 1{,}013 & 0.408 & 0.399 & $-0.9\ [-4.9, +3.0]$ \\
+Ningxia (4 hospitals) & 1{,}013 & 0.408 & 0.399 & $-0.9\ [-4.8, +3.0]$ \\
 CariesXrays & 3{,}421 & 0.309 & \textbf{0.561} & $\mathbf{+25.2\ [+23.2, +27.3]}$ \\
 \bottomrule
 \end{tabular}
@@ -876,8 +878,8 @@ for its lead. On CariesXrays it flags 64\,\% more teeth \emph{and} attains the
 higher hit rate (0.206 against 0.190): it is ahead on both axes.
 
 Second, \textbf{the size of the gap is a property of the cohort, not of the
-systems}. Assigning every CariesXrays lesion to the tooth containing it,
-\textbf{72.0\,\%} sit on molars and \textbf{60.2\,\%} on precisely the eight
+systems}. In a 300-image CariesXrays sample (859 lesions), assigning each lesion
+to the detected tooth containing it, \textbf{72.0\,\%} sit on molars and \textbf{60.2\,\%} on precisely the eight
 codes the constant emits---against a structural ceiling near 0.60 for that
 constant. Where caries concentrates in the molars, an anatomical prior is close
 to optimal by construction.

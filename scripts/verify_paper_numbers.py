@@ -255,6 +255,28 @@ _fl_p = cx_p["counts"]["teeth_flagged"]; _fl_c = cx_c["counts"]["teeth_flagged"]
 check("CariesXrays constant flags more by",
       f"{(_fl_c / _fl_p - 1) * 100:.0f}%", "recomputed")
 
+# ------------------------------- Constant-minus-pipeline paired CIs (Table cohorts)
+# Added 27 Oct 2026. These three intervals were computed ad hoc and never saved (two at
+# 5,000 resamples, one unrecorded); scripts/eval/constant_vs_pipeline_ci.py regenerated
+# them at the stated 10,000 / seed 42. The table prints 1 dp; the DENTEX and Ningxia
+# prose prints 2 dp, so both renderings are asserted.
+cvp = load("outputs/constant_vs_pipeline_ci/constant_vs_pipeline_ci.json")
+assert (cvp["n_boot"], cvp["seed"]) == (10000, 42), "paired CIs not at the stated 10,000 / seed 42"
+
+
+def signed(x, places):
+    return ("+" if x >= 0 else "-") + r(abs(x), places)
+
+
+for cohort, two_dp in (("dentex", True), ("ningxia", True), ("cariesxrays", False)):
+    d = cvp["cohorts"][cohort]["constant_minus_pipeline"]
+    lo, hi = d["ci95_pp"]
+    check(f"{cohort} constant-pipeline delta CI (table)",
+          f"{signed(d['delta_pp'], 1)}\\ [{signed(lo, 1)}, {signed(hi, 1)}]", "constant_vs_pipeline_ci")
+    if two_dp:
+        check(f"{cohort} constant-pipeline delta CI (prose)",
+              f"[{signed(lo, 2)}, {signed(hi, 2)}]", "constant_vs_pipeline_ci")
+
 # ------------------------------------- Lever B: Stage 3a reformulation (Table V)
 # The acceptance bar was frozen at commit ef3f453 before any arm was trained
 # (outputs/lever_B_lesion_caries_path/PRE_REGISTRATION.md Sec 5/6). Assert the verdict

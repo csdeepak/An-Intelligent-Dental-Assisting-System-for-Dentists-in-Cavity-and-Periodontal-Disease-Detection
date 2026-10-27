@@ -146,7 +146,8 @@ cleaner boxes lift FDI-exact-of-detected by 13.9 points on top of the recall gai
 
 ### Tufts end-to-end FDI (4 Sep 2026) — the Stage-2 number the paper lacked
 
-`scripts/eval/validate_fdi_assignment_tufts.py`, 149 frozen-test images, **3,760 permanent GT
+`scripts/eval/validate_fdi_assignment_tufts.py`, 149 frozen-test images (**143 scored** — the
+other six, `118 339 417 501 528 974`, carry no tooth annotations in `teeth_bbox.json`), **3,760 permanent GT
 teeth** (all of them, mirror-corrected), same head v2.0 / conf 0.25 / NMS 0.50 / one-to-one.
 `RESULTS_LOG` 2026-09-04d.
 
@@ -727,7 +728,7 @@ Frozen pipeline throughout — nothing trained, no checkpoint changed. CariesXra
 cohort in the project by lesion count (more than DENTEX and Ningxia combined). Mechanism measured:
 **72.0% of its lesions are on molars and 60.2% on exactly the eight constant teeth**, against the
 constant's ~0.60 structural ceiling. Unlike DENTEX, the brute-force defence fails — the constant
-flags 64% more teeth *and* has the higher match rate (0.207 vs 0.190). 22.1% of lesions fall
+flags 64% more teeth *and* has the higher match rate (0.206 vs 0.190). 22.1% of lesions fall
 inside no detected tooth, bounding every tooth-level arm here.
 
 **CariesXrays is a peer-reviewed public benchmark** — Chen et al., *CariesXrays: Enhancing Caries Detection in Hospital-Scale Panoramic Dental X-rays via Feature Pyramid Contrastive Learning*, **AAAI 2024**, 38(20) 21940–21948, DOI 10.1609/aaai.v38i20.30196 — verified against AAAI OJS, ACM DL and DBLP. 6,000 images matches their count exactly; 13,784 non-degenerate boxes vs their stated 13,783 is a +1 convention difference. Licence not stated. Leakage verified three ways (0 MD5 vs all corpora; positive control at distance 0; 1.5M-pair distribution).

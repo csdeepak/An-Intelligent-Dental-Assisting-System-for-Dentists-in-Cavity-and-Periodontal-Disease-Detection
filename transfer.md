@@ -34,6 +34,11 @@ superseded banners (§3 item 7 closed).
 30 Sep — an RCE-generated **mentor draft** (8 pp, IEEEtran) now sits at `paper/paper.md` + `paper/ieee/main.pdf`,
 every number traced to a saved artifact, two blind review rounds; `paper/main.tex` untouched and still the maintained
 manuscript. It found five doc defects in `main.tex`/`model_metrics.md` (see `docs/session-memory/2026-09-30-rce-mentor-draft.md`).
+**27 Oct — revisit pass.** All five verified and closed; the paper's three constant-minus-pipeline intervals turned out
+never to have been saved and are now regenerated at 10,000 / seed 42 into `outputs/constant_vs_pipeline_ci/` (only the
+Ningxia lower bound moved, −4.88 → −4.75 pp; no verdict changed); `verify_paper_numbers.py` 127 → 132. This file's body
+was also still carrying pre-7-Sep claims (bone-loss "irreproducible", Docker "not attempted") — reconciled below
+(`RESULTS_LOG` 2026-10-27, `docs/session-memory/2026-10-27-repo-revisit-paired-ci.md`).
 
 > **Windows clone, 6 Sep 2026 — the Tufts crop corpus was cut from the wrong frame, and is now
 > rebuilt.** It scored 11.5% crop-level FDI-exact where the published number is 71.5%, with correct
@@ -63,9 +68,11 @@ manuscript. It found five doc defects in `main.tex`/`model_metrics.md` (see `doc
 > same 35 clean teeth score 0.829 on the original crops against 0.400 on August's rebuild, so the
 > **rebuild** was defective, not the reported number. `RESULTS_LOG` 2026-09-07. Consequences:
 > the three §9 items blocked on these crops (calibration, PR sweep, CIs) are **unblocked**, and
-> the "irreproducible subset / selected maximum" limitation in `PAPER_MATERIAL.md` §8,
-> `SUBMISSION_TODO.md` and the overview **must be corrected**. The branch's *generalisation*
-> failure (2.4% external sensitivity) is a separate finding and is untouched.
+> the limitation **was corrected the same day** in `main.tex`, `PAPER_MATERIAL.md`,
+> `SUBMISSION_TODO.md` and the overview (`RESULTS_LOG` 2026-09-07d): "selected maximum" kept,
+> "not reproducible" removed. Root cause of the bad August rebuild — a box-convention mismatch —
+> in 2026-09-07b. The branch's *generalisation* failure (2.4% external sensitivity) is a separate
+> finding and is untouched.
 
 **Maintenance rule (CLAUDE.md rule 5): before any substantial session ends, update this file.**
 A stale snapshot has cost this project real time more than once — see the pattern note in §4.
@@ -104,14 +111,16 @@ cohorts. Both threads are in the manuscript.
 The six-stage pipeline runs end to end on CPU alone (2.39 s/image), is deployed in a Streamlit +
 Docker demo, and has been evaluated on **six independent cohorts**: DENTEX (development), four
 Ningxia hospitals, and the CariesXrays benchmark. Every reported number traces to a saved
-artefact — `scripts/verify_paper_numbers.py` asserts **127 manuscript claims** against those
-artefacts and all pass; `pytest` is **174/174**; `verify_invariants.py` all hold. The manuscript
+artefact — `scripts/verify_paper_numbers.py` asserts **132 manuscript claims** against those
+artefacts and all pass (27 Oct); `pytest` is **174/174**; `verify_invariants.py` all hold. The manuscript
 (`paper/main.tex`) compiles clean: **14 pages, 0 errors, 0 undefined references**, two small
 pre-existing overfull hboxes (cosmetic, not content). Its core finding — a tooth-level score
 cannot distinguish a real detector from an anatomical prior — held up under six cohorts, two
 metric families, and a VLM control; the project's response to it (Lever B, below) is now folded
 into the paper as a positive, pre-registered result. **What remains is not experiments — it is a
 handful of account-owner compliance actions, a venue commit, and (optionally) a length cut.**
+ISBI 2027's 26 Oct deadline has now passed and nothing in the repo records a submission, so the
+journal route (§5) is the only live one.
 
 Full results ledger: **§2**. What's still open and who owns it: **§3–§4**. Publication target:
 **§5**. Where each fact in the codebase lives: **§7**. Machine/environment setup for a fresh
@@ -171,7 +180,7 @@ Lesion localisation (same 164 images, 479 lesions, spatial-correspondence metric
 | test2 | same as training | **0.513** | 0.407 | −10.6 |
 | test3 | cross | 0.401 | 0.377 | −2.5 |
 | test4 | cross | 0.419 | 0.323 | −9.7 |
-| **Pooled** | | 0.408 | 0.399 | −0.9 [−4.9, +3.0] — indistinguishable |
+| **Pooled** | | 0.408 | 0.399 | −0.9 [−4.8, +3.0] — indistinguishable |
 
 **Second external benchmark (CariesXrays, AAAI 2024, 1,500 images, 3,421 lesions, gate-based
 pipeline):** pipeline 0.309 vs. constant **0.561**, Δ **+25.2 pp** [+23.2, +27.3] — constant wins
@@ -194,7 +203,7 @@ eight-molar set.
 
 77.4% of remaining errors are benign off-by-one within the correct quadrant; only 2.4% of
 detected teeth get a wrong-quadrant error. Tufts end-to-end (harder test, every tooth not just
-pathological ones, 149 images): **64.8%**.
+pathological ones; 143 scored of 149 frozen-test images — six carry no tooth annotations): **64.8%**.
 
 **Calibration (caries gate, 863 held-out test crops):** raw ECE 0.136 (systematically
 overconfident) → isotonic regression **0.043**. Temperature scaling made it *worse* (0.152) —
@@ -246,10 +255,12 @@ independent external datasets, different formats, agree it collapses. Cause isol
 swap that improved every other branch (+12.0 numbering, +7.7 caries) moved this branch by
 nothing — the failure is inside the Stage-4a classifier, not shared upstream. Not fixed: the
 lever that worked for numbering (train on a second corpus) doesn't exist here — DENTEX carries
-no bone-loss labels. The 0.923 figure is a **selected maximum on a currently-irreproducible
-subset** (half the validation crops carry unsaved jitter offsets; the raw source radiographs are
-confirmed absent from every machine checked, 4 Sep) — treat as an upper bound, not a stable
-estimate. See §3 for its still-open CI gap.
+no bone-loss labels. The 0.923 figure is a **selected maximum** (best of 32 epochs over 59
+positives) — treat as an upper bound, not a stable estimate. Its crops are **retained but not
+regenerable**: recovered from the project Drive on 7 Sep, the frozen model reproduces the diseased
+class exactly (49/59, sensitivity 0.8305); the jitter offsets were never saved, so the set cannot
+be re-cut from source. The full macro-F1 re-check waits on 565 negative crops not yet downloaded
+(934/1,499 on this machine). See §3 item 5.
 
 ### 2.6 All levers attempted — outcomes
 
@@ -263,7 +274,7 @@ estimate. See §3 for its still-open CI gap.
 | D | Bone-loss second corpus (BRAR) | Opt-in only, not started, no pre-registration |
 | C, E | Caries gate v5; bigger detector arch | **Skipped** — base-rate-limited by construction / marginal expected gain |
 
-### 2.7 Today's session (4 Sep, night) — five items closed
+### 2.7 4 Sep (night) — five items closed
 
 Full detail: `RESULTS_LOG.md` 2026-09-04{i,j,k,l}; `docs/session-memory/2026-09-04{e,f,g}-*.md`.
 
@@ -296,9 +307,8 @@ Full detail: `RESULTS_LOG.md` 2026-09-04{i,j,k,l}; `docs/session-memory/2026-09-
    recall at the deployed confidence, 69.1% [65.5, 72.6]**, n=150. This also resolved the
    long-standing `590.JPG`/`591.JPG` train-test leak question — its effect on this statistic is
    −0.15 pp, within noise, so "document, don't re-measure" is the closed decision.
-   **The bone-loss classifiers' CI remains genuinely blocked** — the only candidate dataset on
-   this machine is flagged `DIVERGENT — do not use` by its own creator, and the original Tufts
-   radiographs needed to redo it properly were searched for directly and confirmed absent.
+   The bone-loss classifiers' CI was then recorded as blocked on absent source files —
+   **superseded 7 Sep**: the original crops were in the project Drive all along (§2.5).
 
 Checks after all of the above: `verify_paper_numbers.py` **127/127**, `pytest` **174/174**,
 `audit_citations.py` 30 commands / 27 keys all resolve, manuscript **14 pages**, 0 errors, 0
@@ -321,14 +331,17 @@ Tufts Drive licence breach (§4), not any remaining number.
 
 | # | Item | Owner | Status |
 |---|---|---|---|
-| 1 | Venue commit (journal primary — IEEE JBHI / Computers in Biology and Medicine; ISBI 2027 as an optional 4-page cut if compliance closes by mid-Oct) | You / mentor | **Open** — gates whether any length cut is even needed |
+| 1 | Venue commit (journal — IEEE JBHI / Computers in Biology and Medicine; the ISBI 2027 short-paper option lapsed with its 26 Oct deadline) | You / mentor | **Open** — the mentor draft (`paper/ieee/main.pdf`, 8 pp) is the meeting artefact |
 | 2 | Authors and affiliations, still `Unknown` in `main.tex` | You | **Open** |
 | 3 | Title / thesis / whether the abstract's "four things a constant cannot do" becomes five | You | **Open, deliberately untouched** — Lever B's localisation result arguably earns a fifth axis, but that's a thesis-scope call, not an engineering one |
 | 4 | Four compliance blockers (§4) | Account owner | **Open**, two are live breaches |
-| 5 | Bone-loss classifiers' CI gap | Whoever has/finds the original Tufts radiographs | **Blocked** on missing source files, not on decision |
-| 6 | Docker rebuild (image predates the Lever B caries-method wiring) | Anyone | **Not attempted** — Docker Desktop is installed on this machine but its daemon wasn't running when checked |
+| 5 | Bone-loss classifiers' CI gap | Anyone | **Unblocked 7 Sep, not run.** A sensitivity CI over the 59 recovered positives is computable now; the full macro-F1 CI needs the remaining 565 negatives from the project Drive (`data/tufts/resampled_dataset/val/0`, 934/1,499 here) |
+| 6 | Docker rebuild (image predated the Lever B caries-method wiring) | — | **Done 7 Sep** (`9a86da7`, `RESULTS_LOG` 2026-09-07c) — built and smoke-tested in-container |
 | 7 | Retire or mark-superseded `docs/paper/{manuscript.md,draft_spine.md}` | Anyone | **Done 6 Sep 2026** — both now open with a banner naming their stale numbers (gate-only Stage 3a, 0.488, 61.2 M) and pointing at `paper/main.tex`; kept per rule 3. `docs/README.md` says quote `main.tex`, never these |
 | 8 | `docs/research/{PUBLICATION_TODO.md,MASTER_PLAN_2026H2.md}` | Anyone | Not re-synced with this file's current state — their own status blocks predate Lever B entirely; treat this file as authoritative until they're refreshed |
+| 9 | Commit the 30 Sep mentor draft (`paper/paper.md`, `paper/ieee/`, `paper/figures_rce/`) | — | **Done 27 Oct** (`3cc15fe`) — LaTeX byproducts left out and gitignored. Not pushed |
+| 10 | RCE open questions Q-014..Q-020 (`paper/ieee/open_issues.md`) | You | Q-018 (paired CIs) **closed 27 Oct**. Still open: author block, lesion-detector DENTEX hash check vs the 164 scored images, VLM decoding settings, public pre-registration anchor, gap citation, acknowledgment wording |
+| 11 | Molar-mechanism figures (72.0% / 60.2%) have no saved artefact | Anyone | **[UNVERIFIED]** in `PAPER_MATERIAL.md` §8.25; `main.tex` now scopes them to the 300-image sample. Save a per-lesion mapping over the 1,500 draw (CPU re-run) or drop them |
 
 **Engineering follow-ups, all small, none blocking:** fold the (now-closed) bibliography and
 periodontitis-CI work into any downstream summary docs that quote the old numbers; decide
@@ -398,7 +411,8 @@ pre-registration, same discipline as every lever above.
 no page limit; re-verify Scopus indexing on the official source list before submitting, it
 moves). A cut ISBI 2027 short paper (protocol + Lever-B headline) runs in parallel **only if**
 the compliance blockers close by mid-October — ISBI's 4-page hard cap fights the paper's current
-14 pages of results. ISBI 2027 submission deadline **26 Oct 2026** if pursued.
+14 pages of results. ISBI 2027 submission deadline was **26 Oct 2026**; it has passed with no
+submission recorded in the repo, so this parallel track is closed.
 
 **Why journal over ISBI-primary:** the manuscript's spine is the evaluation-protocol
 contribution (only 2 of 49 task-relevant papers this project surveyed validate externally) with
@@ -493,7 +507,7 @@ different machine than the one searched.
 | Dataset | Location | Note |
 |---|---|---|
 | DENTEX (full release + the subsets this repo uses) | `~/Downloads/Capstone/DENTEX/` (macOS) / `data/tufts/ZIP/...`-equivalent path (Windows) | Complete on both machines; subset map in `data/README.md` |
-| Tufts raw + rotated radiographs, frozen split | `data/tufts/ZIP/`, `outputs/eda_tufts/split_v1.csv` | Split is code-derived (`scripts/tufts/regenerate_split_v1.py`), reproduces byte-for-byte. Contains one documented leak (`590.JPG`/`591.JPG`) — resolved, see §2.7. **Original un-rotated `Radiographs/Radiographs/` confirmed absent from every machine checked** — this is what blocks the bone-loss CI (§3 item 5). |
+| Tufts raw + rotated radiographs, frozen split | `data/tufts/ZIP/`, `outputs/eda_tufts/split_v1.csv` | Split is code-derived (`scripts/tufts/regenerate_split_v1.py`), reproduces byte-for-byte. Contains one documented leak (`590.JPG`/`591.JPG`) — resolved, see §2.7. Original landscape `Radiographs/Radiographs/`: **104 of 1,000 on disk**, pulled from the project Drive 7 Sep (throttled). Original bone-loss crops: `data/tufts/resampled_dataset/val/` (`1/` 59/59, `0/` 934/1,499). **Path gotcha:** seven Tufts scripts default to `REPO/_repo_archive/datasets_workspace/…` (macOS layout; absent here) — pass `--images data/tufts/ZIP/Radiographs_upright_fixed` on this clone. |
 | **Ningxia** | `D:\nangxia_dataset` (Windows, found 4 Sep, used in place) / `~/Downloads/Capstone/ningxia_local/` (macOS) | Locked external test data. **Never train or tune against it.** |
 | CariesXrays (~2 GB) | `data/cariesxrays_det/`-adjacent raw source | AAAI 2024. No LICENSE file ships with it; used under citation, recorded in `main.tex`. |
 | Clinic (SDH) data, 3,219 images (3,213 usable) | `D:\SDH dataset\dataset\` | **Contributes to no result. De-identification is void for this copy** (§4) — do not use until fixed. |
@@ -506,9 +520,11 @@ different machine than the one searched.
   Hungarian FDI assignment) and torch↔numpy conversion both correct, full suite green. The pin
   protects older stacks (numpy 1.x-built torch/scipy); on a from-scratch 3.13 install there is no
   numpy 1.x wheel anyway, so numpy 2.x is what you'll get regardless.
-- **Docker:** Desktop is installed on this machine; its daemon was not running when last checked
-  (4 Sep). `docker build` has never actually executed end-to-end here — treat "verified" claims
-  from before that check with caution until it's actually run once.
+- **Docker:** `opg-demo` built and smoke-tested end-to-end on this machine 7 Sep (5.03 GB, Lever B
+  path confirmed in-container, `RESULTS_LOG` 2026-09-07c). Rebuild after any `DEF_*` change.
+- **Which Python:** in Git Bash, `python` resolves to msys64's 3.11, which has no numpy — every
+  check then fails at import. Use `C:\venvs\dental312\Scripts\python.exe` (numpy 1.26, matches the
+  repo pin; set up 6 Sep) or `py -3.13` (numpy 2.x; full suite also green on 27 Oct).
 - **LaTeX:** MiKTeX 25.12 on Windows. `latexmk` is installed but cannot run (no Perl script
   engine on this machine) — use `pdflatex -interaction=nonstopmode main.tex`, twice, instead.
 

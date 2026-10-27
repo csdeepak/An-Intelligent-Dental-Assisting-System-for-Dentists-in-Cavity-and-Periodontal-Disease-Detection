@@ -7489,3 +7489,73 @@ Nothing here changes that result.
 - **Follow-ups:** when the remaining 565 negative crops arrive, report the full macro-F1 against
   the documented 0.9233 / TN 1492 FP 7 and, if it holds, run the three §9 items this unblocks
   (calibration, PR/threshold sweep, bootstrap CIs) — each as a new entry, never by editing this one.
+
+## 2026-10-27 — the three constant-minus-pipeline CIs had no artefact: regenerated and saved; five manuscript/metrics defects closed
+
+- **What was done:** verified, against saved artefacts, the five defects the 30 Sep RCE mentor
+  draft (`docs/session-memory/2026-09-30-rce-mentor-draft.md`) found in `paper/main.tex` and
+  `model_metrics.md` but left unfixed, and repaired each. The largest was a traceability gap in the
+  paper's central result: the three paired constant-minus-pipeline intervals in Table cohorts
+  (DENTEX +4.6, Ningxia −0.9, CariesXrays +25.2) **had never been saved** — 2026-08-28d and
+  2026-08-28e record 5,000 resamples for the first two; 2026-09-01 records no count for the third —
+  while `main.tex` stated every interval used 10,000 / seed 42. New
+  `scripts/eval/constant_vs_pipeline_ci.py` regenerates all three from the per-image records the
+  three eval scripts already saved, reusing `bootstrap_ci.paired_bootstrap`.
+- **Dataset / config:** DENTEX 148 lesion-bearing images of the 164 leak-free set (479 lesions,
+  `outputs/lesion_loc_{pipeline,constant-molars}/`); Ningxia caries 337 images / 1,013 lesions
+  (`outputs/ningxia_{pipeline,constant-molars}/`); CariesXrays seed-42 random 1,500 / 3,421 lesions
+  (`outputs/cariesxrays_external_rand/`). Paired cluster bootstrap over images, 10,000 resamples,
+  seed 42. All six point estimates reproduce the published ones exactly.
+- **Metrics (constant − pipeline, pp, 95% CI):**
+
+  | cohort | old (unsaved) | **regenerated (saved)** |
+  |---|---|---|
+  | DENTEX | +4.59 [+0.60, +8.89] (5,000) | **+4.59 [+0.58, +8.88]** |
+  | Ningxia pooled | −0.89 [−4.88, +3.01] (5,000) | **−0.89 [−4.75, +3.00]** |
+  | CariesXrays | +25.23 [+23.21, +27.26] (count unrecorded) | **+25.23 [+23.21, +27.26]** |
+
+  Every verdict is unchanged: DENTEX excludes zero, Ningxia straddles it, CariesXrays excludes it.
+  At the table's 1 dp only the Ningxia lower bound moves (−4.9 → −4.8).
+- **The other four defects, each verified before fixing:**
+  1. *Resample count.* Beyond the three above, two interval families never used 10,000: the
+     caries-gate AP CI [0.445, 0.660] — **2,000** resamples, per its own artefact's `ci_method`
+     field — and the C4 abstention gains [+3.88, +7.68] / [+11.32, +16.63] — **1,000, seed 0**
+     (`c4_coverage_accuracy.py` default, no CLI override; re-run today to a scratch directory, output
+     **identical**). `main.tex` §Statistical analysis now states both exceptions;
+     `PAPER_MATERIAL.md` §8.15 had the same wrong "10,000" and is corrected.
+  2. *"Carries no interval."* §Statistical analysis said external periodontal sensitivity has no
+     interval; it has had one since 2026-09-04l and §Results reports it. It also said "the two
+     classifier branches" have none, but the caries gate's AP does. Rewritten to the three
+     quantities that genuinely lack one: detector box mAP (recall is bootstrapped instead), the
+     in-domain bone-loss figures, and the caries gate's ECE.
+  3. *Molar mechanism scope.* `main.tex` attributed 72.0% / 60.2% to "every CariesXrays lesion";
+     2026-09-01 measured it on 300 images / 859 lesions, and no artefact was saved. `main.tex` now
+     states the sample; `PAPER_MATERIAL.md` §8.25 marks it **[UNVERIFIED]**. Not regenerated — that
+     needs per-lesion tooth mapping, which no saved output carries (a 1,500-image CPU re-run).
+  4. *Rounding / counts.* `model_metrics.md` gave the CariesXrays constant match rate as 0.207;
+     1,997 / 9,672 = 0.20648 → **0.206** (double-rounding through the stored 0.2065; `main.tex` was
+     already right). The Tufts end-to-end eval says 149 images in `model_metrics.md` and 143 in its
+     artefact: both are true — 149 frozen-test images after the `590` leak exclusion, of which
+     **six (118, 339, 417, 501, 528, 974) have zero objects in `teeth_bbox.json`** and are skipped.
+     Docs now give both counts.
+- **Verification:** `verify_paper_numbers.py` **132/132** (127 + 5 new assertions on the saved
+  paired CIs, both the 1-dp table and 2-dp prose renderings); `pytest` 174 passed;
+  `verify_invariants.py` all hold; `main.tex` recompiles at 14 pages, 0 errors, 0 undefined refs,
+  2 pre-existing overfull hboxes.
+- **Key decision or insight:** the manuscript's central comparison was asserted by
+  `verify_paper_numbers.py` only at its point estimates — the intervals that carry the
+  "indistinguishable" / "wins" verdicts had no artefact and nothing checked them. It is the same
+  failure the 28 Aug script was built against, one level down: a number that is *stated* and
+  *plausible* is not a number that is *saved*.
+- **Source:** `scripts/eval/constant_vs_pipeline_ci.py`,
+  `outputs/constant_vs_pipeline_ci/constant_vs_pipeline_ci.json`, `scripts/verify_paper_numbers.py`,
+  `outputs/calibration/caries_gate_calibration_test.json` (`ci_method`),
+  `scripts/eval/c4_coverage_accuracy.py`, `outputs/stage2_tufts/stage2_summary_head.json`.
+- **Follow-ups:** (1) Optional: re-run the caries-gate AP and C4 abstention CIs at 10,000 / seed 42
+  so the methods sentence needs no exceptions — changes printed digits, so its own entry. (2) The
+  molar-mechanism figures need a saved artefact (per-lesion tooth mapping over the 1,500 draw) or
+  should leave the manuscript. (3) Seven Tufts scripts default to `REPO/_repo_archive/datasets_workspace/…`,
+  a macOS-clone layout; on this Windows clone that path does not exist (the archive is a sibling of
+  the repo), so `validate_fdi_assignment_tufts.py` with defaults reads no images and its leak check
+  silently returns empty. Needs `--images data/tufts/ZIP/Radiographs_upright_fixed` here — and a
+  frame check before changing any default.

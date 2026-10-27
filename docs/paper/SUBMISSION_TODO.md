@@ -56,8 +56,9 @@ Already present (`model_metrics.md` "Confidence intervals", cluster-bootstrapped
 | Paired detector delta | +12.1 pp | [+6.8, +17.2] |
 | Abstention gain, Stage 2 | +5.91 pp | [+3.88, +7.68] |
 | Abstention gain, caries | +14.25 pp | [+11.32, +16.63] |
-| Constant − pipeline, internal | +4.59 pp | [+0.60, +8.89] |
-| Constant − pipeline, external | −0.89 pp | [−4.88, +3.01] |
+| Constant − pipeline, internal | +4.59 pp | [+0.58, +8.88] |
+| Constant − pipeline, external | −0.89 pp | [−4.75, +3.00] |
+| Constant − pipeline, CariesXrays | +25.23 pp | [+23.21, +27.26] |
 | Third-corpus gain, DENTEX | +1.14 pp | [+0.33, +1.95] |
 
 **Still OPEN:** detection **mAP** and per-class **precision/recall** for the classifiers. Both need

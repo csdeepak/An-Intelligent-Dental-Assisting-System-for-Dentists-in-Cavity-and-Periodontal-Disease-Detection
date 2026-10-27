@@ -1,0 +1,107 @@
+{
+ "n_boot": 10000,
+ "seed": 42,
+ "method": "paired cluster bootstrap over IMAGES (percentile 95% CI), reused from bootstrap_ci.py; delta = constant-molars minus pipeline",
+ "metric": "tooth-level lesion agreement (lesions matched / lesions)",
+ "cohorts": {
+  "dentex": {
+   "n_images": 148,
+   "n_lesions": 479,
+   "sources": {
+    "pipeline": "outputs/lesion_loc_pipeline/lesion_localization.json",
+    "constant-molars": "outputs/lesion_loc_constant-molars/lesion_localization.json"
+   },
+   "arms": {
+    "pipeline": {
+     "lesion_agreement": 0.4426,
+     "ci95": [
+      0.3918,
+      0.4929
+     ]
+    },
+    "constant-molars": {
+     "lesion_agreement": 0.4885,
+     "ci95": [
+      0.4406,
+      0.5356
+     ]
+    }
+   },
+   "constant_minus_pipeline": {
+    "delta_pp": 4.59,
+    "ci95_pp": [
+     0.58,
+     8.88
+    ],
+    "excludes_zero": true,
+    "frac_resamples_le_0": 0.0145
+   }
+  },
+  "ningxia": {
+   "n_images": 337,
+   "n_lesions": 1013,
+   "sources": {
+    "pipeline": "outputs/ningxia_pipeline/ningxia_external.json",
+    "constant-molars": "outputs/ningxia_constant-molars/ningxia_external.json"
+   },
+   "arms": {
+    "pipeline": {
+     "lesion_agreement": 0.4077,
+     "ci95": [
+      0.3698,
+      0.4451
+     ]
+    },
+    "constant-molars": {
+     "lesion_agreement": 0.3988,
+     "ci95": [
+      0.3632,
+      0.4348
+     ]
+    }
+   },
+   "constant_minus_pipeline": {
+    "delta_pp": -0.89,
+    "ci95_pp": [
+     -4.75,
+     3.0
+    ],
+    "excludes_zero": false,
+    "frac_resamples_le_0": 0.6843
+   }
+  },
+  "cariesxrays": {
+   "n_images": 1500,
+   "n_lesions": 3421,
+   "sources": {
+    "pipeline": "outputs/cariesxrays_external_rand/cariesxrays_external_pipeline.json",
+    "constant-molars": "outputs/cariesxrays_external_rand/cariesxrays_external_constant-molars.json"
+   },
+   "arms": {
+    "pipeline": {
+     "lesion_agreement": 0.309,
+     "ci95": [
+      0.2907,
+      0.3279
+     ]
+    },
+    "constant-molars": {
+     "lesion_agreement": 0.5612,
+     "ci95": [
+      0.54,
+      0.5825
+     ]
+    }
+   },
+   "constant_minus_pipeline": {
+    "delta_pp": 25.23,
+    "ci95_pp": [
+     23.21,
+     27.26
+    ],
+    "excludes_zero": true,
+    "frac_resamples_le_0": 0.0
+   }
+  }
+ }
+}

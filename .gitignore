@@ -223,6 +223,10 @@ outputs/eda_tufts/*
 !outputs/ningxia_periodontitis_ci/**
 !outputs/tufts_detector_ap_ci/
 !outputs/tufts_detector_ap_ci/**
+# Constant-minus-pipeline paired CIs (27 Oct 2026) -- the three Table-cohorts intervals,
+# regenerated at 10,000 / seed 42 after it emerged they had never been saved.
+!outputs/constant_vs_pipeline_ci/
+!outputs/constant_vs_pipeline_ci/**
 runs/
 logs/
 wandb/
