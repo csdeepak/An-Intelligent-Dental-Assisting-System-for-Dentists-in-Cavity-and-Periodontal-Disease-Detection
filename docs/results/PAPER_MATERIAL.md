@@ -718,6 +718,54 @@ files consistent: any change to a metric here must be mirrored there.
 | Are DENTEX caries annotations lesions or teeth? | Teeth: polygon box / tooth box median 0.907, IoU median 0.814, 99.6% above 0.5. DENTEX agreement is tooth-level. |
 | Does the shipped pipeline reproduce across machines? | Not exactly: 12 of 164 images flag different caries codes on Windows than the saved macOS run (F1 0.490 vs 0.498). |
 
+---
+
+### 7.9 BRAR — worst-tooth radiographic bone loss from the whole radiograph (24 Nov 2026)
+
+*`RESULTS_LOG` 2026-11-24d.*
+
+- Pre-registered (`outputs/brar_bone_loss/PRE_REGISTRATION.md`, `c816524`): three seeds, each
+  trained once, then one test pass.
+- **Not a pipeline model.** For the capstone report and a journal version, not the six-page cut.
+- Limitations: §8.47 and §8.48.
+
+**Task.** Predict BRAR's "Bone resorption" from the panoramic radiograph alone:
+- the label is bone loss over root length at the patient's most affected tooth, a fraction from
+  0 to 1;
+- the model is an ImageNet ResNet18 reading the whole radiograph, letterboxed to 1024 × 512,
+  trained with L1 loss;
+- age, sex and every table column are withheld from it;
+- the priors are image-blind median regressions, fitted on the 692 training patients.
+
+| Arm (197 test patients) | MAE [95% CI] | Spearman | Partial ρ given age | Band κ (quadratic) | Derived level, correct |
+|---|---|---|---|---|---|
+| ResNet18, seed 42 (fixed in advance) | **0.104** [0.093, 0.116] | 0.79 | 0.60 | 0.66 | 131/197 |
+| ResNet18, seed 43 | 0.097 [0.087, 0.108] | 0.82 | 0.66 | 0.68 | 132/197 |
+| ResNet18, seed 44 | 0.097 [0.086, 0.109] | 0.81 | 0.65 | 0.69 | 130/197 |
+| Prior: training median | 0.171 [0.149, 0.195] | — | — | 0.00 | 109/197 |
+| Prior: median regression on age | 0.137 [0.119, 0.155] | 0.65 | 0.02 | 0.45 | 112/197 |
+| Prior: median regression on age + sex | 0.136 [0.119, 0.154] | 0.66 | 0.06 | 0.52 | 112/197 |
+| Secondary: age, sex and the release's tooth counts | 0.140 [0.121, 0.159] | 0.67 | 0.21 | 0.48 | 108/197 |
+
+How the table was computed:
+- **Intervals:** patient bootstrap, 10,000 resamples, seed 42; differences paired on the same
+  resamples.
+- **Seed 42 against each registered prior:** minus the median −0.067 [−0.088, −0.047]; minus age
+  −0.032 [−0.048, −0.017]; minus age + sex −0.032 [−0.047, −0.017]. Every upper bound is below
+  zero: **eligible**.
+- **Against the counts arm (secondary):** −0.035 [−0.051, −0.020].
+- **Derived level:** predicted ratio × 100 ÷ recorded age, binned at 0.25 / 1.0. The majority
+  training level scores 112/197, and the age priors put every patient at that level.
+
+**The sentence the paper may use** (pre-registered, §8):
+
+> "On 197 held-out patients from one hospital and one device (BRAR, Xia et al. 2025), a
+> ResNet18 reading only the panoramic radiograph estimated radiographic bone loss at the most
+> affected tooth (as a fraction of root length) with MAE 0.104 [0.093, 0.116], against 0.136
+> [0.119, 0.154] for a median regression on age and sex (difference −0.032 [−0.047, −0.017]).
+> Two further runs gave 0.097 [0.087, 0.108] and 0.097 [0.086, 0.109]. The label is
+> radiographic and patient-level; it is not a periodontitis diagnosis, stage or grade."
+
 ## 8. Known Limitations — write these in the paper
 
 Reviewers will find these anyway. Stating them first is cheaper than defending them later.
@@ -2759,7 +2807,7 @@ give a clean number for the wrong thing. A periodontal claim needs a periodontal
 | Source | Label | Status |
 |---|---|---|
 | Ningxia, periodontitis training split | 2,000 images, expert region masks | Public; not on this machine (11.2 GB on a pen drive, left there on purpose). The house rule forbids training on Ningxia. About a third of detected teeth fall inside the region at three of four hospitals, and no patient is healthy, so a per-tooth label from it is largely geometry |
-| BRAR (Xia et al., *Scientific Data* 2025) | 1,104 patients, bone loss over root length at the worst tooth, divided by age, in three grades | CC BY 4.0, open; **downloaded and audited 24 Nov 2026 (§8.47): 988 patients released, patient-level only, no per-tooth values**. One hospital, no boxes. Published baseline 63.3% accuracy. Because age is in the label, an age-only predictor is an image-blind baseline for it |
+| BRAR (Xia et al., *Scientific Data* 2025) | 1,104 patients, bone loss over root length at the worst tooth, divided by age, in three grades | CC BY 4.0, open; **downloaded and audited 24 Nov 2026 (§8.47): 988 patients released, patient-level only, no per-tooth values; tested once the same night under a pre-registration, eligible (§7.9, §8.48)**. One hospital, no boxes. Published baseline 63.3% accuracy. Because age is in the label, an age-only predictor is an image-blind baseline for it |
 
 `main.tex` 1273–1275 says no second annotated periodontal corpus exists in this project. Reword
 it: none was used.
@@ -2775,6 +2823,9 @@ or "did not transfer" for this branch; "two independent external datasets agree"
 stage or grade claim; the keyword "periodontal bone loss".
 
 *(13 Oct: item 1 below was run — §8.34. Sensitivity 7.6% held out.)*
+
+*(24 Nov: item 2 was run on the worst-tooth ratio rather than the grade, which is partly age.
+It was pre-registered and is eligible: §7.9, §8.48.)*
 
 **What would make it stronger, in order of cost.** (1) The frozen classifier scored once on the
 290 Tufts radiographs that carry an expert mask and supplied no training crop: its first
@@ -3228,6 +3279,47 @@ changed; 10 of 40 flagged teeth in 8 reports changed grade.
   - One hospital and one device. One export format (143 images) carries a visible
     "ORTHOPANTOMOGRAPH" footer.
 
+### 8.48 BRAR tested once: what the eligible result does not show
+
+*24 Nov 2026. `RESULTS_LOG` 2026-11-24d; `outputs/brar_bone_loss/test_summary.json`. The result is
+§7.9.*
+
+- **One hospital, one device, one test.** The 197 test patients come from the same source as
+  training. No second open corpus with this label exists to test on, so nothing here says the
+  model transfers.
+- **The gain sits in one export format.** The 1316 px format carries 97.9% of the total
+  reduction over age + sex; it holds 159 of the 197 test patients (0.107 against 0.146). The
+  other two formats hold 38 patients. There age + sex already errs less, and seed 42 is
+  0.003–0.004 better:
+  - 1480 px, 14 patients: 0.106 against 0.110;
+  - 1536 px, the footer format, 24 patients: 0.085 against 0.088.
+
+  No interval was registered for the groups, and none is computed. The footer is not the source
+  of the gain, but no gain is shown in the minority formats either.
+- **The model reads more than age, but what it reads is not shown.** Its partial Spearman given
+  age is 0.60, against 0.06 for age + sex. It also beats a regression on the release's counts of
+  missing teeth, implants, residual roots and functional pairs. Visible tooth loss, restorations
+  or the bone itself could each carry it. No attribution analysis was registered.
+- **The registered candidate is the weakest seed.** Seed 42 scored 0.104, against 0.097 for
+  seeds 43 and 44. It stays the reported model. Seed 43's best epoch was the 50-epoch cap.
+- **The label's limits carry over** (§8.47):
+  - 143 patients are entered as exactly 0;
+  - there is one adjudicated measurement per patient. The only agreement figure recorded here is
+    the article's Cohen's kappa of 0.88 on 50 images, a categorical statistic. How reliable the
+    continuous ratio is has not been checked;
+  - 988 of 1,104 patients are released.
+- **The derived level is modest.** 131/197 (66.5%) correct, against 112/197 (56.9%) for the
+  majority level; macro-F1 0.51. It is a by-product of the predicted ratio and the recorded age,
+  not a grade the model assigns. It is not compared with the article's 63.3%, which used a
+  different split and task.
+- **What the paper must not say** (pre-registration §8):
+  - that the model "detects", "diagnoses", "stages" or "grades" periodontitis;
+  - "AAP Stage" or "AAP Grade";
+  - "severity" or "per-tooth";
+  - "validated", "generalises" or "clinical";
+  - "Stage 4 detects bone loss";
+  - "beats the published 63.3%".
+
 ---
 
 ## 9. What's not yet written — checklist
@@ -3373,6 +3465,17 @@ For whoever drafts the actual paper. Tick items off here as they land.
 
 **Content still to write**
 
+- [ ] **Write the BRAR section** of the capstone report and a journal version (§7.9, §8.48).
+      Use the pre-registered sentence (`outputs/brar_bone_loss/PRE_REGISTRATION.md` §8) and its
+      disclosures:
+      - one hospital and one device;
+      - 988 of the article's 1,104 patients;
+      - 143 patients entered as 0;
+      - the footer format;
+      - the gain sitting in one export format;
+      - seed 42 being the weakest seed.
+
+      Not in the six-page cut.
 - [ ] Write up §8.9 (66 annotated teeth missing from the detection ground truth, from
       corrupt `bounding box` fields in the source data) as a short data-quality paragraph —
       it is both an honest limitation of our Stage-1 numbers and a reusable finding about

@@ -399,21 +399,28 @@ raw Tufts radiographs and masks, which only the macOS clone holds (§8).
 - **Still owed:** the `research_paper/` PDFs (pdfLaTeX, Windows), the RCE evidence registry
   and a Docker rebuild; the mentor should hear that the demo's deep-caries labels change.
 
-**BRAR (24 Nov, evening):** downloaded and audited before any training, under decision rules
-committed first (`RESULTS_LOG` 2026-11-24c; `outputs/brar_bone_loss/AUDIT_PLAN.md`, `7fc30cb`;
-council of three seats). **Every check passes, and the release is patient-level only:**
-- 988 radiographs, one row each. The article's 1,104 is not what was released.
-- No per-tooth measurement and no tooth identity, so a per-tooth model is ruled out.
-- The label is the worst-tooth bone-loss ratio. The BRAR level is that ratio × 100 ÷ age,
-  binned at the AAP/EFP *Grade* cut points.
-
-The registered next step is **Target B**: worst-tooth radiographic bone loss from the whole
-radiograph, scored by MAE against median, age and age-plus-sex priors, with the level derived
-as a secondary result. **Pre-registered the same evening** (`outputs/brar_bone_loss/PRE_REGISTRATION.md`,
-`scripts/brar/train_brar_bone_loss.py`; split 692 / 99 / 197 patients; checks H1–H5 pass); training
-and the one test pass wait for the decision owner's go (§4). It is for the capstone report and a
-journal version. It is not Stage 4, not in the pipeline, and carries
-no number in the six-page cut. Data: the main checkout's `data/brar/` (git-ignored).
+**BRAR (24 Nov, night):** downloaded and audited, pre-registered, trained and tested once:
+**eligible**. Sources: `RESULTS_LOG` 2026-11-24c and 2026-11-24d; `outputs/brar_bone_loss/`.
+- **The release is patient-level only:** 988 radiographs, one row each, no per-tooth values. A
+  per-tooth model is ruled out.
+- **The result:** a ResNet18 reading only the radiograph estimated worst-tooth radiographic bone
+  loss, as a fraction of root length.
+  - Seed 42, fixed in advance: test MAE 0.104 [0.093, 0.116] on 197 patients.
+  - A median regression on age and sex: 0.136 [0.119, 0.154].
+  - The difference: −0.032 [−0.047, −0.017].
+  - Seeds 43 and 44: 0.097 each.
+- **Caveats to carry:**
+  - one hospital and one device;
+  - 988 of the article's 1,104 patients;
+  - 143 patients entered as 0;
+  - almost all of the gain sits in one of three export formats (159 of 197 patients);
+  - seed 42 is the weakest seed.
+- **Where it goes:** the capstone report and a journal version, in the pre-registered wording
+  (`PRE_REGISTRATION.md` §8). It is not Stage 4, not in the pipeline, and carries no number in
+  the six-page cut.
+- **Not yet done:** the mentor has not been told.
+- **Files:** the data is in the main checkout's `data/brar/` (git-ignored); the weights are
+  local (`models/21_…`, git-ignored).
 
 Full results ledger: **§2**. What's still open and who owns it: **§3–§4**. Publication target:
 **§5**. Where each fact in the codebase lives: **§7**. Machine/environment setup for a fresh
@@ -603,6 +610,11 @@ the external collapse in the table above is at least partly a label mismatch rat
 failure to transfer. **Decided 12 Oct by the decision owner: the branch stays in the paper,
 re-described** (§3; `RESULTS_LOG` 2026-10-12c).
 
+**A periodontal label, separately (BRAR, 24 Nov; not this branch).** On BRAR's worst-tooth
+bone-loss ratio, a ResNet18 reading the whole radiograph beat age and sex on 197 held-out
+patients: MAE 0.104 against 0.136 (§1; `RESULTS_LOG` 2026-11-24d). It is patient-level, from one
+hospital, and not in the pipeline. It changes nothing above.
+
 ### 2.6 All levers attempted — outcomes
 
 | Lever | What | Outcome |
@@ -612,7 +624,7 @@ re-described** (§3; `RESULTS_LOG` 2026-10-12c).
 | A | Multi-corpus detector, 4 corpora, balanced | DENTEX e2e 0.584→0.928 (+34.4pp); Guard 1 (external caries) passes +9.1pp; Guard 2 (Tufts box mAP) fails 0.724→0.585 → **ABLATION**, 2/3. Diagnosed as capacity dilution, not a bug. **The verdict stands; arm 3C was made the Stage-1 default on 11 Oct by a separate decision against it.** |
 | A2 | Frozen-backbone Tufts head fine-tune of Lever A's arm | DENTEX e2e +29.3pp; Guard 1 +8.6pp; Guard 2 fails (0.585→0.593, val recovered, test didn't) → **ABLATION** |
 | **B** | Caries lesion detector (reformulated task) | 2 of 3 cohorts pass → **ADOPTED**, see §2.4 |
-| D | Bone-loss second corpus (BRAR) | Downloaded and audited 24 Nov (`RESULTS_LOG` 2026-11-24c): patient-level only, 988 patients. Target B chosen by committed rules; pre-registered 24 Nov (split 692 / 99 / 197); nothing trained |
+| D | Bone-loss second corpus (BRAR) | Downloaded and audited 24 Nov (`RESULTS_LOG` 2026-11-24c): patient-level only, 988 patients. Target B chosen by committed rules; pre-registered, trained and tested once on 24 Nov → **eligible**: test MAE 0.104 vs 0.136 for age + sex on 197 patients (`RESULTS_LOG` 2026-11-24d). Patient-level; **not a pipeline model** |
 | C, E | Caries gate v5; bigger detector arch | **Skipped** — base-rate-limited by construction / marginal expected gain |
 
 ### 2.7 Today's session (4 Sep, night) — five items closed
@@ -847,8 +859,8 @@ councilled on how** (`RESULTS_LOG` 2026-10-12c,
   fault. A periodontal claim needs a periodontal label.
 - **Two sources of such labels exist.** The Ningxia periodontitis training split (2,000 images,
   region masks; on a pen drive, and locked by the never-train rule). BRAR (*Scientific Data*
-  2025; 1,104 patients, CC BY 4.0, patient-level grades; **not downloaded, every fact about its
-  files unverified**).
+  2025, CC BY 4.0; 988 patients released, patient-level only; **downloaded, audited and tested
+  once on 24 Nov**, see the BRAR bullet below).
 - **In the paper (3 of 3):** re-described as an abnormality-proximity classifier validated at
   crop level; 0.923, "domain shift" and "did not transfer" leave. Draft paragraph in
   `SUBMISSION_TODO.md` §2 item 3.
@@ -890,12 +902,14 @@ councilled on how** (`RESULTS_LOG` 2026-10-12c,
   grades eight times as many DENTEX teeth and has never been tested; `main.tex` still
   describes the previous model; the Docker image is three changes behind. Seeds 43 and 44
   stay git-ignored on the macOS clone.
-- **BRAR, 24 Nov: downloaded and audited, not yet trained on** (`RESULTS_LOG` 2026-11-24c,
-  `PAPER_MATERIAL.md` §8.47). The release is patient-level only: 988 patients, no per-tooth
-  values. The registered target is worst-tooth radiographic bone loss against age and sex
-  priors, not the BRAR grade, which is partly age. It is for the capstone report and a journal
-  version, not the six pages. Pre-registered 24 Nov (`outputs/brar_bone_loss/PRE_REGISTRATION.md`);
-  nothing trained yet.
+- **BRAR, 24 Nov: tested once, eligible.** Sources: `RESULTS_LOG` 2026-11-24c and 2026-11-24d;
+  `PAPER_MATERIAL.md` §7.9, §8.47 and §8.48.
+  - The release is patient-level only: 988 patients, no per-tooth values.
+  - On worst-tooth radiographic bone loss, seed 42 scored test MAE 0.104 against 0.136 for age
+    and sex, under the pre-registered rule.
+  - It is for the capstone report and a journal version, not the six pages.
+  - What is left: write it in the registered wording, with its disclosures (§1), and tell the
+    mentor.
 - **Parked:** a per-tooth classifier trained on the Ningxia training split. One seat for, one
   against; it needs the house rule changed, the pen drive, and the mentor.
 - **Still unasked:** whether the mentor requires the paper to cover periodontal disease.
@@ -1088,7 +1102,7 @@ depends on this.
 | **Decided 14 Oct: the Stage-4 severity grade is withheld by default** (schema 1.5; `--bone-severity-grade` restores it, flagged as not evaluated). Stage 4b was trained on a crop-contrast stand-in (`RESULTS_LOG` 2026-10-13d, 2026-10-14). The Stage-3b caries grade stays, with a line in every report that it has no test. | The mentor should hear it: it changes what the demo shows |
 | **The Stage-1 switch was made without the repo owner or the mentor.** It overrides two pre-registered verdicts, re-scored the locked Ningxia cohort, and put a 51 MB file into git history for good (`arm3c_best.pt`, pushed 11 Oct in `7dd3ff4`). Reverting the default is still one line; the file stays in history either way. Whether either of them has been told since is not recorded in this repo. | They own the repo and the supervision |
 | **DECIDED 24 Nov 2026: adopted** (`RESULTS_LOG` 2026-11-24b; schema 1.7; `models/07` retained and pinned). The mentor has not been told. The row as it stood: **Adopt the retrained Stage-3b head (`models/20_caries_severity_v2/seed42_best.pth`) as `DEF_CARIES_SEVERITY`?** It met its pre-registered rule (test macro-F1 0.772 [0.711, 0.828] vs 0.483 for the best image-blind prior; `RESULTS_LOG` 2026-11-24), but it is not separable from the shipped `models/07` on extern50 (+0.010 [−0.084, +0.109]). What adoption buys is a severity grade with a held-out test. What it costs: a hash pin, a 44.8 MB `.gitignore` exception, new report text and a schema bump, a parity check, and the paper's Table 3 row. Alternatives: keep `models/07` with its "no test" line, or withhold the grade by default as Stage 4b's is. | Changes what every report and the demo show; the decision owner's call, and the mentor should hear it |
-| **Train and test the BRAR Target-B experiment?** Pre-registered 24 Nov (`outputs/brar_bone_loss/PRE_REGISTRATION.md`; `RESULTS_LOG` 2026-11-24c for the audit). It fixes the split (692 / 99 / 197 patients, stratified, seed 42), the 1024 × 512 whole-radiograph input, the recipe, seeds 42–44, the priors (median, age, age + sex) and the rule (seed 42's MAE minus each prior, 95% upper bound below zero), plus the wording for both outcomes. Checks H1–H5 pass. What remains is three training runs (about 30–60 min each on MPS, estimated from H5) and one test pass. | The decision owner's call. It adds a fourth disease-adjacent experiment to the capstone report, outside the six-page cut and the pipeline. The mentor has not been asked whether the paper must cover periodontal disease |
+| **DONE 24 Nov: trained and tested once — eligible** (`RESULTS_LOG` 2026-11-24d). Seed 42's test MAE was 0.104, against 0.136 for age + sex. Training took 17–29 min per seed. What is left for a person: telling the mentor, and whether the capstone report carries it. The row as it stood: **Train and test the BRAR Target-B experiment?** Pre-registered 24 Nov (`outputs/brar_bone_loss/PRE_REGISTRATION.md`; `RESULTS_LOG` 2026-11-24c for the audit). It fixes the split (692 / 99 / 197 patients, stratified, seed 42), the 1024 × 512 whole-radiograph input, the recipe, seeds 42–44, the priors (median, age, age + sex) and the rule (seed 42's MAE minus each prior, 95% upper bound below zero), plus the wording for both outcomes. Checks H1–H5 pass. What remains is three training runs (about 30–60 min each on MPS, estimated from H5) and one test pass. | The decision owner's call. It adds a fourth disease-adjacent experiment to the capstone report, outside the six-page cut and the pipeline. The mentor has not been asked whether the paper must cover periodontal disease |
 | **The Kaggle "dual-labeled" licence is unstated, and the default detector was trained on it.** Acceptable for an ablation; a publication question for a shipped default. | Needs a person to ask the dataset's authors, or a decision to retrain without it |
 | **`models/11` (53 MB) is committed to git, over the ~50 MB rule-4 line, and git history keeps it forever.** Deferred by the 3 Sep handoff decision (needed for a working fresh-clone demo). To undo: `git rm --cached`, restore `.gitignore`, re-host on Drive. | Revisit before any public release |
 | **What else to use `DENTEX/disease/`'s 91 healthy ("saglam") teeth for**, beyond the current Stage-2 eval set and lesion-localisation source | Scoping call, not urgent |

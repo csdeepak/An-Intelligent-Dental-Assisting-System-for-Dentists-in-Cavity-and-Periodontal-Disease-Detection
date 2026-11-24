@@ -10054,3 +10054,118 @@ manuscript now carries is from 2026-10-11g, -i and -j — and one new check, on 
     authors; neither blocks Target B.
   - The mentor has not been told.
   - The six-page conference cut carries no BRAR number (council, 3 of 3).
+
+## 2026-11-24d — BRAR Target B trained once per seed and tested once: eligible — the radiograph estimates worst-tooth bone loss better than age and sex do
+
+- **What was done:** On the decision owner's "Yes, train and test", under the pre-registration
+  (`outputs/brar_bone_loss/PRE_REGISTRATION.md`, `c816524`; the audit is 2026-11-24c):
+  - seeds 42, 43 and 44 were each trained once on 692 patients, with the epoch chosen on 99.
+    No test image was read;
+  - their histories and logs were committed before the test pass (`f021ecd`);
+  - `score` was run once on the 197 test patients, on CPU (`e2e1c52`).
+
+  Nothing was rerun or changed. **It is not a pipeline model.** No default, stage, report field
+  or demo output changes.
+- **Dataset / config:**
+  - **Data:** BRAR release v3: 988 patients, one radiograph each.
+  - **Label:** the worst-tooth bone-loss-to-root-length ratio, 0 to 1.
+  - **Split:** 692 / 99 / 197, by patient, stratified on level × band, seed 42.
+  - **Model:** ImageNet ResNet18, fc → 1, the whole radiograph letterboxed to 1024 × 512.
+  - **Training:** L1 loss; Adam 1e-4, weight decay 1e-4, batch 16; at most 50 epochs, early
+    stop after 10; MPS.
+  - Age, sex and every table column are withheld from the model.
+- **Metrics:**
+  - **Validation (99 patients), best MAE:**
+    - seed 42: 0.101 at epoch 25 of 35 (early stop);
+    - seed 43: 0.095 at epoch 50 of 50, so its best epoch was the registered cap;
+    - seed 44: 0.095 at epoch 45 of 50.
+  - **Test (197 patients):** MAE with a patient bootstrap 95% interval (10,000 resamples,
+    seed 42). Secondaries are rounded to two decimals.
+
+| Arm (197 test patients) | MAE [95% CI] | Spearman | Partial ρ given age | Band κ (quadratic) | Derived level, correct |
+|---|---|---|---|---|---|
+| ResNet18, seed 42 (fixed in advance) | **0.104** [0.093, 0.116] | 0.79 | 0.60 | 0.66 | 131/197 |
+| ResNet18, seed 43 | 0.097 [0.087, 0.108] | 0.82 | 0.66 | 0.68 | 132/197 |
+| ResNet18, seed 44 | 0.097 [0.086, 0.109] | 0.81 | 0.65 | 0.69 | 130/197 |
+| Prior: training median | 0.171 [0.149, 0.195] | — | — | 0.00 | 109/197 |
+| Prior: median regression on age | 0.137 [0.119, 0.155] | 0.65 | 0.02 | 0.45 | 112/197 |
+| Prior: median regression on age + sex | 0.136 [0.119, 0.154] | 0.66 | 0.06 | 0.52 | 112/197 |
+| Secondary: age, sex and the release's tooth counts | 0.140 [0.121, 0.159] | 0.67 | 0.21 | 0.48 | 108/197 |
+
+  - **The rule:** seed 42 minus each registered prior:
+    - minus the median: −0.067 [−0.088, −0.047];
+    - minus age: −0.032 [−0.048, −0.017];
+    - minus age + sex: −0.032 [−0.047, −0.017].
+
+    Every upper bound is below zero: **eligible**.
+  - **The other seeds:** 43 and 44 beat every registered prior on both point estimate and
+    interval. Against age + sex: −0.039 [−0.055, −0.023] and −0.039 [−0.056, −0.023].
+  - **Counts arm (secondary, never deciding):** seed 42 minus it, −0.035 [−0.051, −0.020].
+  - **Bands** (< 15% / 15–33% / > 33%; test 39 / 81 / 77, so each band has at least 25
+    patients): quadratic kappa 0.66 for seed 42, against 0.52 for age + sex.
+  - **Derived level** (predicted ratio × 100 ÷ age, binned at 0.25 / 1.0):
+    - seed 42: 131/197 correct (66.5%), macro-F1 0.51;
+    - the majority training level (2): 112/197 (56.9%);
+    - the age priors put every patient at level 2 (macro-F1 0.24).
+  - **By image height (export format)**, seed 42 against age + sex, descriptive only, no
+    interval:
+
+    | Format | Patients | Seed 42 | Age + sex |
+    |---|---|---|---|
+    | 1316 px | 159 | 0.107 | 0.146 |
+    | 1480 px | 14 | 0.106 | 0.110 |
+    | 1536 px (the footer format) | 24 | 0.085 | 0.088 |
+
+    The 1316 px format carries 97.9% of the total gain: arithmetic on the saved per-patient
+    rows.
+- **Key decision or insight:**
+  1. **The registered sentence** (pre-registration §8, eligible):
+
+     > "On 197 held-out patients from one hospital and one device (BRAR, Xia et al. 2025), a
+     > ResNet18 reading only the panoramic radiograph estimated radiographic bone loss at the most
+     > affected tooth (as a fraction of root length) with MAE 0.104 [0.093, 0.116], against 0.136
+     > [0.119, 0.154] for a median regression on age and sex (difference −0.032 [−0.047, −0.017]).
+     > Two further runs gave 0.097 [0.087, 0.108] and 0.097 [0.086, 0.109]. The label is
+     > radiographic and patient-level; it is not a periodontitis diagnosis, stage or grade."
+
+  2. **The model reads more than age.** Its partial Spearman given age is 0.60, against 0.06 for
+     age + sex. It also beats a regression on the release's counts of lost teeth, implants,
+     residual roots and functional pairs. What in the image it reads is not shown; no
+     attribution was registered.
+  3. **The gain sits in one export format.** In the other two formats (38 patients) age + sex
+     already errs less, and seed 42 is 0.003–0.004 better. That is not shown to be anything.
+     The footer format is not where the gain comes from.
+  4. **Seed 42, fixed in advance, is the weakest of the three** (0.104 against 0.097 and
+     0.097). It stays the reported model; no seed is chosen after the test.
+  5. **Seed 43 was still improving at the 50-epoch cap.** The cap was registered and is not
+     raised.
+  6. **The first periodontal result in this project.** It is not Stage 4: Stage 4a stays an
+     abnormality flag, and nothing in the pipeline changes.
+  7. **Rounding.** MAEs are quoted to three decimals. At four decimals, rounding the stored
+     five-decimal values is ambiguous where they end in 5: age + sex is exactly 0.136153, the
+     median 0.171249, seed 43 0.096845, from `test_rows.json`. The test-pass commit message
+     first rounded two of these wrongly at four decimals. It was amended before anything was
+     pushed, and only its message changed.
+- **Source:**
+  - outputs:
+    - `outputs/brar_bone_loss/test_summary.json`
+    - `test_rows.json`
+    - `score_stdout.log`
+    - `train_seed{42,43,44}.log`
+  - `models/21_brar_worst_tooth_bone_loss/seed*_history.json` and `run_summary.txt`
+  - `scripts/brar/train_brar_bone_loss.py`
+- **Follow-ups:**
+  - **Write it up.** The BRAR section of the capstone report and a journal version, in the
+    registered wording, with these disclosures:
+    - one hospital and one device;
+    - 988 of the article's 1,104 patients;
+    - 143 patients entered as exactly 0;
+    - the footer format;
+    - the gain sitting in one export format;
+    - seed 42 being the weakest seed.
+  - **Not in the six-page conference cut** (council, 3 of 3). The mentor has not been told.
+  - **Not registered, not computed:**
+    - error on the 143 zero-labelled patients;
+    - attribution maps;
+    - a test at another hospital. No open corpus with this label exists.
+  - **Weights:** 44.8 MB each, local only. They are never committed.

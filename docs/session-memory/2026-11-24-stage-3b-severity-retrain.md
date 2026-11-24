@@ -186,3 +186,39 @@ Branch `claude/brar-bone-loss-audit`, cut from `origin/main` at `8ad1ebf`. Nothi
 - **Validation context only:** prior MAE 0.182 / 0.154 / 0.155, counts 0.153.
 - **Next:** on the owner's go, train seeds 42, 43 and 44 once each, freeze the histories in a
   commit, then run `score` once and log.
+
+## Addendum: BRAR Target B trained and tested (same session)
+
+- **On the user's "Yes, train and test":**
+  - trained seeds 42, 43 and 44 once each, in one background run (about 17, 25 and 29 min on
+    MPS). Best validation MAE: 0.101 / 0.095 / 0.095;
+  - committed the histories and logs before scoring (`f021ecd`);
+  - ran `score` once (`e2e1c52`): **eligible**. Seed 42's test MAE was 0.104 [0.093, 0.116],
+    against 0.136 [0.119, 0.154] for age + sex. Seeds 43 and 44: 0.097 each;
+  - wrote `models/21_brar_worst_tooth_bone_loss/run_summary.txt`;
+  - logged the result in:
+    - `RESULTS_LOG` 2026-11-24d;
+    - `model_metrics.md`;
+    - `PAPER_MATERIAL.md` §7.9 and §8.48;
+    - `transfer.md`;
+    - `models/README.md` and `data/README.md`.
+- **Decisions:**
+  - **Seed 42 stays the reported model, although it is the weakest seed.** It was fixed in
+    advance.
+  - **The epoch cap was not raised, though seed 43 peaked at 50.** The cap was registered.
+  - **MAE is quoted to three decimals.** Several stored five-decimal values end in 5, so
+    rounding them to four decimals was ambiguous. The exact point MAEs were computed from
+    `test_rows.json`. The test-pass commit message first rounded two of them wrongly; it was
+    amended before anything was pushed, and only the message changed.
+  - **The by-format numbers carry no interval,** as registered. The 97.9% share of the gain is
+    arithmetic on the saved rows.
+- **Open questions:**
+  - **What the model reads.** No attribution was registered. Does the owner want a separately
+    registered analysis?
+  - **Error on the 143 patients labelled 0.** Not registered, not computed.
+  - **The mentor.** They have not been told. Will the capstone report carry the section?
+- **Next steps:**
+  1. Write the BRAR section of the capstone report in the pre-registered wording, with the
+     disclosures (`PAPER_MATERIAL.md` §9).
+  2. Tell the mentor.
+  3. Push the branch or open a PR when the user asks. Nothing is pushed yet.
