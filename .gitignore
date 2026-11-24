@@ -79,6 +79,8 @@ models/19_bone_severity_overlap/*.pth
 # committed, like every other DEF_* checkpoint, so a fresh clone runs the pipeline. 44.8 MB.
 models/20_caries_severity_v2/*.pth
 !models/20_caries_severity_v2/seed42_best.pth
+# BRAR Target B (24 Nov 2026): a paper experiment, not a pipeline model -- every seed stays local.
+models/21_brar_worst_tooth_bone_loss/*.pth
 models/*.pkl
 models/checkpoints/
 # YOLO detector weights are ~51 MB each (GitHub warns above 50 MB): kept on local

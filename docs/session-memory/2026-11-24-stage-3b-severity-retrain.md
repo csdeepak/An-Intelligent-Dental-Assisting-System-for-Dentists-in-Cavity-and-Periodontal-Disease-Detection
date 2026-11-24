@@ -167,3 +167,22 @@ Branch `claude/brar-bone-loss-audit`, cut from `origin/main` at `8ad1ebf`. Nothi
      priors.
    - Commit both before any training.
 2. Train seeds 42–44 once each, freeze them, run one test pass, then log the result.
+
+## Addendum: BRAR Target B pre-registered (same session)
+
+- **On the user's "Yes, pre-register":**
+  - wrote `scripts/brar/train_brar_bone_loss.py` (`split` / `check` / `train` / `score` /
+    `report`) and `outputs/brar_bone_loss/PRE_REGISTRATION.md`;
+  - made the split once: 692 / 99 / 197 patients, stratified on level × band, seed 42,
+    `split.json`;
+  - ran `check`: H1–H5 pass.
+  - `.gitignore` now keeps every `models/21_*` weight local.
+- **Choices fixed before any training, none tuned:**
+  - input: the whole radiograph letterboxed to 1024 × 512;
+  - batch 16, L1 loss, rotation ±5° (the crop recipe's 32 and 10°, halved for the larger input);
+  - predictions clipped to [0, 1];
+  - priors: median, age, age + sex, by median regression;
+  - counts arm: secondary, never deciding.
+- **Validation context only:** prior MAE 0.182 / 0.154 / 0.155, counts 0.153.
+- **Next:** on the owner's go, train seeds 42, 43 and 44 once each, freeze the histories in a
+  commit, then run `score` once and log.

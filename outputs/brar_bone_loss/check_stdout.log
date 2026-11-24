@@ -1,0 +1,8 @@
+objc[37117]: Class AVFFrameReceiver is implemented in both /opt/anaconda3/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x1067e83a8) and /opt/anaconda3/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x7011cac3a8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[37117]: Class AVFAudioReceiver is implemented in both /opt/anaconda3/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x1067e83f8) and /opt/anaconda3/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x7011cac3f8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+H1 data: meta md5 146769878e2362fdca14922508d30fcd; 988 patients; images present True; split covers every patient once; counts {'train': 692, 'val': 99, 'test': 197} -> pass
+H2 images: 692 train and 99 val radiographs letterboxed to 512x1024 in 5s -> pass
+H3 level cuts, bands, priors and secondary metrics on hand-worked examples -> pass
+H4 near-duplicates: audit A8 compared all 988 radiographs pairwise (MD5; pHash <= 6 and dHash <= 4): 0 patients in a pair -> pass
+H5 loop: one epoch on 64 train radiographs (batch 16, mps) ran in 6.6s -> pass (numbers discarded)
+context: prior MAE on validation {'pred_median': 0.18206, 'pred_age': 0.15389, 'pred_age_sex': 0.15501, 'pred_counts': 0.15276}
