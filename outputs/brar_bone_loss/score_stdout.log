@@ -1,0 +1,29 @@
+objc[38364]: Class AVFFrameReceiver is implemented in both /opt/anaconda3/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x1025403a8) and /opt/anaconda3/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x1575103a8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[38364]: Class AVFAudioReceiver is implemented in both /opt/anaconda3/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x1025403f8) and /opt/anaconda3/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x1575103f8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+197 rows -> test_rows.json
+/Users/chennupatigunadeep/Downloads/Capstone/Deepak impleentation/An-Intelligent-Dental-Assisting-System-for-Dentists-in-Cavity-and-Periodontal-Disease-Detection/.claude/worktrees/stage-4b-retrain-preflight-6d676a/scripts/brar/train_brar_bone_loss.py:220: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return {"spearman": round(float(spearmanr(y, pred)[0]), 4),
+/opt/anaconda3/lib/python3.12/site-packages/numpy/lib/function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/opt/anaconda3/lib/python3.12/site-packages/numpy/lib/function_base.py:2898: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+  pred_42        MAE 0.1042 [0.09296, 0.11605]  rho 0.7871  partial rho|age 0.5968  kappa 0.6578  level F1 0.5115
+  pred_43        MAE 0.0969 [0.08654, 0.10769]  rho 0.8231  partial rho|age 0.6605  kappa 0.6783  level F1 0.5485
+  pred_44        MAE 0.0970 [0.08612, 0.10852]  rho 0.8143  partial rho|age 0.6475  kappa 0.6851  level F1 0.5275
+  pred_median    MAE 0.1713 [0.14868, 0.19463]  rho nan  partial rho|age nan  kappa 0.0  level F1 0.3136
+  pred_age       MAE 0.1365 [0.11921, 0.15468]  rho 0.6546  partial rho|age 0.0216  kappa 0.4502  level F1 0.2416
+  pred_age_sex   MAE 0.1361 [0.11854, 0.15435]  rho 0.656  partial rho|age 0.0631  kappa 0.5208  level F1 0.2416
+  pred_counts    MAE 0.1396 [0.12124, 0.15858]  rho 0.6736  partial rho|age 0.2119  kappa 0.4842  level F1 0.2578
+  seed42_minus_median: {'mae_difference': -0.06704, 'ci95': [-0.08809, -0.04701], 'upper_below_zero': True}
+  seed42_minus_age: {'mae_difference': -0.03231, 'ci95': [-0.04773, -0.01715], 'upper_below_zero': True}
+  seed42_minus_age_sex: {'mae_difference': -0.03194, 'ci95': [-0.04743, -0.01653], 'upper_below_zero': True}
+  seed42_minus_counts: {'mae_difference': -0.03541, 'ci95': [-0.0513, -0.01981], 'upper_below_zero': True}
+  seed43_minus_median: {'mae_difference': -0.0744, 'ci95': [-0.09657, -0.05262], 'upper_below_zero': True}
+  seed43_minus_age: {'mae_difference': -0.03968, 'ci95': [-0.05562, -0.02376], 'upper_below_zero': True}
+  seed43_minus_age_sex: {'mae_difference': -0.03931, 'ci95': [-0.05524, -0.02337], 'upper_below_zero': True}
+  seed43_minus_counts: {'mae_difference': -0.04278, 'ci95': [-0.05912, -0.02642], 'upper_below_zero': True}
+  seed44_minus_median: {'mae_difference': -0.07423, 'ci95': [-0.09644, -0.05198], 'upper_below_zero': True}
+  seed44_minus_age: {'mae_difference': -0.0395, 'ci95': [-0.05597, -0.02298], 'upper_below_zero': True}
+  seed44_minus_age_sex: {'mae_difference': -0.03913, 'ci95': [-0.05567, -0.02264], 'upper_below_zero': True}
+  seed44_minus_counts: {'mae_difference': -0.0426, 'ci95': [-0.05965, -0.0256], 'upper_below_zero': True}
+eligible: True
