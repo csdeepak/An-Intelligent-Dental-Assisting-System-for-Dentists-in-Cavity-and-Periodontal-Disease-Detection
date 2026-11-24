@@ -1,0 +1,54 @@
+objc[37528]: Class AVFFrameReceiver is implemented in both /opt/anaconda3/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x104fec3a8) and /opt/anaconda3/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x1584a83a8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[37528]: Class AVFAudioReceiver is implemented in both /opt/anaconda3/lib/python3.12/site-packages/cv2/.dylibs/libavdevice.61.3.100.dylib (0x104fec3f8) and /opt/anaconda3/lib/python3.12/site-packages/av/.dylibs/libavdevice.61.3.100.dylib (0x1584a83f8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+train 692 radiographs   val 99 radiographs   input 512x1024
+  epoch  1  train L1 0.3120  val MAE 0.1773  lr 1.0e-04  28s
+  epoch  2  train L1 0.1516  val MAE 0.1417  lr 1.0e-04  29s
+  epoch  3  train L1 0.1232  val MAE 0.1180  lr 1.0e-04  28s
+  epoch  4  train L1 0.1084  val MAE 0.1358  lr 1.0e-04  28s
+  epoch  5  train L1 0.1245  val MAE 0.1143  lr 1.0e-04  28s
+  epoch  6  train L1 0.1060  val MAE 0.1127  lr 1.0e-04  28s
+  epoch  7  train L1 0.0985  val MAE 0.1113  lr 1.0e-04  28s
+  epoch  8  train L1 0.1045  val MAE 0.1160  lr 1.0e-04  28s
+  epoch  9  train L1 0.0934  val MAE 0.1253  lr 1.0e-04  28s
+  epoch 10  train L1 0.0928  val MAE 0.1312  lr 1.0e-04  28s
+  epoch 11  train L1 0.0874  val MAE 0.1128  lr 1.0e-04  28s
+  epoch 12  train L1 0.0912  val MAE 0.1155  lr 1.0e-04  28s
+  epoch 13  train L1 0.0751  val MAE 0.1102  lr 1.0e-04  28s
+  epoch 14  train L1 0.0721  val MAE 0.1079  lr 1.0e-04  28s
+  epoch 15  train L1 0.0829  val MAE 0.1290  lr 1.0e-04  28s
+  epoch 16  train L1 0.0742  val MAE 0.1127  lr 1.0e-04  28s
+  epoch 17  train L1 0.0723  val MAE 0.1427  lr 1.0e-04  28s
+  epoch 18  train L1 0.0796  val MAE 0.1111  lr 1.0e-04  28s
+  epoch 19  train L1 0.0729  val MAE 0.1152  lr 1.0e-04  28s
+  epoch 20  train L1 0.0740  val MAE 0.1068  lr 1.0e-04  28s
+  epoch 21  train L1 0.0725  val MAE 0.1172  lr 1.0e-04  28s
+  epoch 22  train L1 0.0697  val MAE 0.1061  lr 1.0e-04  28s
+  epoch 23  train L1 0.0755  val MAE 0.1038  lr 1.0e-04  28s
+  epoch 24  train L1 0.0623  val MAE 0.1062  lr 1.0e-04  28s
+  epoch 25  train L1 0.0692  val MAE 0.1041  lr 1.0e-04  29s
+  epoch 26  train L1 0.0629  val MAE 0.1063  lr 1.0e-04  29s
+  epoch 27  train L1 0.0577  val MAE 0.1250  lr 1.0e-04  29s
+  epoch 28  train L1 0.0689  val MAE 0.1054  lr 1.0e-04  34s
+  epoch 29  train L1 0.0636  val MAE 0.1036  lr 1.0e-04  35s
+  epoch 30  train L1 0.0668  val MAE 0.1117  lr 1.0e-04  34s
+  epoch 31  train L1 0.0662  val MAE 0.1276  lr 1.0e-04  34s
+  epoch 32  train L1 0.0570  val MAE 0.1088  lr 1.0e-04  34s
+  epoch 33  train L1 0.0544  val MAE 0.1034  lr 1.0e-04  34s
+  epoch 34  train L1 0.0570  val MAE 0.1069  lr 1.0e-04  33s
+  epoch 35  train L1 0.0619  val MAE 0.1078  lr 1.0e-04  31s
+  epoch 36  train L1 0.0638  val MAE 0.1043  lr 1.0e-04  28s
+  epoch 37  train L1 0.0555  val MAE 0.0980  lr 1.0e-04  29s
+  epoch 38  train L1 0.0579  val MAE 0.1071  lr 1.0e-04  29s
+  epoch 39  train L1 0.0591  val MAE 0.1421  lr 1.0e-04  31s
+  epoch 40  train L1 0.0653  val MAE 0.1003  lr 1.0e-04  29s
+  epoch 41  train L1 0.0525  val MAE 0.1017  lr 1.0e-04  29s
+  epoch 42  train L1 0.0500  val MAE 0.0979  lr 1.0e-04  30s
+  epoch 43  train L1 0.0507  val MAE 0.0970  lr 1.0e-04  31s
+  epoch 44  train L1 0.0465  val MAE 0.0986  lr 1.0e-04  31s
+  epoch 45  train L1 0.0581  val MAE 0.0962  lr 1.0e-04  32s
+  epoch 46  train L1 0.0497  val MAE 0.0965  lr 1.0e-04  32s
+  epoch 47  train L1 0.0433  val MAE 0.0983  lr 1.0e-04  33s
+  epoch 48  train L1 0.0504  val MAE 0.0983  lr 1.0e-04  31s
+  epoch 49  train L1 0.0506  val MAE 0.0983  lr 1.0e-04  33s
+  epoch 50  train L1 0.0484  val MAE 0.0951  lr 1.0e-04  34s
+seed 43: best validation MAE 0.09508 at epoch 50 of 50 -> seed43_best.pth  sha256 f67eac430d9f
