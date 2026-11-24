@@ -1,0 +1,196 @@
+{
+ "source": "data/brar/extracted (Figshare 30155974 v3 zip, md5 4df0368a88f23f403958e6b371057f11)",
+ "plan": "outputs/brar_bone_loss/AUDIT_PLAN.md (7fc30cb)",
+ "columns": [
+  "File name",
+  "Age",
+  "Gender",
+  "Bone resorption",
+  "Bone resorption Age",
+  "Level",
+  "Number of missing teeth",
+  "Implant",
+  "Residual root",
+  "Functional tooth logarithm"
+ ],
+ "A1": {
+  "patient_rows": 988,
+  "images": 988,
+  "article_patients": 1104,
+  "rows_joining_one_image": 988,
+  "duplicate_file_names": 0,
+  "images_without_row": 0
+ },
+ "A2": {
+  "age_out_of_range_or_noninteger": 0,
+  "gender_values": {
+   "0": 503,
+   "1": 485
+  },
+  "gender_note": "coded 0/1 in the release, M/F in the codebook; which is which is not stated",
+  "age_min_median_max": [
+   18,
+   37.0,
+   75
+  ]
+ },
+ "A3": {
+  "brar_eq_100_ratio_over_age": 988,
+  "brar_eq_ratio_over_age": 143,
+  "level_eq_binned_brar": 988,
+  "folder_eq_level": 988,
+  "brar_on_a_cut_point": 0,
+  "rows": 988,
+  "per_tooth_identities": "not applicable: no per-tooth columns released"
+ },
+ "A4": {
+  "ratio_min_max": [
+   0.0,
+   1.0
+  ],
+  "brar_scale": "percent (BRAR = 100 x ratio / age)"
+ },
+ "A5": {
+  "tooth_level_columns": [
+   "Functional tooth logarithm"
+  ],
+  "teeth_with_bl_mm_per_patient": 0,
+  "note": "the release has one row per patient; no tooth_id, bl_mm, rl_mm or per-tooth ratio"
+ },
+ "A6": {
+  "ratio_missing": 0
+ },
+ "A7": {
+  "exif_tag_counts": {},
+  "jpeg_comments": 988,
+  "visual_sample_seed42": [
+   "patient_image_000675_d0dba229.jpg",
+   "patient_image_000133_8269774b.jpg",
+   "patient_image_000044_069a1491.jpg",
+   "patient_image_000780_7404e85c.jpg",
+   "patient_image_000300_865c8039.jpg",
+   "patient_image_000269_36d706fb.jpg",
+   "patient_image_000247_f89a6d0e.jpg",
+   "patient_image_000161_2c258c0e.jpg",
+   "patient_image_000775_656a6578.jpg",
+   "patient_image_000123_1ebadac8.jpg",
+   "patient_image_000713_278198c0.jpg",
+   "patient_image_000779_3e8dcf4c.jpg",
+   "patient_image_000934_34fc5702.jpg",
+   "patient_image_000579_51b396db.jpg",
+   "patient_image_000108_58d95f86.jpg",
+   "patient_image_000625_0adf8250.jpg",
+   "patient_image_000451_0d40c3ec.jpg",
+   "patient_image_000051_004f2f5d.jpg",
+   "patient_image_000049_157393ab.jpg",
+   "patient_image_000114_531bba93.jpg",
+   "patient_image_000242_f0ec8ed0.jpg",
+   "patient_image_000257_752a3001.jpg",
+   "patient_image_000537_fe1e9818.jpg",
+   "patient_image_000637_f11f3ab0.jpg",
+   "patient_image_000046_7bb08579.jpg",
+   "patient_image_000595_83f35693.jpg",
+   "patient_image_000222_159b7de2.jpg",
+   "patient_image_000754_959252bf.jpg",
+   "patient_image_000686_fd5f5f8e.jpg",
+   "patient_image_000739_0dd0bdeb.jpg"
+  ],
+  "visual_result": "pass",
+  "visual_note": "30 images (seed 42) viewed at 1000x500 per tile: R/L side markers only; no age, date, name or drawn measurement lines. One export format (2976x1536, 143 images; checked on the 4 sampled images that show it) adds a boxed 'L' and an 'ORTHOPANTOMOGRAPH' footer strip -- a device-format marker; its label mix is A10 level_by_image_height (1536). Orthodontic brackets, crowns and root fillings appear as clinical content."
+ },
+ "A8": {
+  "md5_identical_pairs": [],
+  "close_under_both_pairs": [],
+  "patients_in_pairs": 0
+ },
+ "A9": {
+  "ratio_zero": 143,
+  "ratio_one": 17,
+  "mean_age_by_level": {
+   "1": 29.22,
+   "2": 43.35,
+   "3": 42.04
+  },
+  "nonzero_ratio_percentiles_1_5_10_25_50_75_95": [
+   0.0759,
+   0.1343,
+   0.1699,
+   0.233,
+   0.315,
+   0.4644,
+   0.825
+  ],
+  "level_counts": {
+   "1": 170,
+   "2": 560,
+   "3": 258
+  },
+  "ratio_zero_by_level": {
+   "1": 143
+  },
+  "aap_like_bands_lt15_15to33_gt33": [
+   197,
+   406,
+   385
+  ],
+  "diagnosis_or_ethics_fields": []
+ },
+ "A10": {
+  "sizes": {
+   "2795x1316": 309,
+   "2796x1316": 222,
+   "2976x1536": 143,
+   "2786x1316": 110,
+   "2775x1480": 52,
+   "2787x1316": 51,
+   "2794x1316": 30,
+   "2785x1316": 14,
+   "2793x1316": 14,
+   "2790x1316": 8,
+   "2791x1316": 6,
+   "2797x1316": 5,
+   "2789x1316": 5,
+   "2459x1316": 3,
+   "2784x1316": 3,
+   "2792x1316": 2,
+   "2788x1316": 2,
+   "2783x1316": 2,
+   "2781x1316": 2,
+   "2770x1316": 1,
+   "2457x1316": 1,
+   "2767x1316": 1,
+   "2771x1316": 1,
+   "2798x1316": 1
+  },
+  "modes": {
+   "RGB": 988
+  },
+  "extensions": [
+   ".jpg"
+  ],
+  "level_by_image_height": {
+   "1316": {
+    "1": 144,
+    "2": 438,
+    "3": 211
+   },
+   "1480": {
+    "1": 5,
+    "2": 26,
+    "3": 21
+   },
+   "1536": {
+    "1": 21,
+    "2": 96,
+    "3": 26
+   }
+  },
+  "ratio_zero_by_image_height": {
+   "1316": 118,
+   "1480": 4,
+   "1536": 21
+  }
+ },
+ "stops": [],
+ "verdict": "PASS"
+}

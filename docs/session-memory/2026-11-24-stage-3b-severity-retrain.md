@@ -102,3 +102,68 @@ No Ningxia data was read.
    replaced head, and scene 19 and Part 3 counts have moved.
 5. Push this branch and merge to `main` when the owner asks. Four commits from the first half,
    plus this change.
+
+---
+
+# Later the same session: the video, then BRAR's council and audit
+
+Branch `claude/brar-bone-loss-audit`, cut from `origin/main` at `8ad1ebf`. Nothing pushed.
+
+## What was done
+
+1. **The panel video was rebuilt** for the tested Stage-3b head, in plainer language, on the video
+   branch. The user merged it into `main` (PR #2). Several panel statements were simplified in
+   chat; none of them changed a file.
+2. **Council on BRAR** (three seats: methodology on Opus, feasibility on Sonnet, clinical claims
+   on Opus). Brief: the session scratchpad's `council_brar_brief.md`.
+   - **Agreed 3 of 3:**
+     - audit before pre-registering;
+     - the target is worst-tooth radiographic bone loss from the whole radiograph, against age
+       and sex priors;
+     - the BRAR grade only as a derived secondary;
+     - no per-tooth model, no pipeline field, no number in the six-page cut.
+3. **Decision rules committed before the download:** `7fc30cb`,
+   `outputs/brar_bone_loss/AUDIT_PLAN.md`, plus the `.gitignore` rules for `data/brar` and the
+   `outputs/brar_bone_loss/` whitelist.
+4. **Downloaded on the user's "Yes, download":**
+   - the 467.6 MB zip into the main checkout's `data/brar/raw/`; MD5 equal to Figshare's;
+   - `data/brar/.gitignore` set to `*`, and a symlink from this worktree;
+   - the listing checked safe, then the zip extracted.
+5. **Audit** (`scripts/brar/audit_brar.py audit`) **passes every check**
+   (`outputs/brar_bone_loss/audit_summary.json`; `RESULTS_LOG` 2026-11-24c; `PAPER_MATERIAL.md`
+   §8.47).
+   - It covers 988 patients, one row and one image each, all patient-level.
+   - Its first run stopped at A2 on the script's own wrong guess about the gender coding. The
+     fix is recorded, and the first run's output is kept.
+
+## Decisions made
+
+- **Target B, per the committed tree.** The release has no per-tooth values, which rules a
+  per-tooth model out entirely. The ratio is a fraction and BRAR is in percent, so the level is
+  derived as a secondary.
+- **The 1,104 → 988 shortfall is disclosed, not treated as a stop.** The plan's A1 tests the
+  join between rows and images, and that join is perfect. Changing the rule afterwards would be
+  the post-hoc move the plan exists to prevent.
+- **The A2 amendment is a bug fix, not a loosened rule.** The plan said "sex M/F"; the release
+  codes 0 / 1. The script had guessed {1, 2}.
+- **The data lives in the main checkout, not the worktree.** It follows the `ufba425` precedent
+  and survives the worktree being removed.
+- **The contact sheets stay under `data/brar/audit_sheets/` (git-ignored).** `outputs/brar_bone_loss/**`
+  is whitelisted, so a PNG put there would be tracked.
+
+## Open questions
+
+- Why 116 of the article's patients are missing from the release, and which gender code is which.
+  Both are questions for the authors, and neither blocks Target B.
+- Whether the mentor requires periodontal coverage. Still unasked.
+
+## Next steps
+
+1. If the decision owner says go: write `outputs/brar_bone_loss/PRE_REGISTRATION.md` and fork the
+   trainer from `scripts/dentex/train_caries_severity_v2.py`.
+   - The pre-registration fixes the split, input resolution, recipe, the seeds, the priors, the
+     MAE eligibility rule, and the wording for both outcomes.
+   - The trainer needs a whole-radiograph loader, L1 loss, and median, age and age-plus-sex
+     priors.
+   - Commit both before any training.
+2. Train seeds 42–44 once each, freeze them, run one test pass, then log the result.

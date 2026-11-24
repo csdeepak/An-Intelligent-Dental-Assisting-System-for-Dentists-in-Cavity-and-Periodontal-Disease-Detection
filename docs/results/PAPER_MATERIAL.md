@@ -2759,7 +2759,7 @@ give a clean number for the wrong thing. A periodontal claim needs a periodontal
 | Source | Label | Status |
 |---|---|---|
 | Ningxia, periodontitis training split | 2,000 images, expert region masks | Public; not on this machine (11.2 GB on a pen drive, left there on purpose). The house rule forbids training on Ningxia. About a third of detected teeth fall inside the region at three of four hospitals, and no patient is healthy, so a per-tooth label from it is largely geometry |
-| BRAR (Xia et al., *Scientific Data* 2025) | 1,104 patients, bone loss over root length at the worst tooth, divided by age, in three grades | CC BY 4.0, open, **not downloaded**. Patient-level, one hospital, no boxes. Published baseline 63.3% accuracy. Because age is in the label, an age-only predictor is an image-blind baseline for it |
+| BRAR (Xia et al., *Scientific Data* 2025) | 1,104 patients, bone loss over root length at the worst tooth, divided by age, in three grades | CC BY 4.0, open; **downloaded and audited 24 Nov 2026 (§8.47): 988 patients released, patient-level only, no per-tooth values**. One hospital, no boxes. Published baseline 63.3% accuracy. Because age is in the label, an age-only predictor is an image-blind baseline for it |
 
 `main.tex` 1273–1275 says no second annotated periodontal corpus exists in this project. Reword
 it: none was used.
@@ -3186,6 +3186,47 @@ changed; 10 of 40 flagged teeth in 8 reports changed grade.
   - The priors are weak for this label (0.44–0.48): tooth position carries little information
     about depth.
   - About four in ten deep-caries calls on truly carious teeth are wrong (50 of 116 for seed 42).
+
+---
+
+### 8.47 BRAR audited before any training: what the release supports
+
+*24 Nov 2026. `RESULTS_LOG` 2026-11-24c. Decision rules committed before the download
+(`outputs/brar_bone_loss/AUDIT_PLAN.md`, `7fc30cb`); results in
+`outputs/brar_bone_loss/audit_summary.json`. Nothing trained.*
+
+**What the release is.**
+
+- **Patient-level only.** 988 radiographs, one per patient, and one row per patient. There is no
+  per-tooth measurement and no tooth identity.
+- **Smaller than the article.** The article reports 1,104 patients; 116 (10.5%) are not in the
+  release, and no file seen says why.
+- **The label is the worst-tooth ratio.** "Bone resorption" is the worst-tooth bone-loss-to-
+  root-length ratio, stored as a fraction.
+- **BRAR is stored in percent.** It equals 100 × ratio ÷ age, and the level is that value binned
+  at 0.25 / 1.0. Both hold on 988 of 988 rows. The cut points are the indirect-evidence rule of
+  the 2017 AAP/EFP *Grade*: a rate-of-progression index, not severity and not Stage.
+- **Clean on the checks that would block training:**
+  - no copies or near-duplicates;
+  - no age, date or name burned into the 30 images viewed;
+  - no missing label.
+
+**What follows for the paper.**
+
+- **What a BRAR experiment can claim.** Only a patient-level claim: worst-tooth radiographic bone
+  loss estimated from the whole radiograph, against age and sex. Nothing per tooth, and nothing
+  for the pipeline's per-tooth Stage 4.
+- **The level is age-driven.** Mean age is 29.2 at level 1 against 43.3 and 42.0 at levels 2 and
+  3. An image-only model of the level partly reads age, which is why the registered target is
+  the ratio itself.
+- **Disclosures any write-up needs:**
+  - 143 patients are recorded as exactly 0 bone loss, while the nonzero values start near 7.6%
+    (1st percentile). "No loss" looks entered, not measured.
+  - 17 patients sit at exactly 1.0.
+  - The codebook and the protocol PDF describe a richer table than the one released (per-tooth
+    millimetres, tooth IDs, sex as M/F); the release codes sex 0 / 1 with no key.
+  - One hospital and one device. One export format (143 images) carries a visible
+    "ORTHOPANTOMOGRAPH" footer.
 
 ---
 

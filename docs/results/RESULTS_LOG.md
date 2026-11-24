@@ -9976,3 +9976,81 @@ manuscript now carries is from 2026-10-11g, -i and -j — and one new check, on 
   - Rebuild the Docker image: it loads the defaults at build time.
   - Tell the mentor: the demo's deep-caries labels change.
   - The panel video's scene 10 ("validated, never tested") now describes the replaced head.
+
+## 2026-11-24c — BRAR downloaded and audited before any training: every check passes; the release is patient-level only (988 of the article's 1,104 patients, no per-tooth measurements)
+
+- **What was done:** The decision owner asked to "progress with BRAR". A three-seat council
+  (methodology, feasibility, clinical claims) chose the target and the audit. Its decision rules
+  were committed **before** the download (`7fc30cb`, `outputs/brar_bone_loss/AUDIT_PLAN.md`), so
+  what the audit showed could not steer the target. On the owner's "Yes, download":
+  - the Figshare v3 zip was saved to the main checkout's `data/brar/raw/` (git-ignored; a
+    symlink in worktrees): 467,619,532 B, MD5 `4df0368a88f23f403958e6b371057f11`, equal to
+    Figshare's computed MD5;
+  - its listing was checked before extraction (988 JPEG, one CSV, no unsafe entry);
+  - it was extracted and audited read-only against checks A1–A10, with `python -I`.
+
+  Nothing was trained and no split was made.
+- **Dataset / config:** BRAR (Xia et al., *Scientific Data* 2025, CC BY 4.0): `meta_data.csv` and
+  `level_{1,2,3}/*.jpg`. Script `scripts/brar/audit_brar.py` (`listing`, `extract`, `audit`).
+- **Metrics:** none for a model. Audit results (`outputs/brar_bone_loss/audit_summary.json`):
+  - **A1, counts.** 988 patient rows and 988 images; every row joins exactly one image.
+    **The article reports 1,104 patients: 116 (10.5%) are not in the release**, and no file seen
+    says why. Not a stop under the plan, whose A1 tests the join; disclosed.
+  - **The release is not the codebook.** It has ten patient-level columns: file name, age, gender,
+    "Bone resorption", "Bone resorption Age", level, number of missing teeth, implant, residual
+    root, "Functional tooth logarithm". There is no `tooth_id`, `bl_mm`, `rl_mm` or per-tooth
+    ratio. "Bone resorption" is the worst-tooth BL/RL ratio (the codebook's `max_bl_rl_ratio`).
+  - **A3 and A4, identities and scale.** On 988 of 988 rows:
+    - "Bone resorption Age" = 100 × ratio ÷ age;
+    - level = that value binned at 0.25 / 1.0;
+    - the image's folder = its level.
+
+    The ratio is stored as a fraction (0 to 1) and the BRAR in percent units. The cut points are
+    therefore the indirect-evidence rule of the 2017 AAP/EFP *Grade*, a rate of progression
+    rather than severity.
+  - **A2, patient fields.** Age 18–75, median 37. Gender is coded 0 / 1 (503 / 485), and no file
+    says which is which. The first run stopped here because the script expected {1, 2}, its own
+    guess and not a rule of the plan. A2 was amended to "exactly two codes, none missing"; the
+    first run's output is kept (`audit_run1_stdout.log`).
+  - **A6, missing target.** None missing.
+  - **A8, near-duplicates.** No MD5 copy, and no pair close under both perceptual hashes.
+  - **A7, burned-in text.**
+    - Metadata: no EXIF. Every JPEG carries the encoder comment "LEAD Technologies Inc. V1.01".
+    - Visual check of 30 images (seed 42): R/L side markers only; no age, date, name or drawn
+      measurement.
+    - The 143 images at 2976 × 1536 carry an "ORTHOPANTOMOGRAPH" footer and a boxed "L", an
+      export-format marker. Their levels are 21 / 96 / 26, against 144 / 438 / 211 at 1316 px
+      height and 5 / 26 / 21 at 1480 px.
+  - **A9, descriptive.**
+    - Levels 1 / 2 / 3: 170 / 560 / 258. Mean age by level 29.2 / 43.3 / 42.0.
+    - The ratio is exactly 0 for 143 patients, all level 1. Nonzero percentiles 1 / 5 / 10 / 25 /
+      50 / 75 / 95: 0.076 / 0.134 / 0.170 / 0.233 / 0.315 / 0.464 / 0.825. 17 patients sit at
+      exactly 1.0.
+    - Bands < 15% / 15–33% / > 33%: 197 / 406 / 385.
+    - No diagnosis, site or ethics field.
+- **Key decision or insight:**
+  1. **The decision tree (plan §3) selects Target B.** It predicts the worst-tooth radiographic
+     bone loss (the "Bone resorption" ratio) from the whole radiograph alone. The primary metric
+     is MAE on held-out patients, against three priors fitted on training patients: the
+     training median, age, and age plus sex. Because the ratio is a fraction and BRAR is in
+     percent, the BRAR level is a secondary result, derived as predicted ratio × 100 ÷ recorded
+     age and never predicted from the image directly.
+  2. **A per-tooth BRAR model is ruled out, not deferred.** The release has no per-tooth values.
+  3. **The zeros.** 143 exact zeros, against a nonzero 1st percentile of 7.6%, suggest "no bone
+     loss" was entered as 0 rather than as a measured CEJ–crest distance. To disclose; not
+     corrected.
+  4. **The file index follows age order.** A split by file index would be a split by age; the
+     split must be random and stratified.
+  5. **What to cite.** The codebook and the protocol PDF describe a richer table than the one
+     released. The experiment cites the article and the released CSV.
+- **Source:**
+  - `outputs/brar_bone_loss/AUDIT_PLAN.md` (`7fc30cb`, committed before the download)
+  - `outputs/brar_bone_loss/audit_summary.json`, `audit_stdout.log` and `audit_run1_stdout.log`
+  - `scripts/brar/audit_brar.py`
+- **Follow-ups:**
+  - Pre-register Target B before any training: split, recipe, input resolution, seeds,
+    eligibility and the wording for both outcomes. It needs the decision owner's go.
+  - The 116 patients missing from the release, and the gender key, could be asked of the
+    authors; neither blocks Target B.
+  - The mentor has not been told.
+  - The six-page conference cut carries no BRAR number (council, 3 of 3).
