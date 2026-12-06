@@ -10256,3 +10256,47 @@ manuscript now carries is from 2026-10-11g, -i and -j — and one new check, on 
   - **Mentor:** sign-off; whether acceptance without presentation before April satisfies the
     rule; the fallback if CONECCT rejects.
   - **The six-page cut,** and the `research_paper/open_issues.md` blockers.
+
+## 2026-12-07 — Six-page CONECCT cut built, with the BRAR result; pre-registration placement amended
+
+- **What was done:**
+  - The decision owner chose to carry the BRAR result in the six pages ("Yes, with BRAR",
+    7 Dec).
+  - `outputs/brar_bone_loss/PRE_REGISTRATION.md` gained a dated §11. It amends only the last line
+    of §7, the placement clause; §9 forbids editing §1–§8, so their text stands.
+  - A six-page IEEE conference cut was built from `research_paper/paper.md` and the BRAR
+    artefacts: `research_paper/paper_conecct.md` → `paper_conecct.tex` → `paper_conecct.pdf`.
+- **Dataset / config:** no new data, model or evaluation.
+  - Numbers are carried from `paper.md` (traced 23–24 Nov) and from
+    `models/21_brar_worst_tooth_bone_loss/run_summary.txt`, `outputs/brar_bone_loss/test_summary.json`
+    and `outputs/brar_bone_loss/posthoc_2026-12-06.json`.
+  - The format comes from the CONECCT call-for-papers page, read 7 Dec. It shows the 2023
+    edition; the 2027 page is not live. A4 IEEE two-column, 4–6 pages including references,
+    abstract of at most 250 words, authors on the first page, CMT upload, TPC review.
+- **Metrics:** none new.
+  - Build: 6 A4 pages under tectonic with a Times-metric font, about 0.85 of page 6 free, no
+    overfull boxes; 25 references; one figure (the paired-difference forest plot, no radiograph
+    pixels); four tables; abstract 247 words.
+  - Number trace (`trace_numbers_rp.py . research_paper/paper_conecct.md`): 291 distinct
+    numbers, 5 untraced, all explained in `research_paper/open_issues.md`.
+- **Key decision or insight:**
+  - BRAR enters the six pages through a disclosed post-test amendment. The target, split,
+    recipe, seeds, metric, priors, rule, result and §8 wording are unchanged; nothing was re-run.
+  - The cut meets `PAPER_MATERIAL.md` §8.41:
+    - the abstract carries the lesion detector's development F1 (0.498 against 0.362) and its
+      DENTEX lesion-agreement tie;
+    - numbering leads with Tufts (63.5%) and UFBA-425 (44.5%);
+    - the CariesXrays patient overlap is stated.
+  - The architecture figure was left out, because its labels point into the long paper
+    ("Fig. 4", "Sec. IV").
+  - Tooling: `md_to_ieee_rp.py` takes an optional input .md and output stem; the default build's
+    content is unchanged. `trace_numbers_rp.py` takes an optional .md and reads the BRAR sources.
+- **Source:** `research_paper/paper_conecct.md`; `outputs/brar_bone_loss/PRE_REGISTRATION.md`
+  §11; `research_paper/open_issues.md`, last section;
+  `docs/session-memory/2026-12-07-conecct-six-page-cut.md`.
+- **Follow-ups:**
+  - **Authors:** fill the `[ASK AUTHOR]` blanks.
+  - **Mentor:** sign-off.
+  - **Before upload:** one pdfLaTeX build and an IEEE PDF eXpress check; confirm the 2027 page
+    limit and fee.
+  - **Not done:** no independent reader has reviewed the cut.

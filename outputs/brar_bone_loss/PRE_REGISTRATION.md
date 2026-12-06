@@ -210,3 +210,28 @@ Stage 4a stays an abnormality flag whatever this shows.
   - `PAPER_MATERIAL.md` §8;
   - `transfer.md`;
   - a `run_summary.txt` in the model folder.
+
+## 11. Amendment, 7 December 2026: placement only, made after the test pass
+
+§9 forbids changing §1–§8 after the commit, so their text above stays as committed. This section
+is the whole amendment.
+
+- **What changes.** The last line of §7, "No number in the six-page conference cut (council, 3 of
+  3)", no longer holds. The six-page conference version may report:
+  - the registered result, in the §8 eligible wording;
+  - the analysis in `posthoc_2026-12-06.json`, labelled as post hoc and exploratory.
+- **When and by whom.** 7 December 2026, by the decision owner. The 6 December publication
+  council recommended it 2 to 1 (`docs/results/RESULTS_LOG.md` 2026-12-06). The test pass
+  (`e2e1c52`, 24 November) came first, so this was decided knowing the result.
+- **Why.** The department guidelines of 6 December 2026 allow one reimbursed paper per team and
+  forbid sending the same work to two venues at once. A separate BRAR paper under review beside
+  the conference paper would overlap with it. Without the result, the bone-loss half of the six
+  pages carries only negative results.
+- **What does not change.** Everything else stays fixed:
+  - the target, split, recipe, seeds, metric, priors and the §6 rule, and its outcome;
+  - the §8 wording and its "never" list;
+  - §9 and §10.
+
+  Nothing is re-run. Seed 42 stays the reported model, and the model stays outside the pipeline.
+- **Disclosure.** Any write-up that uses the six-page placement says the placement was changed
+  after the test, and points here.

@@ -726,7 +726,9 @@ files consistent: any change to a metric here must be mirrored there.
 
 - Pre-registered (`outputs/brar_bone_loss/PRE_REGISTRATION.md`, `c816524`): three seeds, each
   trained once, then one test pass.
-- **Not a pipeline model.** For the capstone report and a journal version, not the six-page cut.
+- **Not a pipeline model.** For the capstone report, the six-page cut and a journal version. The
+  six-page placement was added on 7 Dec 2026, after the test, by a dated amendment
+  (pre-registration §11; `RESULTS_LOG` 2026-12-07).
 - Limitations: §8.47 and §8.48.
 
 **Task.** Predict BRAR's "Bone resorption" from the panoramic radiograph alone:
@@ -3366,6 +3368,9 @@ For whoever drafts the actual paper. Tick items off here as they land.
       affiliations, ethics, data availability with licences, code availability, funding, conflict
       of interest, author contributions, and acknowledgments including the AI-use disclosure IEEE
       requires.
+      **7 Dec 2026:** the six-page cut drafts ethics, data and code availability and the AI-use
+      acknowledgment, each with `[ASK AUTHOR]` blanks. Authors, funding, conflicts of interest
+      and contributions are still missing.
 - [x] **Describe Stage 4b as present and not evaluated, with its contrast stand-in stated, and
       report Stage 4a as three runs with the share of flags that are correct** (§8.37, found
       13 Oct 2026). No severity figure anywhere. Draft paragraph: `SUBMISSION_TODO.md` §1a
@@ -3375,10 +3380,14 @@ For whoever drafts the actual paper. Tick items off here as they land.
       Stage 4b now has one test figure, stated as an extent band, not a severity, with the rule not
       met. **Done in the 15-page `main.tex`** — `sec:stage4`, the system overview and the
       Limitations (`RESULTS_LOG` 2026-10-14d). The six-page cut carries it or drops Stage 4b.
-- [ ] **Build the cut's abstract around the shipped system** (§8.41, 14 Oct 2026): the lesion
+- [x] **Build the cut's abstract around the shipped system** (§8.41, 14 Oct 2026): the lesion
       detector's own development figure beside the gate's, its DENTEX tie on lesion agreement,
       no "domain shift" in the title or keywords, no periodontal opening. The six disclosure
       fixes of the same council are **done in the 15-page text** (`RESULTS_LOG` 2026-10-14e).
+      **Done 7 Dec 2026 in `research_paper/paper_conecct.md`** (`RESULTS_LOG` 2026-12-07):
+      - F1 0.498 against 0.362, and the DENTEX tie;
+      - numbering led by Tufts and UFBA-425;
+      - the CariesXrays patient overlap stated.
 - [x] **Correct what the text claimed beyond its artefacts** (§8.42, 15 Oct 2026): 24 edits in
       the 15-page `main.tex`, the Ningxia random-effects sentence, three citations
       (`RESULTS_LOG` 2026-10-15). The cut carries them.
@@ -3500,7 +3509,8 @@ For whoever drafts the actual paper. Tick items off here as they land.
       - the gain sitting in one export format;
       - seed 42 being the weakest seed.
 
-      Not in the six-page cut.
+      Not in the six-page cut. *(Superseded 7 Dec 2026: the cut carries it, with these
+      disclosures, by the amendment in pre-registration §11.)*
 - [ ] Write up §8.9 (66 annotated teeth missing from the detection ground truth, from
       corrupt `bounding box` fields in the source data) as a short data-quality paragraph —
       it is both an honest limitation of our Stage-1 numbers and a reusable finding about

@@ -3,7 +3,7 @@ No content is added: text, numbers and markers are carried verbatim; only markup
 Bibliography entries come from .rcs/corpus/source_registry.json for "(Author et al., Year)"
 citations and from paper/source.bib for "[@key]" citations; since 2 Nov 2026 the draft cites
 everything by key, so paper/source.bib is its single bibliography source."""
-import json, re, subprocess
+import json, re, subprocess, sys
 from pathlib import Path
 
 # research_paper/ copy (23 Nov 2026) of paper/ieee/md_to_ieee.py. Changes, all mechanical:
@@ -12,7 +12,11 @@ from pathlib import Path
 # paper/source.bib and then research_paper/references_extra.bib (Crossref-generated), needs no
 # RCE registry at the repo root, renders un-numbered "## Heading" sections as \section*, and
 # abbreviates the new journals. paper/ is never written.
-MD = Path("research_paper/paper_clean.md").read_text(encoding="utf-8")
+# 7 Dec 2026: optional argv[1] (input .md) and argv[2] (output stem). The six-page CONECCT cut is
+# built as `paper_conecct` (A4, its own .bib); with no arguments nothing changes.
+MD = Path(sys.argv[1] if len(sys.argv) > 1 else "research_paper/paper_clean.md").read_text(encoding="utf-8")
+STEM = sys.argv[2] if len(sys.argv) > 2 else "paper"
+BIBNAME = "references" if STEM == "paper" else STEM + "_references"
 OUT = Path("research_paper")
 REG = []
 
@@ -230,8 +234,10 @@ while i < len(lines):
         i += 1; continue
     body.append(inline(ln)); i += 1
 
-tex = r"""\documentclass[conference]{IEEEtran}
-\usepackage{graphicx}
+tex = r"""\documentclass[conference""" + ("" if STEM == "paper" else ",a4paper") + r"""]{IEEEtran}
+""" + ("" if STEM == "paper" else "% XeTeX (tectonic) has no TU/ptm: use Times metrics there, as pdfLaTeX does.\n"
+        "\\ifdefined\\XeTeXrevision\\usepackage{fontspec}\\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,"
+        "ItalicFont=*-italic,BoldItalicFont=*-bolditalic]\\fi\n") + r"""\usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{array}
@@ -260,10 +266,10 @@ tex = r"""\documentclass[conference]{IEEEtran}
 """ + "\n\n".join(body) + r"""
 
 \bibliographystyle{IEEEtran}
-\bibliography{references}
+\bibliography{""" + BIBNAME + r"""}
 \end{document}
 """
-(OUT / "paper.tex").write_text(tex, encoding="utf-8")
+(OUT / f"{STEM}.tex").write_text(tex, encoding="utf-8")
 bib = "".join(bibentry(s) for s in REG if s["cite_key"] in cited) + "".join(bib_extra[k] for k in sorted(bib_extra))
 # 28 Oct 2026: the reference list prints no URLs (they cost the ten-page draft a third of a
 # page); every entry keeps its venue, volume and pages, and paper/source.bib keeps the links.
@@ -293,6 +299,7 @@ ABBR = {
     "Informatica Medica Slovenica": "Inform. Med. Slov.",
     "Nature Communications": "Nat. Commun.",
     "Scientific Reports": "Sci. Rep.",
+    "Scientific Data": "Sci. Data",
     "Journal of Dentistry": "J. Dent.",
     "PLOS Medicine": "PLoS Med.",
     "PLOS Digital Health": "PLOS Digit. Health",
@@ -313,6 +320,6 @@ bib = re.sub(r",?\n\s*note\s*=\s*\{Introduces the UFBA-425 dataset\}", "", bib)
 # control entry, activated by \bstctlcite in the preamble).
 bib = ('@IEEEtranBSTCTL{IEEEexample:BSTcontrol,\n  CTLuse_forced_etal = "yes",\n'
        '  CTLmax_names_forced_etal = "6",\n  CTLnames_show_etal = "1"\n}\n\n') + bib
-(OUT / "references.bib").write_text(bib, encoding="utf-8")
+(OUT / f"{BIBNAME}.bib").write_text(bib, encoding="utf-8")
 unused = [s["cite_key"] for s in REG if s["cite_key"] not in cited]
 print("cited", len(cited), "unused registry entries (not written to bib):", unused)

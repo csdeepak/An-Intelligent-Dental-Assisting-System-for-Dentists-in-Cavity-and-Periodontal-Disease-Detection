@@ -11,6 +11,8 @@ Pre-reg:  outputs/brar_bone_loss/PRE_REGISTRATION.md, commit c816524 (with the t
           split and the H1-H5 check output). Audit plan 7fc30cb, committed before the
           download; audit b8a387d. Seeds frozen in f021ecd before the test pass; test outputs
           e2e1c52.
+Amended:  7 December 2026, pre-registration section 11: placement only (the six-page
+          conference cut may carry the result). Nothing re-run.
 Log:      docs/results/RESULTS_LOG.md 2026-11-24c (audit), 2026-11-24d (training and test).
 Hardware: Apple M4 Pro, MPS (not bit-reproducible); test scored on CPU. Python 3.12.12,
           torch 2.2.0, torchvision 0.17.0, numpy 1.26.4, OpenCV 5.0.0, scikit-learn 1.4.0,

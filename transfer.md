@@ -415,14 +415,15 @@ raw Tufts radiographs and masks, which only the macOS clone holds (§8).
   - 143 patients entered as 0;
   - almost all of the gain sits in one of three export formats (159 of 197 patients);
   - seed 42 is the weakest seed.
-- **Where it goes:** the capstone report and a journal version, in the pre-registered wording
-  (`PRE_REGISTRATION.md` §8). It is not Stage 4, not in the pipeline, and carries no number in
-  the six-page cut.
+- **Where it goes:** the capstone report, the six-page CONECCT cut and a journal version, in
+  the pre-registered wording (`PRE_REGISTRATION.md` §8). The six-page placement was added on
+  7 Dec, after the test, by a dated amendment (`PRE_REGISTRATION.md` §11). It is not Stage 4
+  and not in the pipeline.
 - **Not yet done:** the mentor has not been told.
 - **Files:** the data is in the main checkout's `data/brar/` (git-ignored); the weights are
   local (`models/21_…`, git-ignored).
 
-**Publication (6 Dec): a three-seat council; nothing committed.** New department guidelines
+**Publication (6–7 Dec): a three-seat council, then a six-page cut; no venue committed.** New department guidelines
 arrived (§5):
 - the paper must be accepted, and preferably presented, before the April results;
 - one reimbursed paper per team;
@@ -435,15 +436,25 @@ arrived (§5):
 - the journal as its extended version afterwards;
 - no new experiment before submitting.
 
-No six-page cut exists yet. **Open:**
-- **For the decision owner:** whether the six pages carry the BRAR MAE result. 2 of 3 seats say
-  yes, through a dated amendment of the pre-registration's placement clause, §7.
+**7 Dec: the decision owner chose to carry the BRAR result, and the six-page cut exists.**
+- Files: `research_paper/paper_conecct.md` → `.tex` → `.pdf`. It builds to 6 A4 pages under
+  tectonic, with about 0.85 of page 6 free (`RESULTS_LOG` 2026-12-07).
+- The placement amendment is `PRE_REGISTRATION.md` §11; the cut discloses it.
+
+**Open:**
+- **For the authors:** the `[ASK AUTHOR]` blanks:
+  - names, and the CPU model;
+  - the release decision and a public anchor;
+  - ethics, and the AI-use wording.
+  Before upload: one pdfLaTeX build and an IEEE PDF eXpress check (`research_paper/open_issues.md`,
+  last section).
 - **For the mentor:**
   - sign-off;
   - whether acceptance without presentation before April satisfies the rule;
   - the fallback if CONECCT rejects.
 
-Sources: `RESULTS_LOG` 2026-12-06; `docs/session-memory/2026-12-06-publication-council.md`.
+Sources: `RESULTS_LOG` 2026-12-06 and 2026-12-07; `docs/session-memory/2026-12-06-publication-council.md`
+and `docs/session-memory/2026-12-07-conecct-six-page-cut.md`.
 
 Full results ledger: **§2**. What's still open and who owns it: **§3–§4**. Publication target:
 **§5**. Where each fact in the codebase lives: **§7**. Machine/environment setup for a fresh
@@ -714,7 +725,7 @@ compliance breaches (§4). Nothing has been committed to this repository since 7
 
 | # | Item | Owner | Status |
 |---|---|---|---|
-| 1 | Venue commit. Recommendation as of 10 Oct, after the department guidelines (§5): **a conference in India first** — IEEE CONECCT 2027 (15 Dec), or NCC 2027 (16 Oct) only if everyone commits by 12 Oct — **then the journal as its extended version**; ISBI 2027 dropped | You / mentor | **Council 6 Dec (`RESULTS_LOG` 2026-12-06): IEEE CONECCT 2027, deadline 15 Dec 2026, six pages; the journal afterwards.** Not committed: it needs the mentor's sign-off and the decision owner's call on BRAR in the cut. No six-page cut exists yet |
+| 1 | Venue commit. Recommendation as of 10 Oct, after the department guidelines (§5): **a conference in India first** — IEEE CONECCT 2027 (15 Dec), or NCC 2027 (16 Oct) only if everyone commits by 12 Oct — **then the journal as its extended version**; ISBI 2027 dropped | You / mentor | **Council 6 Dec (`RESULTS_LOG` 2026-12-06): IEEE CONECCT 2027, deadline 15 Dec 2026, six pages; the journal afterwards.** **7 Dec: BRAR goes in (`PRE_REGISTRATION.md` §11); six-page cut built, `research_paper/paper_conecct.pdf`** (`RESULTS_LOG` 2026-12-07). Not committed: it needs the mentor's sign-off and the author blanks filled |
 | 2 | Authors and affiliations, still `Unknown` in `main.tex` | You | **Open** |
 | 3 | Title / thesis / whether the abstract's "four things a constant cannot do" becomes five | You | **Open, deliberately untouched** — Lever B's localisation result arguably earns a fifth axis, but that's a thesis-scope call, not an engineering one |
 | 4 | Four compliance blockers (§4) | Account owner | **Open**, two are live breaches |
@@ -1170,8 +1181,8 @@ withdrawn.
 
 | Venue | What was found | Still to verify |
 |---|---|---|
-| IEEE CONECCT 2027 (13th edition, IEEE Bangalore Section) | Deadline 15 Dec 2026; notification 15 Feb 2027; held 29–31 Jul 2027, Bangalore. From a conference-series listing and a list of 21 Nov 2026; matches 10 Oct | Page limit, fee, Scopus for this edition, any extension. Accepted before April, presented after it |
-| INDIACom-2027 (BVICAM, New Delhi) | Deadline 7 Dec 2026; held 7–9 Apr 2027; IEEE Xplore, conference ID 74162 | Edition, page limit, fee, notification date. Not feasible without an extension, because no six-page cut exists |
+| IEEE CONECCT 2027 (13th edition, IEEE Bangalore Section) | Deadline 15 Dec 2026; notification 15 Feb 2027; held 29–31 Jul 2027, Bangalore. From a conference-series listing and a list of 21 Nov 2026; matches 10 Oct | Fee, Scopus for this edition, any extension, and whether the 2027 rules match the CFP page read 7 Dec (it shows the 2023 edition): A4 IEEE two-column, 4–6 pages including references, abstract ≤ 250 words, authors on the first page, CMT upload, TPC review. Accepted before April, presented after it |
+| INDIACom-2027 (BVICAM, New Delhi) | Deadline 7 Dec 2026; held 7–9 Apr 2027; IEEE Xplore, conference ID 74162 | Edition, page limit, fee, notification date. Deadline is 7 Dec, the day the six-page cut was built, with its author blanks unfilled. Feasible only with an extension, and never alongside CONECCT |
 | ICCECE 2027 (Kolkata) | Deadline 15 Dec 2026; held 5–6 Feb 2027 | Edition (likely low), indexing |
 | NCC 2027 | Deadline passed on 16 Oct; nothing was submitted | — |
 | Dental-imaging journals | Not checked | Fees, open access, review time, University subscription |

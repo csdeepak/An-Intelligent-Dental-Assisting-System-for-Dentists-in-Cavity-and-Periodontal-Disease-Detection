@@ -7,7 +7,8 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 R = Path(sys.argv[1]); HERE = R / "outputs/citation_audit/2026-11-02_ars"  # repo root as argv[1]
-md = (R / "research_paper/paper_clean.md").read_text(encoding="utf-8").split("## Acknowledgment")[0]
+# 7 Dec 2026: optional argv[2], another paper .md (the six-page CONECCT cut), relative to the repo root
+md = (R / (sys.argv[2] if len(sys.argv) > 2 else "research_paper/paper_clean.md")).read_text(encoding="utf-8").split("## Acknowledgment")[0]
 md = re.sub(r"\[@[\w,]+\]", "", md)          # citation keys carry years, not claims
 
 def norm_tex(t):
@@ -28,6 +29,9 @@ for p in ["research_paper/audit_runs/review_round_analyses.json", "models/18_bon
           "outputs/stage1_switch/F_ningxia_random_effects_hksj.json", "outputs/caries_position_bias/caries_position_bias_test.json",
           "research_paper/literature/abstracts_lipton2014_2026-11-23.json", "research_paper/literature/abstract_mohammadrahimi_europepmc_2026-11-23.json"]:
     texts.append((R / p).read_text(encoding="utf-8"))
+# 7 Dec 2026: BRAR Target B (models/21), its pre-registration and the 6 Dec post-hoc analysis
+for p in ["models/21_brar_worst_tooth_bone_loss/run_summary.txt", "outputs/brar_bone_loss/PRE_REGISTRATION.md"]:
+    texts.append((R / p).read_text(encoding="utf-8"))
 texts.append("0.9988 0.9788 accuracy F1 tooth numbering (Zancan full text, PMC12633937)")
 texts.append("lesion-level sensitivity 0.70 internal 0.67 external (Bizjak, Inform Med Slov 29(1):1-7)")
 
@@ -46,7 +50,8 @@ jsons = list((R / "outputs/stage1_switch").glob("*.json")) + list((R / "outputs/
     "paper/ieee/figures/R02_test_0_report.json",
     # 24 Nov 2026: the Stage-3b retrain's test pass, and test_0 re-run under the new Stage-3b default (macOS)
     "outputs/caries_severity_v2/test_summary.json",
-    "research_paper/audit_runs/test_0_report_stage3b_v2_macos_2026-11-24.json")]
+    "research_paper/audit_runs/test_0_report_stage3b_v2_macos_2026-11-24.json",
+    "outputs/brar_bone_loss/test_summary.json", "outputs/brar_bone_loss/posthoc_2026-12-06.json")]
 vals = set()
 def walk(o):
     if isinstance(o, dict):
