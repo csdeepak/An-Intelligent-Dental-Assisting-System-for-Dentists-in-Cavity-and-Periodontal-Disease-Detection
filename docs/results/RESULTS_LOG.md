@@ -10169,3 +10169,90 @@ manuscript now carries is from 2026-10-11g, -i and -j — and one new check, on 
     - attribution maps;
     - a test at another hospital. No open corpus with this label exists.
   - **Weights:** 44.8 MB each, local only. They are never committed.
+
+## 2026-12-06 — Publication council; BRAR post-hoc band and AUC analysis; one reported BRAR value was an artefact
+
+- **What was done:** The decision owner asked three things:
+  - what is needed to publish;
+  - whether the periodontal part is right and can tell severity;
+  - what improves on the BRAR paper.
+
+  A three-seat council read the repository read-only. The seats covered periodontal methods,
+  publication strategy, and a referee's view. The chair re-checked the seats' numeric claims and
+  saved them with `scripts/brar/posthoc_brar_bands.py`, writing
+  `outputs/brar_bone_loss/posthoc_2026-12-06.json`. No model was run; the frozen test rows were
+  only re-read.
+- **Dataset / config:** the BRAR Target-B test rows, 197 patients, frozen in `e2e1c52`. This is
+  post hoc and not pre-registered; nothing here enters the registered rule.
+- **Metrics (test, post hoc, descriptive):**
+  - **Advanced worst-tooth loss** (> 33% of root length, 77 patients): AUC 0.898 for seed 42,
+    0.813 for age + sex. Difference +0.084 [+0.031, +0.142] (patient bootstrap, 10,000
+    resamples, seed 42).
+  - **Any loss of 15% or more** (158 patients): AUC 0.833 against 0.835. Difference −0.002
+    [−0.061, +0.059].
+  - **Bands:** 134/197 correct, against 122/197. Only the model is right on 37 patients, only
+    age + sex on 25; exact McNemar p = 0.16. Not shown to be better.
+  - **MAE by band, seed 42 against age + sex:**
+
+    | Band | Seed 42 | Age + sex |
+    |---|---|---|
+    | < 15% | 0.145 | 0.174 |
+    | 15–33% | 0.084 | 0.067 |
+    | > 33% | 0.105 | 0.189 |
+
+    Below 15%, seed 42 overestimates by 0.145 on average.
+  - **The 27 test patients labelled exactly 0:** seed 42 predicts 0.150 on average, 0.018 at
+    lowest.
+  - **Derived level:** 131/197, against 112/197 for the majority level. Only the model is right
+    on 32, only the majority on 13; p = 0.007. Level-1 recall is 3/34.
+  - **Export formats:** the 1316 px format holds 64 of the 77 advanced patients. Its label SD is
+    0.246, against 0.111 and 0.179 in the other formats. The format concentration of the gain
+    (2026-11-24d) tracks where the advanced cases are.
+- **Correction:** the age prior's "partial Spearman given age" is floating-point noise:
+  - It reads 0.0216 in `test_summary.json` and 0.02 in the table of 2026-11-24d, in
+    `PAPER_MATERIAL.md` §7.9 and in `model_metrics.md`.
+  - That prior is a monotone function of age, so its rank residuals on age are zero (largest
+    1.7e-13) and the statistic is undefined.
+  - It now reads "undefined" in `PAPER_MATERIAL.md`, `model_metrics.md` and `run_summary.txt`.
+    `test_summary.json` is a frozen artefact and is left as it is.
+  - Found by council seat 1. No other value changes. The age + sex prior's 0.06 is real: sex
+    breaks the monotonicity.
+- **Key decision or insight:**
+  1. **In what sense "severity".** The whole-radiograph ratio estimate separates advanced
+     worst-tooth bone loss from the rest better than age and sex do. It does not separate
+     none-or-mild from moderate better than age. It never estimates zero.
+     - This is post hoc: exploratory only, with MAE primary.
+     - Stage 4a and 4b remain no evidence of severity (`PAPER_MATERIAL.md` §8.33, §8.40).
+  2. **What improves on Xia et al. 2025.** Their benchmark ran EfficientNet-B0 on the three BRAR
+     grades: 63.3% accuracy, compared only with random guessing, per-grade recall 44.8 / 83.5 /
+     34.8%. What improves on it:
+     - image-blind priors. Their 63.3% sits about 7 points above level 2's 56.7% share of the
+       release;
+     - a target that is not divided by age;
+     - a stated patient-level split, pre-registration, one test pass, intervals and three seeds;
+     - an audit of the release.
+
+     What does not improve on it: no per-tooth output, no second site, and derived level-1
+     recall of 3/34. Never compared numerically with the 63.3%.
+  3. **The council's recommendation.** It goes to the decision owner and the mentor; no venue
+     is committed.
+     - One six-page paper to IEEE CONECCT 2027: 13th edition; deadline 15 Dec 2026,
+       notification 15 Feb 2027, held 29–31 Jul 2027.
+     - The journal as its extended version afterwards.
+     - No new experiment before submitting.
+     - **Dissent, 2 to 1:** whether the six pages carry the BRAR MAE result, or it is kept for a
+       later paper. Including it needs a dated amendment of the pre-registration's placement
+       clause, §7, which only the decision owner can make.
+  4. **The department guidelines of 6 Dec** are recorded in `transfer.md` §5:
+     - accepted, preferably presented, before the April results;
+     - one reimbursed paper per team;
+     - no simultaneous submissions.
+- **Source:**
+  - `outputs/brar_bone_loss/posthoc_2026-12-06.json` and `scripts/brar/posthoc_brar_bands.py`;
+  - `docs/session-memory/2026-12-06-publication-council.md`;
+  - the BRAR article's technical validation, read on 6 Dec.
+- **Follow-ups:**
+  - **Decision owner:** the §7 placement amendment, and the venue.
+  - **Mentor:** sign-off; whether acceptance without presentation before April satisfies the
+    rule; the fallback if CONECCT rejects.
+  - **The six-page cut,** and the `research_paper/open_issues.md` blockers.

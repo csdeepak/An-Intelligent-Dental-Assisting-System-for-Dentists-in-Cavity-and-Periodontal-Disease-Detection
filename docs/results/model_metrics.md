@@ -911,7 +911,7 @@ trained once each, one test pass.*
 | ResNet18, seed 43 | 0.097 [0.087, 0.108] | 0.82 | 0.66 | 0.68 | 132/197 |
 | ResNet18, seed 44 | 0.097 [0.086, 0.109] | 0.81 | 0.65 | 0.69 | 130/197 |
 | Prior: training median | 0.171 [0.149, 0.195] | — | — | 0.00 | 109/197 |
-| Prior: median regression on age | 0.137 [0.119, 0.155] | 0.65 | 0.02 | 0.45 | 112/197 |
+| Prior: median regression on age | 0.137 [0.119, 0.155] | 0.65 | — (a function of age) | 0.45 | 112/197 |
 | Prior: median regression on age + sex | 0.136 [0.119, 0.154] | 0.66 | 0.06 | 0.52 | 112/197 |
 | Secondary: age, sex and the release's tooth counts | 0.140 [0.121, 0.159] | 0.67 | 0.21 | 0.48 | 108/197 |
 
@@ -921,6 +921,9 @@ each upper bound under zero: **eligible**. Patient bootstrap, 10,000 resamples.
 - **Derived level:** predicted ratio × 100 ÷ age. The majority training level gets 112/197.
 - **Where the gain is:** almost all of it is in the 1316 px export format, 159 of the 197
   patients: 0.107 against 0.146. In the other two formats seed 42 is 0.003–0.004 better.
+- **Post hoc, not registered** (`RESULTS_LOG` 2026-12-06):
+  - for advanced loss (> 33%), AUC 0.898 against 0.813 for age + sex (+0.084 [+0.031, +0.142]);
+  - for any loss of 15% or more, AUC 0.833 against 0.835.
 
 ---
 

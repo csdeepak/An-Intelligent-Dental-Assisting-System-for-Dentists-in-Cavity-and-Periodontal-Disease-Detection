@@ -68,10 +68,14 @@ seed 42 (candidate)  0.10421 [0.09296, 0.11605]   0.7871    0.5968       0.6578 
 seed 43              0.09685 [0.08654, 0.10769]   0.8231    0.6605       0.6783      0.5485    132/197
 seed 44              0.09702 [0.08612, 0.10852]   0.8143    0.6475       0.6851      0.5275    130/197
 median (prior)       0.17125 [0.14868, 0.19463]   --        --           0.0         0.3136    109/197
-age (prior)          0.13652 [0.11921, 0.15468]   0.6546    0.0216       0.4502      0.2416    112/197
+age (prior)          0.13652 [0.11921, 0.15468]   0.6546    n/a*         0.4502      0.2416    112/197
 age + sex (prior)    0.13615 [0.11854, 0.15435]   0.6560    0.0631       0.5208      0.2416    112/197
 counts (secondary)   0.13963 [0.12124, 0.15858]   0.6736    0.2119       0.4842      0.2578    108/197
 majority training level (2): accuracy 112/197.
+* test_summary.json stores 0.0216, which is floating-point noise. The age arm is a monotone
+  function of age, so its rank residuals on age are zero (largest 1.7e-13) and the statistic is
+  undefined (RESULTS_LOG 2026-12-06). Post-hoc band and AUC analysis:
+  outputs/brar_bone_loss/posthoc_2026-12-06.json.
 Level = predicted ratio x 100 / recorded age, binned at 0.25 / 1.0 (never predicted directly).
 The age priors put all 197 patients at level 2. The median prior is constant, so its Spearman
 is undefined (the warnings in score_stdout.log).

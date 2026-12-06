@@ -422,6 +422,29 @@ raw Tufts radiographs and masks, which only the macOS clone holds (§8).
 - **Files:** the data is in the main checkout's `data/brar/` (git-ignored); the weights are
   local (`models/21_…`, git-ignored).
 
+**Publication (6 Dec): a three-seat council; nothing committed.** New department guidelines
+arrived (§5):
+- the paper must be accepted, and preferably presented, before the April results;
+- one reimbursed paper per team;
+- never the same paper to two conferences at once.
+
+**The council recommends:**
+- one six-page paper to **IEEE CONECCT 2027**:
+  - 13th edition, so S under the grade table;
+  - deadline **15 Dec 2026**, notification 15 Feb 2027, held 29–31 Jul 2027;
+- the journal as its extended version afterwards;
+- no new experiment before submitting.
+
+No six-page cut exists yet. **Open:**
+- **For the decision owner:** whether the six pages carry the BRAR MAE result. 2 of 3 seats say
+  yes, through a dated amendment of the pre-registration's placement clause, §7.
+- **For the mentor:**
+  - sign-off;
+  - whether acceptance without presentation before April satisfies the rule;
+  - the fallback if CONECCT rejects.
+
+Sources: `RESULTS_LOG` 2026-12-06; `docs/session-memory/2026-12-06-publication-council.md`.
+
 Full results ledger: **§2**. What's still open and who owns it: **§3–§4**. Publication target:
 **§5**. Where each fact in the codebase lives: **§7**. Machine/environment setup for a fresh
 clone: **§8**.
@@ -691,7 +714,7 @@ compliance breaches (§4). Nothing has been committed to this repository since 7
 
 | # | Item | Owner | Status |
 |---|---|---|---|
-| 1 | Venue commit. Recommendation as of 10 Oct, after the department guidelines (§5): **a conference in India first** — IEEE CONECCT 2027 (15 Dec), or NCC 2027 (16 Oct) only if everyone commits by 12 Oct — **then the journal as its extended version**; ISBI 2027 dropped | You / mentor | **Open** — asked for on 6 Sep, still not done. Every venue checked needs a length cut; the conference route needs six pages |
+| 1 | Venue commit. Recommendation as of 10 Oct, after the department guidelines (§5): **a conference in India first** — IEEE CONECCT 2027 (15 Dec), or NCC 2027 (16 Oct) only if everyone commits by 12 Oct — **then the journal as its extended version**; ISBI 2027 dropped | You / mentor | **Council 6 Dec (`RESULTS_LOG` 2026-12-06): IEEE CONECCT 2027, deadline 15 Dec 2026, six pages; the journal afterwards.** Not committed: it needs the mentor's sign-off and the decision owner's call on BRAR in the cut. No six-page cut exists yet |
 | 2 | Authors and affiliations, still `Unknown` in `main.tex` | You | **Open** |
 | 3 | Title / thesis / whether the abstract's "four things a constant cannot do" becomes five | You | **Open, deliberately untouched** — Lever B's localisation result arguably earns a fifth axis, but that's a thesis-scope call, not an engineering one |
 | 4 | Four compliance blockers (§4) | Account owner | **Open**, two are live breaches |
@@ -1123,6 +1146,45 @@ bone-loss pull through the public link, do not run calibration / PR / CIs on tha
 | **A** | Mid-tier conference, 5th–10th edition |
 | **B** | Newer/lower-tier conference, 1st–5th edition |
 | **C** | No publication secured |
+
+### Update 6 Dec 2026 — new department guidelines, venues re-checked, council
+
+**Department guidelines received 6 Dec 2026** (pasted by the user; summarised):
+
+1. **Conferences abroad.** Prior University approval is needed only to claim reimbursement of
+   the registration fee; a self-funded paper needs none.
+2. **Small fees.** A registration fee below ₹10,000 needs no prior approval for reimbursement.
+3. **One reimbursed paper per team.**
+4. **Timing.** The paper must be officially accepted, and preferably presented, before
+   graduation, that is, before results are declared in April.
+5. **One venue at a time.** The same paper may not be submitted to more than one conference at
+   once.
+6. **Journals.** Open-access journals covered by the University's subscriptions, and journals
+   with no publication fee, may be explored.
+
+These relax guideline 3 of 10 Oct below: approval abroad now concerns reimbursement only. They
+add the April deadline. The preference for Scopus/WoS conferences held in India is not
+withdrawn.
+
+**Venues checked 6 Dec 2026 (web):**
+
+| Venue | What was found | Still to verify |
+|---|---|---|
+| IEEE CONECCT 2027 (13th edition, IEEE Bangalore Section) | Deadline 15 Dec 2026; notification 15 Feb 2027; held 29–31 Jul 2027, Bangalore. From a conference-series listing and a list of 21 Nov 2026; matches 10 Oct | Page limit, fee, Scopus for this edition, any extension. Accepted before April, presented after it |
+| INDIACom-2027 (BVICAM, New Delhi) | Deadline 7 Dec 2026; held 7–9 Apr 2027; IEEE Xplore, conference ID 74162 | Edition, page limit, fee, notification date. Not feasible without an extension, because no six-page cut exists |
+| ICCECE 2027 (Kolkata) | Deadline 15 Dec 2026; held 5–6 Feb 2027 | Edition (likely low), indexing |
+| NCC 2027 | Deadline passed on 16 Oct; nothing was submitted | — |
+| Dental-imaging journals | Not checked | Fees, open access, review time, University subscription |
+
+**Council, 6 Dec 2026** (`RESULTS_LOG` 2026-12-06):
+- one six-page paper to CONECCT 2027 by 15 Dec;
+- the journal as its extended version after notification;
+- nothing new run before submitting.
+
+On BRAR, 2 of 3 seats would put its MAE result in the six pages, through a dated amendment of
+the pre-registration's placement clause; one seat would keep it for a later paper. A separate
+BRAR paper sent while the conference paper is under review would overlap with it. **Residual
+risk:** a rejection on 15 Feb leaves no venue that decides before April.
 
 ### Department publication guidelines — received 10 Oct 2026
 

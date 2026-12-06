@@ -743,7 +743,7 @@ files consistent: any change to a metric here must be mirrored there.
 | ResNet18, seed 43 | 0.097 [0.087, 0.108] | 0.82 | 0.66 | 0.68 | 132/197 |
 | ResNet18, seed 44 | 0.097 [0.086, 0.109] | 0.81 | 0.65 | 0.69 | 130/197 |
 | Prior: training median | 0.171 [0.149, 0.195] | — | — | 0.00 | 109/197 |
-| Prior: median regression on age | 0.137 [0.119, 0.155] | 0.65 | 0.02 | 0.45 | 112/197 |
+| Prior: median regression on age | 0.137 [0.119, 0.155] | 0.65 | — (a function of age) | 0.45 | 112/197 |
 | Prior: median regression on age + sex | 0.136 [0.119, 0.154] | 0.66 | 0.06 | 0.52 | 112/197 |
 | Secondary: age, sex and the release's tooth counts | 0.140 [0.121, 0.159] | 0.67 | 0.21 | 0.48 | 108/197 |
 
@@ -3319,6 +3319,31 @@ changed; 10 of 40 flagged teeth in 8 reports changed grade.
   - "validated", "generalises" or "clinical";
   - "Stage 4 detects bone loss";
   - "beats the published 63.3%".
+
+### 8.49 BRAR post hoc: what the ratio estimate separates, and what it does not
+
+*6 Dec 2026. `RESULTS_LOG` 2026-12-06; `outputs/brar_bone_loss/posthoc_2026-12-06.json`
+(`scripts/brar/posthoc_brar_bands.py`, which reads only the frozen test rows). **Post hoc, not
+pre-registered.** Report it as exploratory, beside the registered MAE result (§7.9), never in
+its place.*
+
+- **Advanced loss is where the image helps.** 77 of the 197 test patients have worst-tooth loss
+  above 33% of root length. For them, seed 42's AUC is 0.898, against 0.813 for age + sex
+  (difference +0.084 [+0.031, +0.142], patient bootstrap, 10,000 resamples).
+- **For mild against moderate, it does not.** For loss of 15% or more, the AUC is 0.833 against
+  0.835 (difference −0.002 [−0.061, +0.059]). In the 15–33% band its MAE is 0.084, against
+  0.067 for age + sex.
+- **It never says "no loss".** The 27 test patients labelled exactly 0 get a mean prediction of
+  0.150. Below 15% it overestimates by 0.145 on average.
+- **Bands are not shown to be assigned better.** 134 of 197 correct, against 122. The two arms
+  disagree on 37 against 25 patients; exact McNemar p = 0.16.
+- **The format concentration in §8.48 follows the case mix.** The 1316 px format holds 64 of
+  the 77 advanced patients, and its labels spread more: SD 0.246, against 0.111 and 0.179.
+- **What the paper may say, if it uses these:** that the estimate's gain over age and sex lies
+  in advanced bone loss at the worst tooth. Never "severity", "stage" or "grade".
+- **Correction (6 Dec).** The age prior's "partial Spearman given age" is undefined, because
+  that prior is a function of age. The 0.02 printed in §7.9 was floating-point noise, and the
+  table now reads "—". The age + sex prior's 0.06 is real.
 
 ---
 
