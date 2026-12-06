@@ -1,0 +1,100 @@
+================================================================================
+21_brar_worst_tooth_bone_loss -- BRAR Target B: worst-tooth radiographic bone loss from
+                                 the whole panoramic radiograph
+================================================================================
+Status:   Three registered training runs, each made once, then one test pass: ELIGIBLE under
+          the registered rule (seed 42's MAE minus each of the median, age and age + sex
+          priors has a 95% upper bound below zero). NOT A PIPELINE MODEL, under any outcome:
+          no stage, report field or demo output uses it, and it is not Stage 4 retrained.
+Date:     24 November 2026
+Pre-reg:  outputs/brar_bone_loss/PRE_REGISTRATION.md, commit c816524 (with the trainer, the
+          split and the H1-H5 check output). Audit plan 7fc30cb, committed before the
+          download; audit b8a387d. Seeds frozen in f021ecd before the test pass; test outputs
+          e2e1c52.
+Amended:  7 December 2026, pre-registration section 11: placement only (the six-page
+          conference cut may carry the result). Nothing re-run.
+Log:      docs/results/RESULTS_LOG.md 2026-11-24c (audit), 2026-11-24d (training and test).
+Hardware: Apple M4 Pro, MPS (not bit-reproducible); test scored on CPU. Python 3.12.12,
+          torch 2.2.0, torchvision 0.17.0, numpy 1.26.4, OpenCV 5.0.0, scikit-learn 1.4.0,
+          scipy 1.12.0.
+Script:   scripts/brar/train_brar_bone_loss.py (split / check / train / score / report).
+
+THE LABEL is BRAR's "Bone resorption": bone loss over root length (CEJ to crest over CEJ to
+apex) at the patient's most affected tooth, interproximal sites, a fraction from 0 to 1,
+measured on the radiograph by periodontists (Xia et al., Scientific Data 2025). One value per
+patient. It is not a periodontitis diagnosis, AAP/EFP Stage or Grade, and not per tooth.
+
+--------------------------------------------------------------------------------
+DATA (main checkout data/brar/extracted, gitignored; split outputs/brar_bone_loss/split.json)
+--------------------------------------------------------------------------------
+Figshare 10.6084/m9.figshare.30155974 v3, CC BY 4.0; meta_data.csv MD5
+146769878e2362fdca14922508d30fcd. 988 patients, one radiograph each (the article reports
+1,104; 116 are not released). No exclusions: the 143 exact zeros and 17 ratios of 1.0 stay in.
+          patients   role
+train     692        fit; the priors are fitted here
+val       99         epoch selection
+test      197        the one test pass; bands <0.15 / 0.15-0.33 / >0.33: 39 / 81 / 77;
+                     released levels 1 / 2 / 3: 34 / 112 / 51
+Patient-level 70/10/20, stratified on level x band, seed 42. No MD5 copy or pair close under
+both perceptual hashes anywhere in the release (audit A8).
+
+--------------------------------------------------------------------------------
+RECIPE (Stage 4a/4b/3b's, scripts/tufts/train_bone_loss_v2.py, one regression output)
+--------------------------------------------------------------------------------
+ImageNet ResNet18, fc 512 -> 1. Whole radiograph read in grey, letterboxed to 1024 x 512
+(aspect kept, centred, zero padding, INTER_AREA), repeated to three channels, ImageNet
+normalisation. Adam lr 1e-4, wd 1e-4, batch 16; L1 loss; flip, rotation 5 deg, brightness
+x[0.8,1.2], contrast x[0.9,1.1]; ReduceLROnPlateau on val MAE (0.5, 5); early stop 10;
+<= 50 epochs; best val MAE; predictions clipped to [0, 1]. Age, sex and every table column
+are withheld from the model. Saved as {model_state_dict, target, input_hw}.
+
+--------------------------------------------------------------------------------
+FILES (all weights local, macOS clone only; never in git)
+--------------------------------------------------------------------------------
+seed42_best.pth  44,783,350 B  val MAE 0.1013, epoch 25 of 35 (early stop)   [candidate]
+    sha256 af97b4eac6f54aaadb8ed9580ac63b8c9c9cabcbd3502af5cbf59ef3d3e19fd4
+seed43_best.pth  44,783,350 B  val MAE 0.09508, epoch 50 of 50 (best at the cap)
+    sha256 f67eac430d9f80d37bfbd332da02a5943a9356fa6b0e332cf152cca0c75639e8
+seed44_best.pth  44,783,350 B  val MAE 0.09485, epoch 45 of 50
+    sha256 4fc565d6773d92b50cfa94d364c00aaf1e92cff039c206dc1b595bfbb64295bb
+Histories (tracked): seed*_history.json. Train logs: outputs/brar_bone_loss/train_seed*.log.
+
+--------------------------------------------------------------------------------
+RESULTS -- TEST (outputs/brar_bone_loss/test_summary.json; per-patient rows test_rows.json)
+--------------------------------------------------------------------------------
+197 test patients; MAE of the ratio with a patient bootstrap 95% interval (10,000 resamples,
+seed 42, percentile); differences paired on the same resamples.
+Values as stored in test_summary.json (MAE to 5 decimals; exact point MAEs are in the rows).
+arm                  MAE [95% CI]                 Spearman  partial|age  band kappa  level F1  level acc
+seed 42 (candidate)  0.10421 [0.09296, 0.11605]   0.7871    0.5968       0.6578      0.5115    131/197
+seed 43              0.09685 [0.08654, 0.10769]   0.8231    0.6605       0.6783      0.5485    132/197
+seed 44              0.09702 [0.08612, 0.10852]   0.8143    0.6475       0.6851      0.5275    130/197
+median (prior)       0.17125 [0.14868, 0.19463]   --        --           0.0         0.3136    109/197
+age (prior)          0.13652 [0.11921, 0.15468]   0.6546    n/a*         0.4502      0.2416    112/197
+age + sex (prior)    0.13615 [0.11854, 0.15435]   0.6560    0.0631       0.5208      0.2416    112/197
+counts (secondary)   0.13963 [0.12124, 0.15858]   0.6736    0.2119       0.4842      0.2578    108/197
+majority training level (2): accuracy 112/197.
+* test_summary.json stores 0.0216, which is floating-point noise. The age arm is a monotone
+  function of age, so its rank residuals on age are zero (largest 1.7e-13) and the statistic is
+  undefined (RESULTS_LOG 2026-12-06). Post-hoc band and AUC analysis:
+  outputs/brar_bone_loss/posthoc_2026-12-06.json.
+Level = predicted ratio x 100 / recorded age, binned at 0.25 / 1.0 (never predicted directly).
+The age priors put all 197 patients at level 2. The median prior is constant, so its Spearman
+is undefined (the warnings in score_stdout.log).
+
+seed 42 minus median     -0.06704 [-0.08809, -0.04701]
+seed 42 minus age        -0.03231 [-0.04773, -0.01715]
+seed 42 minus age + sex  -0.03194 [-0.04743, -0.01653]   -> every upper bound < 0: ELIGIBLE
+seed 42 minus counts     -0.03541 [-0.05130, -0.01981]   (secondary, never deciding)
+Seeds 43 / 44 minus age + sex: -0.03931 [-0.05524, -0.02337] / -0.03913 [-0.05567, -0.02264];
+both seeds beat every registered prior on point estimate and interval.
+
+By image height (export format), seed 42 vs age + sex, no intervals (pre-registered as
+descriptive): 1316 px, 159 patients: 0.10699 vs 0.14572; 1480 px, 14: 0.10573 vs 0.10997;
+1536 px (the format with the "ORTHOPANTOMOGRAPH" footer), 24: 0.08494 vs 0.08804.
+
+CAVEATS: one hospital, one device; 988 of the article's 1,104 patients; 143 patients entered
+as exactly 0; one export format carries a footer, and the gain over age + sex sits almost
+entirely in the 1316 px format. Seed 42, fixed in advance, is the weakest of the three. Seed
+43's best epoch was the 50-epoch cap. Not a clinical validation and not compared with the
+article's 63.3% (different split and task).

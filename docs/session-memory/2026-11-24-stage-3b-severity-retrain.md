@@ -102,3 +102,123 @@ No Ningxia data was read.
    replaced head, and scene 19 and Part 3 counts have moved.
 5. Push this branch and merge to `main` when the owner asks. Four commits from the first half,
    plus this change.
+
+---
+
+# Later the same session: the video, then BRAR's council and audit
+
+Branch `claude/brar-bone-loss-audit`, cut from `origin/main` at `8ad1ebf`. Nothing pushed.
+
+## What was done
+
+1. **The panel video was rebuilt** for the tested Stage-3b head, in plainer language, on the video
+   branch. The user merged it into `main` (PR #2). Several panel statements were simplified in
+   chat; none of them changed a file.
+2. **Council on BRAR** (three seats: methodology on Opus, feasibility on Sonnet, clinical claims
+   on Opus). Brief: the session scratchpad's `council_brar_brief.md`.
+   - **Agreed 3 of 3:**
+     - audit before pre-registering;
+     - the target is worst-tooth radiographic bone loss from the whole radiograph, against age
+       and sex priors;
+     - the BRAR grade only as a derived secondary;
+     - no per-tooth model, no pipeline field, no number in the six-page cut.
+3. **Decision rules committed before the download:** `7fc30cb`,
+   `outputs/brar_bone_loss/AUDIT_PLAN.md`, plus the `.gitignore` rules for `data/brar` and the
+   `outputs/brar_bone_loss/` whitelist.
+4. **Downloaded on the user's "Yes, download":**
+   - the 467.6 MB zip into the main checkout's `data/brar/raw/`; MD5 equal to Figshare's;
+   - `data/brar/.gitignore` set to `*`, and a symlink from this worktree;
+   - the listing checked safe, then the zip extracted.
+5. **Audit** (`scripts/brar/audit_brar.py audit`) **passes every check**
+   (`outputs/brar_bone_loss/audit_summary.json`; `RESULTS_LOG` 2026-11-24c; `PAPER_MATERIAL.md`
+   §8.47).
+   - It covers 988 patients, one row and one image each, all patient-level.
+   - Its first run stopped at A2 on the script's own wrong guess about the gender coding. The
+     fix is recorded, and the first run's output is kept.
+
+## Decisions made
+
+- **Target B, per the committed tree.** The release has no per-tooth values, which rules a
+  per-tooth model out entirely. The ratio is a fraction and BRAR is in percent, so the level is
+  derived as a secondary.
+- **The 1,104 → 988 shortfall is disclosed, not treated as a stop.** The plan's A1 tests the
+  join between rows and images, and that join is perfect. Changing the rule afterwards would be
+  the post-hoc move the plan exists to prevent.
+- **The A2 amendment is a bug fix, not a loosened rule.** The plan said "sex M/F"; the release
+  codes 0 / 1. The script had guessed {1, 2}.
+- **The data lives in the main checkout, not the worktree.** It follows the `ufba425` precedent
+  and survives the worktree being removed.
+- **The contact sheets stay under `data/brar/audit_sheets/` (git-ignored).** `outputs/brar_bone_loss/**`
+  is whitelisted, so a PNG put there would be tracked.
+
+## Open questions
+
+- Why 116 of the article's patients are missing from the release, and which gender code is which.
+  Both are questions for the authors, and neither blocks Target B.
+- Whether the mentor requires periodontal coverage. Still unasked.
+
+## Next steps
+
+1. If the decision owner says go: write `outputs/brar_bone_loss/PRE_REGISTRATION.md` and fork the
+   trainer from `scripts/dentex/train_caries_severity_v2.py`.
+   - The pre-registration fixes the split, input resolution, recipe, the seeds, the priors, the
+     MAE eligibility rule, and the wording for both outcomes.
+   - The trainer needs a whole-radiograph loader, L1 loss, and median, age and age-plus-sex
+     priors.
+   - Commit both before any training.
+2. Train seeds 42–44 once each, freeze them, run one test pass, then log the result.
+
+## Addendum: BRAR Target B pre-registered (same session)
+
+- **On the user's "Yes, pre-register":**
+  - wrote `scripts/brar/train_brar_bone_loss.py` (`split` / `check` / `train` / `score` /
+    `report`) and `outputs/brar_bone_loss/PRE_REGISTRATION.md`;
+  - made the split once: 692 / 99 / 197 patients, stratified on level × band, seed 42,
+    `split.json`;
+  - ran `check`: H1–H5 pass.
+  - `.gitignore` now keeps every `models/21_*` weight local.
+- **Choices fixed before any training, none tuned:**
+  - input: the whole radiograph letterboxed to 1024 × 512;
+  - batch 16, L1 loss, rotation ±5° (the crop recipe's 32 and 10°, halved for the larger input);
+  - predictions clipped to [0, 1];
+  - priors: median, age, age + sex, by median regression;
+  - counts arm: secondary, never deciding.
+- **Validation context only:** prior MAE 0.182 / 0.154 / 0.155, counts 0.153.
+- **Next:** on the owner's go, train seeds 42, 43 and 44 once each, freeze the histories in a
+  commit, then run `score` once and log.
+
+## Addendum: BRAR Target B trained and tested (same session)
+
+- **On the user's "Yes, train and test":**
+  - trained seeds 42, 43 and 44 once each, in one background run (about 17, 25 and 29 min on
+    MPS). Best validation MAE: 0.101 / 0.095 / 0.095;
+  - committed the histories and logs before scoring (`f021ecd`);
+  - ran `score` once (`e2e1c52`): **eligible**. Seed 42's test MAE was 0.104 [0.093, 0.116],
+    against 0.136 [0.119, 0.154] for age + sex. Seeds 43 and 44: 0.097 each;
+  - wrote `models/21_brar_worst_tooth_bone_loss/run_summary.txt`;
+  - logged the result in:
+    - `RESULTS_LOG` 2026-11-24d;
+    - `model_metrics.md`;
+    - `PAPER_MATERIAL.md` §7.9 and §8.48;
+    - `transfer.md`;
+    - `models/README.md` and `data/README.md`.
+- **Decisions:**
+  - **Seed 42 stays the reported model, although it is the weakest seed.** It was fixed in
+    advance.
+  - **The epoch cap was not raised, though seed 43 peaked at 50.** The cap was registered.
+  - **MAE is quoted to three decimals.** Several stored five-decimal values end in 5, so
+    rounding them to four decimals was ambiguous. The exact point MAEs were computed from
+    `test_rows.json`. The test-pass commit message first rounded two of them wrongly; it was
+    amended before anything was pushed, and only the message changed.
+  - **The by-format numbers carry no interval,** as registered. The 97.9% share of the gain is
+    arithmetic on the saved rows.
+- **Open questions:**
+  - **What the model reads.** No attribution was registered. Does the owner want a separately
+    registered analysis?
+  - **Error on the 143 patients labelled 0.** Not registered, not computed.
+  - **The mentor.** They have not been told. Will the capstone report carry the section?
+- **Next steps:**
+  1. Write the BRAR section of the capstone report in the pre-registered wording, with the
+     disclosures (`PAPER_MATERIAL.md` §9).
+  2. Tell the mentor.
+  3. Push the branch or open a PR when the user asks. Nothing is pushed yet.

@@ -88,3 +88,36 @@ here can be settled from the repository.
 - "Most widely taken **extraoral** dental X-ray" is the strongest wording the sources support.
   Intraoral films are taken more often overall, and Hennig's 78% comes from one university
   department and patients up to 18 years.
+
+## Six-page CONECCT cut (7 Dec 2026)
+
+- **Files.** The source is `paper_conecct.md`. It is converted to `paper_conecct.tex` and
+  `paper_conecct_references.bib` by
+  `python research_paper/tools/md_to_ieee_rp.py research_paper/paper_conecct.md paper_conecct`.
+  `paper_conecct.pdf` is built with tectonic (XeTeX, TeX Gyre Termes for Times metrics): 6 A4
+  pages, about 0.85 of page 6 free.
+- **Resolved for the cut:**
+  - item 8, the length;
+  - item 6, because no DENTEX pixels appear: the only figure is the forest plot;
+  - item 9, because the title drops "Periodontal Disease Detection".
+- **Still open for the cut:**
+  - items 1–5: the author block, CPU model, release and public anchor, ethics and AI-use
+    wording;
+  - item 7, which the cut states as a limitation but does not resolve.
+- **BRAR in the cut.** Decided 7 Dec. Pre-registration §11
+  (`outputs/brar_bone_loss/PRE_REGISTRATION.md`) records the placement amendment, and the cut
+  discloses it.
+- **Checks run.** `trace_numbers_rp.py . research_paper/paper_conecct.md` finds 291 distinct
+  numbers, 5 of them untraced:
+  - 0.259 and 0.581 (277/1,069 and 277/477, the restricted constant), 42.6 (203/477) and 117
+    (the Schwendicke abstract), all also untraced in the long paper;
+  - 0.142, the upper bound 0.141549 (`RESULTS_LOG` 2026-12-06), which the post-hoc JSON stores as
+    0.1415.
+
+  No word the BRAR pre-registration forbids (§8) appears. The abstract is 247 words; CMT allows
+  250.
+- **Before upload:**
+  - build once with pdfLaTeX (Overleaf or the Windows clone) and run IEEE PDF eXpress;
+  - confirm the 2027 page limit and fee once the 2027 call-for-papers page is live.
+
+  The GL/GI gates were not re-run on the cut, and no independent reader has reviewed it.

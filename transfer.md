@@ -399,6 +399,63 @@ raw Tufts radiographs and masks, which only the macOS clone holds (§8).
 - **Still owed:** the `research_paper/` PDFs (pdfLaTeX, Windows), the RCE evidence registry
   and a Docker rebuild; the mentor should hear that the demo's deep-caries labels change.
 
+**BRAR (24 Nov, night):** downloaded and audited, pre-registered, trained and tested once:
+**eligible**. Sources: `RESULTS_LOG` 2026-11-24c and 2026-11-24d; `outputs/brar_bone_loss/`.
+- **The release is patient-level only:** 988 radiographs, one row each, no per-tooth values. A
+  per-tooth model is ruled out.
+- **The result:** a ResNet18 reading only the radiograph estimated worst-tooth radiographic bone
+  loss, as a fraction of root length.
+  - Seed 42, fixed in advance: test MAE 0.104 [0.093, 0.116] on 197 patients.
+  - A median regression on age and sex: 0.136 [0.119, 0.154].
+  - The difference: −0.032 [−0.047, −0.017].
+  - Seeds 43 and 44: 0.097 each.
+- **Caveats to carry:**
+  - one hospital and one device;
+  - 988 of the article's 1,104 patients;
+  - 143 patients entered as 0;
+  - almost all of the gain sits in one of three export formats (159 of 197 patients);
+  - seed 42 is the weakest seed.
+- **Where it goes:** the capstone report, the six-page CONECCT cut and a journal version, in
+  the pre-registered wording (`PRE_REGISTRATION.md` §8). The six-page placement was added on
+  7 Dec, after the test, by a dated amendment (`PRE_REGISTRATION.md` §11). It is not Stage 4
+  and not in the pipeline.
+- **Not yet done:** the mentor has not been told.
+- **Files:** the data is in the main checkout's `data/brar/` (git-ignored); the weights are
+  local (`models/21_…`, git-ignored).
+
+**Publication (6–7 Dec): a three-seat council, then a six-page cut; no venue committed.** New department guidelines
+arrived (§5):
+- the paper must be accepted, and preferably presented, before the April results;
+- one reimbursed paper per team;
+- never the same paper to two conferences at once.
+
+**The council recommends:**
+- one six-page paper to **IEEE CONECCT 2027**:
+  - 13th edition, so S under the grade table;
+  - deadline **15 Dec 2026**, notification 15 Feb 2027, held 29–31 Jul 2027;
+- the journal as its extended version afterwards;
+- no new experiment before submitting.
+
+**7 Dec: the decision owner chose to carry the BRAR result, and the six-page cut exists.**
+- Files: `research_paper/paper_conecct.md` → `.tex` → `.pdf`. It builds to 6 A4 pages under
+  tectonic, with about 0.85 of page 6 free (`RESULTS_LOG` 2026-12-07).
+- The placement amendment is `PRE_REGISTRATION.md` §11; the cut discloses it.
+
+**Open:**
+- **For the authors:** the `[ASK AUTHOR]` blanks:
+  - names, and the CPU model;
+  - the release decision and a public anchor;
+  - ethics, and the AI-use wording.
+  Before upload: one pdfLaTeX build and an IEEE PDF eXpress check (`research_paper/open_issues.md`,
+  last section).
+- **For the mentor:**
+  - sign-off;
+  - whether acceptance without presentation before April satisfies the rule;
+  - the fallback if CONECCT rejects.
+
+Sources: `RESULTS_LOG` 2026-12-06 and 2026-12-07; `docs/session-memory/2026-12-06-publication-council.md`
+and `docs/session-memory/2026-12-07-conecct-six-page-cut.md`.
+
 Full results ledger: **§2**. What's still open and who owns it: **§3–§4**. Publication target:
 **§5**. Where each fact in the codebase lives: **§7**. Machine/environment setup for a fresh
 clone: **§8**.
@@ -587,6 +644,11 @@ the external collapse in the table above is at least partly a label mismatch rat
 failure to transfer. **Decided 12 Oct by the decision owner: the branch stays in the paper,
 re-described** (§3; `RESULTS_LOG` 2026-10-12c).
 
+**A periodontal label, separately (BRAR, 24 Nov; not this branch).** On BRAR's worst-tooth
+bone-loss ratio, a ResNet18 reading the whole radiograph beat age and sex on 197 held-out
+patients: MAE 0.104 against 0.136 (§1; `RESULTS_LOG` 2026-11-24d). It is patient-level, from one
+hospital, and not in the pipeline. It changes nothing above.
+
 ### 2.6 All levers attempted — outcomes
 
 | Lever | What | Outcome |
@@ -596,7 +658,7 @@ re-described** (§3; `RESULTS_LOG` 2026-10-12c).
 | A | Multi-corpus detector, 4 corpora, balanced | DENTEX e2e 0.584→0.928 (+34.4pp); Guard 1 (external caries) passes +9.1pp; Guard 2 (Tufts box mAP) fails 0.724→0.585 → **ABLATION**, 2/3. Diagnosed as capacity dilution, not a bug. **The verdict stands; arm 3C was made the Stage-1 default on 11 Oct by a separate decision against it.** |
 | A2 | Frozen-backbone Tufts head fine-tune of Lever A's arm | DENTEX e2e +29.3pp; Guard 1 +8.6pp; Guard 2 fails (0.585→0.593, val recovered, test didn't) → **ABLATION** |
 | **B** | Caries lesion detector (reformulated task) | 2 of 3 cohorts pass → **ADOPTED**, see §2.4 |
-| D | Bone-loss second corpus (BRAR) | Opt-in only, not started, no pre-registration |
+| D | Bone-loss second corpus (BRAR) | Downloaded and audited 24 Nov (`RESULTS_LOG` 2026-11-24c): patient-level only, 988 patients. Target B chosen by committed rules; pre-registered, trained and tested once on 24 Nov → **eligible**: test MAE 0.104 vs 0.136 for age + sex on 197 patients (`RESULTS_LOG` 2026-11-24d). Patient-level; **not a pipeline model** |
 | C, E | Caries gate v5; bigger detector arch | **Skipped** — base-rate-limited by construction / marginal expected gain |
 
 ### 2.7 Today's session (4 Sep, night) — five items closed
@@ -663,7 +725,7 @@ compliance breaches (§4). Nothing has been committed to this repository since 7
 
 | # | Item | Owner | Status |
 |---|---|---|---|
-| 1 | Venue commit. Recommendation as of 10 Oct, after the department guidelines (§5): **a conference in India first** — IEEE CONECCT 2027 (15 Dec), or NCC 2027 (16 Oct) only if everyone commits by 12 Oct — **then the journal as its extended version**; ISBI 2027 dropped | You / mentor | **Open** — asked for on 6 Sep, still not done. Every venue checked needs a length cut; the conference route needs six pages |
+| 1 | Venue commit. Recommendation as of 10 Oct, after the department guidelines (§5): **a conference in India first** — IEEE CONECCT 2027 (15 Dec), or NCC 2027 (16 Oct) only if everyone commits by 12 Oct — **then the journal as its extended version**; ISBI 2027 dropped | You / mentor | **Council 6 Dec (`RESULTS_LOG` 2026-12-06): IEEE CONECCT 2027, deadline 15 Dec 2026, six pages; the journal afterwards.** **7 Dec: BRAR goes in (`PRE_REGISTRATION.md` §11); six-page cut built, `research_paper/paper_conecct.pdf`** (`RESULTS_LOG` 2026-12-07). Not committed: it needs the mentor's sign-off and the author blanks filled |
 | 2 | Authors and affiliations, still `Unknown` in `main.tex` | You | **Open** |
 | 3 | Title / thesis / whether the abstract's "four things a constant cannot do" becomes five | You | **Open, deliberately untouched** — Lever B's localisation result arguably earns a fifth axis, but that's a thesis-scope call, not an engineering one |
 | 4 | Four compliance blockers (§4) | Account owner | **Open**, two are live breaches |
@@ -831,8 +893,8 @@ councilled on how** (`RESULTS_LOG` 2026-10-12c,
   fault. A periodontal claim needs a periodontal label.
 - **Two sources of such labels exist.** The Ningxia periodontitis training split (2,000 images,
   region masks; on a pen drive, and locked by the never-train rule). BRAR (*Scientific Data*
-  2025; 1,104 patients, CC BY 4.0, patient-level grades; **not downloaded, every fact about its
-  files unverified**).
+  2025, CC BY 4.0; 988 patients released, patient-level only; **downloaded, audited and tested
+  once on 24 Nov**, see the BRAR bullet below).
 - **In the paper (3 of 3):** re-described as an abnormality-proximity classifier validated at
   crop level; 0.923, "domain shift" and "did not transfer" leave. Draft paragraph in
   `SUBMISSION_TODO.md` §2 item 3.
@@ -874,10 +936,14 @@ councilled on how** (`RESULTS_LOG` 2026-10-12c,
   grades eight times as many DENTEX teeth and has never been tested; `main.tex` still
   describes the previous model; the Docker image is three changes behind. Seeds 43 and 44
   stay git-ignored on the macOS clone.
-- **Still not run:** BRAR, for a periodontal label.
-- **For the capstone report and a journal version, not the six pages:** a patient-level grading
-  experiment on BRAR against majority-class and age-only baselines. Needs permission to
-  download.
+- **BRAR, 24 Nov: tested once, eligible.** Sources: `RESULTS_LOG` 2026-11-24c and 2026-11-24d;
+  `PAPER_MATERIAL.md` §7.9, §8.47 and §8.48.
+  - The release is patient-level only: 988 patients, no per-tooth values.
+  - On worst-tooth radiographic bone loss, seed 42 scored test MAE 0.104 against 0.136 for age
+    and sex, under the pre-registered rule.
+  - It is for the capstone report and a journal version, not the six pages.
+  - What is left: write it in the registered wording, with its disclosures (§1), and tell the
+    mentor.
 - **Parked:** a per-tooth classifier trained on the Ningxia training split. One seat for, one
   against; it needs the house rule changed, the pen drive, and the mentor.
 - **Still unasked:** whether the mentor requires the paper to cover periodontal disease.
@@ -1070,6 +1136,7 @@ depends on this.
 | **Decided 14 Oct: the Stage-4 severity grade is withheld by default** (schema 1.5; `--bone-severity-grade` restores it, flagged as not evaluated). Stage 4b was trained on a crop-contrast stand-in (`RESULTS_LOG` 2026-10-13d, 2026-10-14). The Stage-3b caries grade stays, with a line in every report that it has no test. | The mentor should hear it: it changes what the demo shows |
 | **The Stage-1 switch was made without the repo owner or the mentor.** It overrides two pre-registered verdicts, re-scored the locked Ningxia cohort, and put a 51 MB file into git history for good (`arm3c_best.pt`, pushed 11 Oct in `7dd3ff4`). Reverting the default is still one line; the file stays in history either way. Whether either of them has been told since is not recorded in this repo. | They own the repo and the supervision |
 | **DECIDED 24 Nov 2026: adopted** (`RESULTS_LOG` 2026-11-24b; schema 1.7; `models/07` retained and pinned). The mentor has not been told. The row as it stood: **Adopt the retrained Stage-3b head (`models/20_caries_severity_v2/seed42_best.pth`) as `DEF_CARIES_SEVERITY`?** It met its pre-registered rule (test macro-F1 0.772 [0.711, 0.828] vs 0.483 for the best image-blind prior; `RESULTS_LOG` 2026-11-24), but it is not separable from the shipped `models/07` on extern50 (+0.010 [−0.084, +0.109]). What adoption buys is a severity grade with a held-out test. What it costs: a hash pin, a 44.8 MB `.gitignore` exception, new report text and a schema bump, a parity check, and the paper's Table 3 row. Alternatives: keep `models/07` with its "no test" line, or withhold the grade by default as Stage 4b's is. | Changes what every report and the demo show; the decision owner's call, and the mentor should hear it |
+| **DONE 24 Nov: trained and tested once — eligible** (`RESULTS_LOG` 2026-11-24d). Seed 42's test MAE was 0.104, against 0.136 for age + sex. Training took 17–29 min per seed. What is left for a person: telling the mentor, and whether the capstone report carries it. The row as it stood: **Train and test the BRAR Target-B experiment?** Pre-registered 24 Nov (`outputs/brar_bone_loss/PRE_REGISTRATION.md`; `RESULTS_LOG` 2026-11-24c for the audit). It fixes the split (692 / 99 / 197 patients, stratified, seed 42), the 1024 × 512 whole-radiograph input, the recipe, seeds 42–44, the priors (median, age, age + sex) and the rule (seed 42's MAE minus each prior, 95% upper bound below zero), plus the wording for both outcomes. Checks H1–H5 pass. What remains is three training runs (about 30–60 min each on MPS, estimated from H5) and one test pass. | The decision owner's call. It adds a fourth disease-adjacent experiment to the capstone report, outside the six-page cut and the pipeline. The mentor has not been asked whether the paper must cover periodontal disease |
 | **The Kaggle "dual-labeled" licence is unstated, and the default detector was trained on it.** Acceptable for an ablation; a publication question for a shipped default. | Needs a person to ask the dataset's authors, or a decision to retrain without it |
 | **`models/11` (53 MB) is committed to git, over the ~50 MB rule-4 line, and git history keeps it forever.** Deferred by the 3 Sep handoff decision (needed for a working fresh-clone demo). To undo: `git rm --cached`, restore `.gitignore`, re-host on Drive. | Revisit before any public release |
 | **What else to use `DENTEX/disease/`'s 91 healthy ("saglam") teeth for**, beyond the current Stage-2 eval set and lesion-localisation source | Scoping call, not urgent |
@@ -1090,6 +1157,45 @@ bone-loss pull through the public link, do not run calibration / PR / CIs on tha
 | **A** | Mid-tier conference, 5th–10th edition |
 | **B** | Newer/lower-tier conference, 1st–5th edition |
 | **C** | No publication secured |
+
+### Update 6 Dec 2026 — new department guidelines, venues re-checked, council
+
+**Department guidelines received 6 Dec 2026** (pasted by the user; summarised):
+
+1. **Conferences abroad.** Prior University approval is needed only to claim reimbursement of
+   the registration fee; a self-funded paper needs none.
+2. **Small fees.** A registration fee below ₹10,000 needs no prior approval for reimbursement.
+3. **One reimbursed paper per team.**
+4. **Timing.** The paper must be officially accepted, and preferably presented, before
+   graduation, that is, before results are declared in April.
+5. **One venue at a time.** The same paper may not be submitted to more than one conference at
+   once.
+6. **Journals.** Open-access journals covered by the University's subscriptions, and journals
+   with no publication fee, may be explored.
+
+These relax guideline 3 of 10 Oct below: approval abroad now concerns reimbursement only. They
+add the April deadline. The preference for Scopus/WoS conferences held in India is not
+withdrawn.
+
+**Venues checked 6 Dec 2026 (web):**
+
+| Venue | What was found | Still to verify |
+|---|---|---|
+| IEEE CONECCT 2027 (13th edition, IEEE Bangalore Section) | Deadline 15 Dec 2026; notification 15 Feb 2027; held 29–31 Jul 2027, Bangalore. From a conference-series listing and a list of 21 Nov 2026; matches 10 Oct | Fee, Scopus for this edition, any extension, and whether the 2027 rules match the CFP page read 7 Dec (it shows the 2023 edition): A4 IEEE two-column, 4–6 pages including references, abstract ≤ 250 words, authors on the first page, CMT upload, TPC review. Accepted before April, presented after it |
+| INDIACom-2027 (BVICAM, New Delhi) | Deadline 7 Dec 2026; held 7–9 Apr 2027; IEEE Xplore, conference ID 74162 | Edition, page limit, fee, notification date. Deadline is 7 Dec, the day the six-page cut was built, with its author blanks unfilled. Feasible only with an extension, and never alongside CONECCT |
+| ICCECE 2027 (Kolkata) | Deadline 15 Dec 2026; held 5–6 Feb 2027 | Edition (likely low), indexing |
+| NCC 2027 | Deadline passed on 16 Oct; nothing was submitted | — |
+| Dental-imaging journals | Not checked | Fees, open access, review time, University subscription |
+
+**Council, 6 Dec 2026** (`RESULTS_LOG` 2026-12-06):
+- one six-page paper to CONECCT 2027 by 15 Dec;
+- the journal as its extended version after notification;
+- nothing new run before submitting.
+
+On BRAR, 2 of 3 seats would put its MAE result in the six pages, through a dated amendment of
+the pre-registration's placement clause; one seat would keep it for a later paper. A separate
+BRAR paper sent while the conference paper is under review would overlap with it. **Residual
+risk:** a rejection on 15 Feb leaves no venue that decides before April.
 
 ### Department publication guidelines — received 10 Oct 2026
 

@@ -1,0 +1,233 @@
+{
+  "pre_registration": "outputs/brar_bone_loss/PRE_REGISTRATION.md",
+  "patients": 197,
+  "method": "patient bootstrap, 10000 resamples, seed 42, percentile; paired differences on the same resamples",
+  "label": "BRAR worst-tooth BL/RL ratio (0-1)",
+  "prior_params": {
+    "pred_median": {
+      "median": 0.27762769750000005
+    },
+    "pred_age": {
+      "intercept": -0.006519970888888976,
+      "age": 0.007519384444444447
+    },
+    "pred_age_sex": {
+      "intercept": -0.03382982946428573,
+      "age": 0.00795319317857143,
+      "sex": 0.019188387
+    },
+    "pred_counts": {
+      "intercept": 0.2965117774714004,
+      "age": 0.006634011096646942,
+      "sex": 0.019750389579881678,
+      "missing": 0.002768669457593698,
+      "implant": -0.00467362532504932,
+      "residual": -0.0013439228875739284,
+      "pairs": -0.02117386740433925
+    }
+  },
+  "arms": {
+    "pred_42": {
+      "mae": 0.10421,
+      "mae_ci95": [
+        0.09296,
+        0.11605
+      ],
+      "spearman": 0.7871,
+      "partial_spearman_given_age": 0.5968,
+      "band_kappa_quadratic": 0.6578,
+      "derived_level_macro_f1": 0.5115,
+      "derived_level_accuracy": 0.665
+    },
+    "pred_43": {
+      "mae": 0.09685,
+      "mae_ci95": [
+        0.08654,
+        0.10769
+      ],
+      "spearman": 0.8231,
+      "partial_spearman_given_age": 0.6605,
+      "band_kappa_quadratic": 0.6783,
+      "derived_level_macro_f1": 0.5485,
+      "derived_level_accuracy": 0.6701
+    },
+    "pred_44": {
+      "mae": 0.09702,
+      "mae_ci95": [
+        0.08612,
+        0.10852
+      ],
+      "spearman": 0.8143,
+      "partial_spearman_given_age": 0.6475,
+      "band_kappa_quadratic": 0.6851,
+      "derived_level_macro_f1": 0.5275,
+      "derived_level_accuracy": 0.6599
+    },
+    "pred_median": {
+      "mae": 0.17125,
+      "mae_ci95": [
+        0.14868,
+        0.19463
+      ],
+      "spearman": NaN,
+      "partial_spearman_given_age": NaN,
+      "band_kappa_quadratic": 0.0,
+      "derived_level_macro_f1": 0.3136,
+      "derived_level_accuracy": 0.5533
+    },
+    "pred_age": {
+      "mae": 0.13652,
+      "mae_ci95": [
+        0.11921,
+        0.15468
+      ],
+      "spearman": 0.6546,
+      "partial_spearman_given_age": 0.0216,
+      "band_kappa_quadratic": 0.4502,
+      "derived_level_macro_f1": 0.2416,
+      "derived_level_accuracy": 0.5685
+    },
+    "pred_age_sex": {
+      "mae": 0.13615,
+      "mae_ci95": [
+        0.11854,
+        0.15435
+      ],
+      "spearman": 0.656,
+      "partial_spearman_given_age": 0.0631,
+      "band_kappa_quadratic": 0.5208,
+      "derived_level_macro_f1": 0.2416,
+      "derived_level_accuracy": 0.5685
+    },
+    "pred_counts": {
+      "mae": 0.13963,
+      "mae_ci95": [
+        0.12124,
+        0.15858
+      ],
+      "spearman": 0.6736,
+      "partial_spearman_given_age": 0.2119,
+      "band_kappa_quadratic": 0.4842,
+      "derived_level_macro_f1": 0.2578,
+      "derived_level_accuracy": 0.5482
+    }
+  },
+  "level_majority_arm": {
+    "level": 2,
+    "accuracy": 0.5685
+  },
+  "seed42_minus_median": {
+    "mae_difference": -0.06704,
+    "ci95": [
+      -0.08809,
+      -0.04701
+    ],
+    "upper_below_zero": true
+  },
+  "seed42_minus_age": {
+    "mae_difference": -0.03231,
+    "ci95": [
+      -0.04773,
+      -0.01715
+    ],
+    "upper_below_zero": true
+  },
+  "seed42_minus_age_sex": {
+    "mae_difference": -0.03194,
+    "ci95": [
+      -0.04743,
+      -0.01653
+    ],
+    "upper_below_zero": true
+  },
+  "seed42_minus_counts": {
+    "mae_difference": -0.03541,
+    "ci95": [
+      -0.0513,
+      -0.01981
+    ],
+    "upper_below_zero": true
+  },
+  "seed43_minus_median": {
+    "mae_difference": -0.0744,
+    "ci95": [
+      -0.09657,
+      -0.05262
+    ],
+    "upper_below_zero": true
+  },
+  "seed43_minus_age": {
+    "mae_difference": -0.03968,
+    "ci95": [
+      -0.05562,
+      -0.02376
+    ],
+    "upper_below_zero": true
+  },
+  "seed43_minus_age_sex": {
+    "mae_difference": -0.03931,
+    "ci95": [
+      -0.05524,
+      -0.02337
+    ],
+    "upper_below_zero": true
+  },
+  "seed43_minus_counts": {
+    "mae_difference": -0.04278,
+    "ci95": [
+      -0.05912,
+      -0.02642
+    ],
+    "upper_below_zero": true
+  },
+  "seed44_minus_median": {
+    "mae_difference": -0.07423,
+    "ci95": [
+      -0.09644,
+      -0.05198
+    ],
+    "upper_below_zero": true
+  },
+  "seed44_minus_age": {
+    "mae_difference": -0.0395,
+    "ci95": [
+      -0.05597,
+      -0.02298
+    ],
+    "upper_below_zero": true
+  },
+  "seed44_minus_age_sex": {
+    "mae_difference": -0.03913,
+    "ci95": [
+      -0.05567,
+      -0.02264
+    ],
+    "upper_below_zero": true
+  },
+  "seed44_minus_counts": {
+    "mae_difference": -0.0426,
+    "ci95": [
+      -0.05965,
+      -0.0256
+    ],
+    "upper_below_zero": true
+  },
+  "by_image_height_seed42_vs_age_sex": {
+    "1316": {
+      "patients": 159,
+      "mae_seed42": 0.10699,
+      "mae_age_sex": 0.14572
+    },
+    "1480": {
+      "patients": 14,
+      "mae_seed42": 0.10573,
+      "mae_age_sex": 0.10997
+    },
+    "1536": {
+      "patients": 24,
+      "mae_seed42": 0.08494,
+      "mae_age_sex": 0.08804
+    }
+  },
+  "eligible": true
+}

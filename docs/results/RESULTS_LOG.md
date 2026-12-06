@@ -9976,3 +9976,327 @@ manuscript now carries is from 2026-10-11g, -i and -j — and one new check, on 
   - Rebuild the Docker image: it loads the defaults at build time.
   - Tell the mentor: the demo's deep-caries labels change.
   - The panel video's scene 10 ("validated, never tested") now describes the replaced head.
+
+## 2026-11-24c — BRAR downloaded and audited before any training: every check passes; the release is patient-level only (988 of the article's 1,104 patients, no per-tooth measurements)
+
+- **What was done:** The decision owner asked to "progress with BRAR". A three-seat council
+  (methodology, feasibility, clinical claims) chose the target and the audit. Its decision rules
+  were committed **before** the download (`7fc30cb`, `outputs/brar_bone_loss/AUDIT_PLAN.md`), so
+  what the audit showed could not steer the target. On the owner's "Yes, download":
+  - the Figshare v3 zip was saved to the main checkout's `data/brar/raw/` (git-ignored; a
+    symlink in worktrees): 467,619,532 B, MD5 `4df0368a88f23f403958e6b371057f11`, equal to
+    Figshare's computed MD5;
+  - its listing was checked before extraction (988 JPEG, one CSV, no unsafe entry);
+  - it was extracted and audited read-only against checks A1–A10, with `python -I`.
+
+  Nothing was trained and no split was made.
+- **Dataset / config:** BRAR (Xia et al., *Scientific Data* 2025, CC BY 4.0): `meta_data.csv` and
+  `level_{1,2,3}/*.jpg`. Script `scripts/brar/audit_brar.py` (`listing`, `extract`, `audit`).
+- **Metrics:** none for a model. Audit results (`outputs/brar_bone_loss/audit_summary.json`):
+  - **A1, counts.** 988 patient rows and 988 images; every row joins exactly one image.
+    **The article reports 1,104 patients: 116 (10.5%) are not in the release**, and no file seen
+    says why. Not a stop under the plan, whose A1 tests the join; disclosed.
+  - **The release is not the codebook.** It has ten patient-level columns: file name, age, gender,
+    "Bone resorption", "Bone resorption Age", level, number of missing teeth, implant, residual
+    root, "Functional tooth logarithm". There is no `tooth_id`, `bl_mm`, `rl_mm` or per-tooth
+    ratio. "Bone resorption" is the worst-tooth BL/RL ratio (the codebook's `max_bl_rl_ratio`).
+  - **A3 and A4, identities and scale.** On 988 of 988 rows:
+    - "Bone resorption Age" = 100 × ratio ÷ age;
+    - level = that value binned at 0.25 / 1.0;
+    - the image's folder = its level.
+
+    The ratio is stored as a fraction (0 to 1) and the BRAR in percent units. The cut points are
+    therefore the indirect-evidence rule of the 2017 AAP/EFP *Grade*, a rate of progression
+    rather than severity.
+  - **A2, patient fields.** Age 18–75, median 37. Gender is coded 0 / 1 (503 / 485), and no file
+    says which is which. The first run stopped here because the script expected {1, 2}, its own
+    guess and not a rule of the plan. A2 was amended to "exactly two codes, none missing"; the
+    first run's output is kept (`audit_run1_stdout.log`).
+  - **A6, missing target.** None missing.
+  - **A8, near-duplicates.** No MD5 copy, and no pair close under both perceptual hashes.
+  - **A7, burned-in text.**
+    - Metadata: no EXIF. Every JPEG carries the encoder comment "LEAD Technologies Inc. V1.01".
+    - Visual check of 30 images (seed 42): R/L side markers only; no age, date, name or drawn
+      measurement.
+    - The 143 images at 2976 × 1536 carry an "ORTHOPANTOMOGRAPH" footer and a boxed "L", an
+      export-format marker. Their levels are 21 / 96 / 26, against 144 / 438 / 211 at 1316 px
+      height and 5 / 26 / 21 at 1480 px.
+  - **A9, descriptive.**
+    - Levels 1 / 2 / 3: 170 / 560 / 258. Mean age by level 29.2 / 43.3 / 42.0.
+    - The ratio is exactly 0 for 143 patients, all level 1. Nonzero percentiles 1 / 5 / 10 / 25 /
+      50 / 75 / 95: 0.076 / 0.134 / 0.170 / 0.233 / 0.315 / 0.464 / 0.825. 17 patients sit at
+      exactly 1.0.
+    - Bands < 15% / 15–33% / > 33%: 197 / 406 / 385.
+    - No diagnosis, site or ethics field.
+- **Key decision or insight:**
+  1. **The decision tree (plan §3) selects Target B.** It predicts the worst-tooth radiographic
+     bone loss (the "Bone resorption" ratio) from the whole radiograph alone. The primary metric
+     is MAE on held-out patients, against three priors fitted on training patients: the
+     training median, age, and age plus sex. Because the ratio is a fraction and BRAR is in
+     percent, the BRAR level is a secondary result, derived as predicted ratio × 100 ÷ recorded
+     age and never predicted from the image directly.
+  2. **A per-tooth BRAR model is ruled out, not deferred.** The release has no per-tooth values.
+  3. **The zeros.** 143 exact zeros, against a nonzero 1st percentile of 7.6%, suggest "no bone
+     loss" was entered as 0 rather than as a measured CEJ–crest distance. To disclose; not
+     corrected.
+  4. **The file index follows age order.** A split by file index would be a split by age; the
+     split must be random and stratified.
+  5. **What to cite.** The codebook and the protocol PDF describe a richer table than the one
+     released. The experiment cites the article and the released CSV.
+- **Source:**
+  - `outputs/brar_bone_loss/AUDIT_PLAN.md` (`7fc30cb`, committed before the download)
+  - `outputs/brar_bone_loss/audit_summary.json`, `audit_stdout.log` and `audit_run1_stdout.log`
+  - `scripts/brar/audit_brar.py`
+- **Follow-ups:**
+  - Pre-register Target B before any training: split, recipe, input resolution, seeds,
+    eligibility and the wording for both outcomes. It needs the decision owner's go.
+  - The 116 patients missing from the release, and the gender key, could be asked of the
+    authors; neither blocks Target B.
+  - The mentor has not been told.
+  - The six-page conference cut carries no BRAR number (council, 3 of 3).
+
+## 2026-11-24d — BRAR Target B trained once per seed and tested once: eligible — the radiograph estimates worst-tooth bone loss better than age and sex do
+
+- **What was done:** On the decision owner's "Yes, train and test", under the pre-registration
+  (`outputs/brar_bone_loss/PRE_REGISTRATION.md`, `c816524`; the audit is 2026-11-24c):
+  - seeds 42, 43 and 44 were each trained once on 692 patients, with the epoch chosen on 99.
+    No test image was read;
+  - their histories and logs were committed before the test pass (`f021ecd`);
+  - `score` was run once on the 197 test patients, on CPU (`e2e1c52`).
+
+  Nothing was rerun or changed. **It is not a pipeline model.** No default, stage, report field
+  or demo output changes.
+- **Dataset / config:**
+  - **Data:** BRAR release v3: 988 patients, one radiograph each.
+  - **Label:** the worst-tooth bone-loss-to-root-length ratio, 0 to 1.
+  - **Split:** 692 / 99 / 197, by patient, stratified on level × band, seed 42.
+  - **Model:** ImageNet ResNet18, fc → 1, the whole radiograph letterboxed to 1024 × 512.
+  - **Training:** L1 loss; Adam 1e-4, weight decay 1e-4, batch 16; at most 50 epochs, early
+    stop after 10; MPS.
+  - Age, sex and every table column are withheld from the model.
+- **Metrics:**
+  - **Validation (99 patients), best MAE:**
+    - seed 42: 0.101 at epoch 25 of 35 (early stop);
+    - seed 43: 0.095 at epoch 50 of 50, so its best epoch was the registered cap;
+    - seed 44: 0.095 at epoch 45 of 50.
+  - **Test (197 patients):** MAE with a patient bootstrap 95% interval (10,000 resamples,
+    seed 42). Secondaries are rounded to two decimals.
+
+| Arm (197 test patients) | MAE [95% CI] | Spearman | Partial ρ given age | Band κ (quadratic) | Derived level, correct |
+|---|---|---|---|---|---|
+| ResNet18, seed 42 (fixed in advance) | **0.104** [0.093, 0.116] | 0.79 | 0.60 | 0.66 | 131/197 |
+| ResNet18, seed 43 | 0.097 [0.087, 0.108] | 0.82 | 0.66 | 0.68 | 132/197 |
+| ResNet18, seed 44 | 0.097 [0.086, 0.109] | 0.81 | 0.65 | 0.69 | 130/197 |
+| Prior: training median | 0.171 [0.149, 0.195] | — | — | 0.00 | 109/197 |
+| Prior: median regression on age | 0.137 [0.119, 0.155] | 0.65 | 0.02 | 0.45 | 112/197 |
+| Prior: median regression on age + sex | 0.136 [0.119, 0.154] | 0.66 | 0.06 | 0.52 | 112/197 |
+| Secondary: age, sex and the release's tooth counts | 0.140 [0.121, 0.159] | 0.67 | 0.21 | 0.48 | 108/197 |
+
+  - **The rule:** seed 42 minus each registered prior:
+    - minus the median: −0.067 [−0.088, −0.047];
+    - minus age: −0.032 [−0.048, −0.017];
+    - minus age + sex: −0.032 [−0.047, −0.017].
+
+    Every upper bound is below zero: **eligible**.
+  - **The other seeds:** 43 and 44 beat every registered prior on both point estimate and
+    interval. Against age + sex: −0.039 [−0.055, −0.023] and −0.039 [−0.056, −0.023].
+  - **Counts arm (secondary, never deciding):** seed 42 minus it, −0.035 [−0.051, −0.020].
+  - **Bands** (< 15% / 15–33% / > 33%; test 39 / 81 / 77, so each band has at least 25
+    patients): quadratic kappa 0.66 for seed 42, against 0.52 for age + sex.
+  - **Derived level** (predicted ratio × 100 ÷ age, binned at 0.25 / 1.0):
+    - seed 42: 131/197 correct (66.5%), macro-F1 0.51;
+    - the majority training level (2): 112/197 (56.9%);
+    - the age priors put every patient at level 2 (macro-F1 0.24).
+  - **By image height (export format)**, seed 42 against age + sex, descriptive only, no
+    interval:
+
+    | Format | Patients | Seed 42 | Age + sex |
+    |---|---|---|---|
+    | 1316 px | 159 | 0.107 | 0.146 |
+    | 1480 px | 14 | 0.106 | 0.110 |
+    | 1536 px (the footer format) | 24 | 0.085 | 0.088 |
+
+    The 1316 px format carries 97.9% of the total gain: arithmetic on the saved per-patient
+    rows.
+- **Key decision or insight:**
+  1. **The registered sentence** (pre-registration §8, eligible):
+
+     > "On 197 held-out patients from one hospital and one device (BRAR, Xia et al. 2025), a
+     > ResNet18 reading only the panoramic radiograph estimated radiographic bone loss at the most
+     > affected tooth (as a fraction of root length) with MAE 0.104 [0.093, 0.116], against 0.136
+     > [0.119, 0.154] for a median regression on age and sex (difference −0.032 [−0.047, −0.017]).
+     > Two further runs gave 0.097 [0.087, 0.108] and 0.097 [0.086, 0.109]. The label is
+     > radiographic and patient-level; it is not a periodontitis diagnosis, stage or grade."
+
+  2. **The model reads more than age.** Its partial Spearman given age is 0.60, against 0.06 for
+     age + sex. It also beats a regression on the release's counts of lost teeth, implants,
+     residual roots and functional pairs. What in the image it reads is not shown; no
+     attribution was registered.
+  3. **The gain sits in one export format.** In the other two formats (38 patients) age + sex
+     already errs less, and seed 42 is 0.003–0.004 better. That is not shown to be anything.
+     The footer format is not where the gain comes from.
+  4. **Seed 42, fixed in advance, is the weakest of the three** (0.104 against 0.097 and
+     0.097). It stays the reported model; no seed is chosen after the test.
+  5. **Seed 43 was still improving at the 50-epoch cap.** The cap was registered and is not
+     raised.
+  6. **The first periodontal result in this project.** It is not Stage 4: Stage 4a stays an
+     abnormality flag, and nothing in the pipeline changes.
+  7. **Rounding.** MAEs are quoted to three decimals. At four decimals, rounding the stored
+     five-decimal values is ambiguous where they end in 5: age + sex is exactly 0.136153, the
+     median 0.171249, seed 43 0.096845, from `test_rows.json`. The test-pass commit message
+     first rounded two of these wrongly at four decimals. It was amended before anything was
+     pushed, and only its message changed.
+- **Source:**
+  - outputs:
+    - `outputs/brar_bone_loss/test_summary.json`
+    - `test_rows.json`
+    - `score_stdout.log`
+    - `train_seed{42,43,44}.log`
+  - `models/21_brar_worst_tooth_bone_loss/seed*_history.json` and `run_summary.txt`
+  - `scripts/brar/train_brar_bone_loss.py`
+- **Follow-ups:**
+  - **Write it up.** The BRAR section of the capstone report and a journal version, in the
+    registered wording, with these disclosures:
+    - one hospital and one device;
+    - 988 of the article's 1,104 patients;
+    - 143 patients entered as exactly 0;
+    - the footer format;
+    - the gain sitting in one export format;
+    - seed 42 being the weakest seed.
+  - **Not in the six-page conference cut** (council, 3 of 3). The mentor has not been told.
+  - **Not registered, not computed:**
+    - error on the 143 zero-labelled patients;
+    - attribution maps;
+    - a test at another hospital. No open corpus with this label exists.
+  - **Weights:** 44.8 MB each, local only. They are never committed.
+
+## 2026-12-06 — Publication council; BRAR post-hoc band and AUC analysis; one reported BRAR value was an artefact
+
+- **What was done:** The decision owner asked three things:
+  - what is needed to publish;
+  - whether the periodontal part is right and can tell severity;
+  - what improves on the BRAR paper.
+
+  A three-seat council read the repository read-only. The seats covered periodontal methods,
+  publication strategy, and a referee's view. The chair re-checked the seats' numeric claims and
+  saved them with `scripts/brar/posthoc_brar_bands.py`, writing
+  `outputs/brar_bone_loss/posthoc_2026-12-06.json`. No model was run; the frozen test rows were
+  only re-read.
+- **Dataset / config:** the BRAR Target-B test rows, 197 patients, frozen in `e2e1c52`. This is
+  post hoc and not pre-registered; nothing here enters the registered rule.
+- **Metrics (test, post hoc, descriptive):**
+  - **Advanced worst-tooth loss** (> 33% of root length, 77 patients): AUC 0.898 for seed 42,
+    0.813 for age + sex. Difference +0.084 [+0.031, +0.142] (patient bootstrap, 10,000
+    resamples, seed 42).
+  - **Any loss of 15% or more** (158 patients): AUC 0.833 against 0.835. Difference −0.002
+    [−0.061, +0.059].
+  - **Bands:** 134/197 correct, against 122/197. Only the model is right on 37 patients, only
+    age + sex on 25; exact McNemar p = 0.16. Not shown to be better.
+  - **MAE by band, seed 42 against age + sex:**
+
+    | Band | Seed 42 | Age + sex |
+    |---|---|---|
+    | < 15% | 0.145 | 0.174 |
+    | 15–33% | 0.084 | 0.067 |
+    | > 33% | 0.105 | 0.189 |
+
+    Below 15%, seed 42 overestimates by 0.145 on average.
+  - **The 27 test patients labelled exactly 0:** seed 42 predicts 0.150 on average, 0.018 at
+    lowest.
+  - **Derived level:** 131/197, against 112/197 for the majority level. Only the model is right
+    on 32, only the majority on 13; p = 0.007. Level-1 recall is 3/34.
+  - **Export formats:** the 1316 px format holds 64 of the 77 advanced patients. Its label SD is
+    0.246, against 0.111 and 0.179 in the other formats. The format concentration of the gain
+    (2026-11-24d) tracks where the advanced cases are.
+- **Correction:** the age prior's "partial Spearman given age" is floating-point noise:
+  - It reads 0.0216 in `test_summary.json` and 0.02 in the table of 2026-11-24d, in
+    `PAPER_MATERIAL.md` §7.9 and in `model_metrics.md`.
+  - That prior is a monotone function of age, so its rank residuals on age are zero (largest
+    1.7e-13) and the statistic is undefined.
+  - It now reads "undefined" in `PAPER_MATERIAL.md`, `model_metrics.md` and `run_summary.txt`.
+    `test_summary.json` is a frozen artefact and is left as it is.
+  - Found by council seat 1. No other value changes. The age + sex prior's 0.06 is real: sex
+    breaks the monotonicity.
+- **Key decision or insight:**
+  1. **In what sense "severity".** The whole-radiograph ratio estimate separates advanced
+     worst-tooth bone loss from the rest better than age and sex do. It does not separate
+     none-or-mild from moderate better than age. It never estimates zero.
+     - This is post hoc: exploratory only, with MAE primary.
+     - Stage 4a and 4b remain no evidence of severity (`PAPER_MATERIAL.md` §8.33, §8.40).
+  2. **What improves on Xia et al. 2025.** Their benchmark ran EfficientNet-B0 on the three BRAR
+     grades: 63.3% accuracy, compared only with random guessing, per-grade recall 44.8 / 83.5 /
+     34.8%. What improves on it:
+     - image-blind priors. Their 63.3% sits about 7 points above level 2's 56.7% share of the
+       release;
+     - a target that is not divided by age;
+     - a stated patient-level split, pre-registration, one test pass, intervals and three seeds;
+     - an audit of the release.
+
+     What does not improve on it: no per-tooth output, no second site, and derived level-1
+     recall of 3/34. Never compared numerically with the 63.3%.
+  3. **The council's recommendation.** It goes to the decision owner and the mentor; no venue
+     is committed.
+     - One six-page paper to IEEE CONECCT 2027: 13th edition; deadline 15 Dec 2026,
+       notification 15 Feb 2027, held 29–31 Jul 2027.
+     - The journal as its extended version afterwards.
+     - No new experiment before submitting.
+     - **Dissent, 2 to 1:** whether the six pages carry the BRAR MAE result, or it is kept for a
+       later paper. Including it needs a dated amendment of the pre-registration's placement
+       clause, §7, which only the decision owner can make.
+  4. **The department guidelines of 6 Dec** are recorded in `transfer.md` §5:
+     - accepted, preferably presented, before the April results;
+     - one reimbursed paper per team;
+     - no simultaneous submissions.
+- **Source:**
+  - `outputs/brar_bone_loss/posthoc_2026-12-06.json` and `scripts/brar/posthoc_brar_bands.py`;
+  - `docs/session-memory/2026-12-06-publication-council.md`;
+  - the BRAR article's technical validation, read on 6 Dec.
+- **Follow-ups:**
+  - **Decision owner:** the §7 placement amendment, and the venue.
+  - **Mentor:** sign-off; whether acceptance without presentation before April satisfies the
+    rule; the fallback if CONECCT rejects.
+  - **The six-page cut,** and the `research_paper/open_issues.md` blockers.
+
+## 2026-12-07 — Six-page CONECCT cut built, with the BRAR result; pre-registration placement amended
+
+- **What was done:**
+  - The decision owner chose to carry the BRAR result in the six pages ("Yes, with BRAR",
+    7 Dec).
+  - `outputs/brar_bone_loss/PRE_REGISTRATION.md` gained a dated §11. It amends only the last line
+    of §7, the placement clause; §9 forbids editing §1–§8, so their text stands.
+  - A six-page IEEE conference cut was built from `research_paper/paper.md` and the BRAR
+    artefacts: `research_paper/paper_conecct.md` → `paper_conecct.tex` → `paper_conecct.pdf`.
+- **Dataset / config:** no new data, model or evaluation.
+  - Numbers are carried from `paper.md` (traced 23–24 Nov) and from
+    `models/21_brar_worst_tooth_bone_loss/run_summary.txt`, `outputs/brar_bone_loss/test_summary.json`
+    and `outputs/brar_bone_loss/posthoc_2026-12-06.json`.
+  - The format comes from the CONECCT call-for-papers page, read 7 Dec. It shows the 2023
+    edition; the 2027 page is not live. A4 IEEE two-column, 4–6 pages including references,
+    abstract of at most 250 words, authors on the first page, CMT upload, TPC review.
+- **Metrics:** none new.
+  - Build: 6 A4 pages under tectonic with a Times-metric font, about 0.85 of page 6 free, no
+    overfull boxes; 25 references; one figure (the paired-difference forest plot, no radiograph
+    pixels); four tables; abstract 247 words.
+  - Number trace (`trace_numbers_rp.py . research_paper/paper_conecct.md`): 291 distinct
+    numbers, 5 untraced, all explained in `research_paper/open_issues.md`.
+- **Key decision or insight:**
+  - BRAR enters the six pages through a disclosed post-test amendment. The target, split,
+    recipe, seeds, metric, priors, rule, result and §8 wording are unchanged; nothing was re-run.
+  - The cut meets `PAPER_MATERIAL.md` §8.41:
+    - the abstract carries the lesion detector's development F1 (0.498 against 0.362) and its
+      DENTEX lesion-agreement tie;
+    - numbering leads with Tufts (63.5%) and UFBA-425 (44.5%);
+    - the CariesXrays patient overlap is stated.
+  - The architecture figure was left out, because its labels point into the long paper
+    ("Fig. 4", "Sec. IV").
+  - Tooling: `md_to_ieee_rp.py` takes an optional input .md and output stem; the default build's
+    content is unchanged. `trace_numbers_rp.py` takes an optional .md and reads the BRAR sources.
+- **Source:** `research_paper/paper_conecct.md`; `outputs/brar_bone_loss/PRE_REGISTRATION.md`
+  §11; `research_paper/open_issues.md`, last section;
+  `docs/session-memory/2026-12-07-conecct-six-page-cut.md`.
+- **Follow-ups:**
+  - **Authors:** fill the `[ASK AUTHOR]` blanks.
+  - **Mentor:** sign-off.
+  - **Before upload:** one pdfLaTeX build and an IEEE PDF eXpress check; confirm the 2027 page
+    limit and fee.
+  - **Not done:** no independent reader has reviewed the cut.

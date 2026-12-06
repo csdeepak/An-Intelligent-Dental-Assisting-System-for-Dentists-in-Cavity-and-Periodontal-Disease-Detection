@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "H1": true,
+    "H2": true,
+    "H3": true,
+    "H4": true,
+    "H5": true
+  },
+  "counts": {
+    "train": 692,
+    "val": 99,
+    "test": 197
+  },
+  "h5_seconds_64_train_32_val": 6.6,
+  "h5_device": "mps",
+  "prior_val_mae": {
+    "pred_median": 0.18206,
+    "pred_age": 0.15389,
+    "pred_age_sex": 0.15501,
+    "pred_counts": 0.15276
+  },
+  "prior_params": {
+    "pred_median": {
+      "median": 0.27762769750000005
+    },
+    "pred_age": {
+      "intercept": -0.006519970888888976,
+      "age": 0.007519384444444447
+    },
+    "pred_age_sex": {
+      "intercept": -0.03382982946428573,
+      "age": 0.00795319317857143,
+      "sex": 0.019188387
+    },
+    "pred_counts": {
+      "intercept": 0.2965117774714004,
+      "age": 0.006634011096646942,
+      "sex": 0.019750389579881678,
+      "missing": 0.002768669457593698,
+      "implant": -0.00467362532504932,
+      "residual": -0.0013439228875739284,
+      "pairs": -0.02117386740433925
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "note": "post hoc, descriptive, not pre-registered; source test_rows.json",
+  "patients": 197,
+  "age_arm_rank_residual_max": 1.7053025658242404e-13,
+  "auc": {
+    "pred_42": {
+      "advanced_gt_0.33": 0.8976,
+      "any_ge_0.15": 0.8332
+    },
+    "pred_age_sex": {
+      "advanced_gt_0.33": 0.8134,
+      "any_ge_0.15": 0.8354
+    }
+  },
+  "bands": {
+    "pred_42": {
+      "confusion_rows_truth": [
+        [
+          17,
+          20,
+          2
+        ],
+        [
+          12,
+          51,
+          18
+        ],
+        [
+          1,
+          10,
+          66
+        ]
+      ],
+      "correct": 134,
+      "mae_by_band": [
+        0.1451,
+        0.0835,
+        0.1052
+      ],
+      "bias_by_band": [
+        0.1447,
+        0.0029,
+        -0.0707
+      ]
+    },
+    "pred_age_sex": {
+      "confusion_rows_truth": [
+        [
+          8,
+          28,
+          3
+        ],
+        [
+          2,
+          61,
+          18
+        ],
+        [
+          0,
+          24,
+          53
+        ]
+      ],
+      "correct": 122,
+      "mae_by_band": [
+        0.1744,
+        0.0672,
+        0.1893
+      ],
+      "bias_by_band": [
+        0.1744,
+        0.0211,
+        -0.1646
+      ]
+    }
+  },
+  "derived_level": {
+    "pred_42": {
+      "confusion_rows_truth": [
+        [
+          3,
+          30,
+          1
+        ],
+        [
+          1,
+          99,
+          12
+        ],
+        [
+          0,
+          22,
+          29
+        ]
+      ],
+      "correct": 131
+    },
+    "pred_age_sex": {
+      "confusion_rows_truth": [
+        [
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          112,
+          0
+        ],
+        [
+          0,
+          51,
+          0
+        ]
+      ],
+      "correct": 112
+    }
+  },
+  "band_mcnemar_seed42_vs_age_sex": {
+    "only_first": 37,
+    "only_second": 25,
+    "exact_p": 0.1619
+  },
+  "level_mcnemar_seed42_vs_majority_level2": {
+    "only_first": 32,
+    "only_second": 13,
+    "exact_p": 0.0066
+  },
+  "auc_difference_seed42_minus_age_sex": {
+    "advanced_gt_0.33": {
+      "point": 0.0842,
+      "ci95": [
+        0.0306,
+        0.1415
+      ],
+      "valid_resamples": 10000
+    },
+    "any_ge_0.15": {
+      "point": -0.0022,
+      "ci95": [
+        -0.0614,
+        0.0591
+      ],
+      "valid_resamples": 10000
+    }
+  },
+  "label_zero": {
+    "patients": 27,
+    "mean_pred_seed42": 0.1496,
+    "min_pred_seed42": 0.0176
+  },
+  "by_image_height": {
+    "1316": {
+      "patients": 159,
+      "advanced_gt_0.33": 64,
+      "label_mean": 0.3362,
+      "label_sd": 0.2458
+    },
+    "1480": {
+      "patients": 14,
+      "advanced_gt_0.33": 7,
+      "label_mean": 0.3255,
+      "label_sd": 0.1107
+    },
+    "1536": {
+      "patients": 24,
+      "advanced_gt_0.33": 6,
+      "label_mean": 0.2633,
+      "label_sd": 0.179
+    }
+  }
+}

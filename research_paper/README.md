@@ -3,6 +3,9 @@
 **Read first:** [`open_issues.md`](open_issues.md) — everything the authors must still decide or supply.
 **The paper:** [`final_research_paper.pdf`](final_research_paper.pdf) (14 pages, IEEEtran; v2, after review round 1) ·
 source [`paper.md`](paper.md) (tagged) → [`paper.tex`](paper.tex) + [`references.bib`](references.bib).
+**Six-page CONECCT cut (7 Dec 2026):** [`paper_conecct.pdf`](paper_conecct.pdf) (6 A4 pages, built with tectonic) ·
+source [`paper_conecct.md`](paper_conecct.md) → `paper_conecct.tex` + `paper_conecct_references.bib`.
+Status: `open_issues.md`, last section.
 
 `paper/` was not modified. This directory is a new, separate revision built from the ten-page draft
 reviewed on 2 Nov 2026 (`paper/paper.md`, review round 1 in `paper/ieee/review/`).

@@ -3,7 +3,13 @@
 Current best numbers only. One table per model, nothing else. For how a number was
 obtained see `PAPER_MATERIAL.md`; for when and why it changed see `RESULTS_LOG.md`.
 
-**Last updated:** 2026-11-24 — **Stage 3b default changed** to the head retrained on DENTEX's
+**Last updated:** 2026-11-24 (night) — **BRAR, not a pipeline model:** a ResNet18 reading only
+the panoramic radiograph estimated worst-tooth radiographic bone loss with **test MAE 0.104
+[0.093, 0.116] on 197 held-out patients**, against 0.136 [0.119, 0.154] for a median regression
+on age and sex. That meets the pre-registered rule (`RESULTS_LOG` 2026-11-24d; BRAR section
+below). No default changed.
+
+**Before that:** 2026-11-24 — **Stage 3b default changed** to the head retrained on DENTEX's
 image-level split (`models/20_caries_severity_v2/seed42_best.pth`), by the decision owner
 (`RESULTS_LOG` 2026-11-24b): **test macro-F1 0.772 [0.711, 0.828] on 395 held-out crops** for the
 seed fixed in advance (0.745–0.817 across three seeds), against 0.483 for the strongest
@@ -885,6 +891,39 @@ Validation, 52 crops. **Low support — treat as provisional.**
 | **Macro F1** | | | **0.7208** | 52 |
 
 Accuracy 69.23%. Target macro F1 0.72 — met by 0.0008 on 52 samples.
+
+---
+
+## BRAR Target B — worst-tooth radiographic bone loss · ResNet18 · BRAR · **not a pipeline model**
+
+*24 Nov 2026. `RESULTS_LOG` 2026-11-24d; `outputs/brar_bone_loss/test_summary.json`;
+`models/21_brar_worst_tooth_bone_loss/run_summary.txt`. Pre-registered (`c816524`), three seeds
+trained once each, one test pass.*
+
+- The label is patient-level.
+- It is not Stage 4, and not a periodontitis diagnosis, stage or grade.
+- Data: one hospital, one device. 692 train / 99 val / 197 test patients.
+- The ratio runs from 0 to 1: bone loss over root length at the most affected tooth.
+
+| Arm (197 test patients) | MAE [95% CI] | Spearman | Partial ρ given age | Band κ (quadratic) | Derived level, correct |
+|---|---|---|---|---|---|
+| ResNet18, seed 42 (fixed in advance) | **0.104** [0.093, 0.116] | 0.79 | 0.60 | 0.66 | 131/197 |
+| ResNet18, seed 43 | 0.097 [0.087, 0.108] | 0.82 | 0.66 | 0.68 | 132/197 |
+| ResNet18, seed 44 | 0.097 [0.086, 0.109] | 0.81 | 0.65 | 0.69 | 130/197 |
+| Prior: training median | 0.171 [0.149, 0.195] | — | — | 0.00 | 109/197 |
+| Prior: median regression on age | 0.137 [0.119, 0.155] | 0.65 | — (a function of age) | 0.45 | 112/197 |
+| Prior: median regression on age + sex | 0.136 [0.119, 0.154] | 0.66 | 0.06 | 0.52 | 112/197 |
+| Secondary: age, sex and the release's tooth counts | 0.140 [0.121, 0.159] | 0.67 | 0.21 | 0.48 | 108/197 |
+
+**Seed 42 minus age + sex: −0.032 [−0.047, −0.017].** It is below every registered prior, with
+each upper bound under zero: **eligible**. Patient bootstrap, 10,000 resamples.
+
+- **Derived level:** predicted ratio × 100 ÷ age. The majority training level gets 112/197.
+- **Where the gain is:** almost all of it is in the 1316 px export format, 159 of the 197
+  patients: 0.107 against 0.146. In the other two formats seed 42 is 0.003–0.004 better.
+- **Post hoc, not registered** (`RESULTS_LOG` 2026-12-06):
+  - for advanced loss (> 33%), AUC 0.898 against 0.813 for age + sex (+0.084 [+0.031, +0.142]);
+  - for any loss of 15% or more, AUC 0.833 against 0.835.
 
 ---
 
