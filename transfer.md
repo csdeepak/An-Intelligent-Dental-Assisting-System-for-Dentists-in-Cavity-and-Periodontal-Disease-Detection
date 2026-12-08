@@ -250,6 +250,12 @@ Still open:
   61.83 mAP, which can't be verified (paywalled, no open abstract). Its remaining bibliography
   follow-ups are in §9.
 
+**24 Nov – 7 Dec** — the Stage-3b default changed, BRAR was tested, a publication council ran
+and the six-page CONECCT cut was built: all in §1. **8 Dec** — the Windows clone was
+fast-forwarded to `origin/main`, and the CONECCT deadline was confirmed on the official site as
+**15 Dec 2026**. A 24 Nov local edit that gave 15 Feb 2027 was not applied (§5;
+`docs/session-memory/2026-12-08-repo-revisit-and-venue-reconcile.md`).
+
 > **Windows clone, 6 Sep 2026 — the Tufts crop corpus was cut from the wrong frame, and is now
 > rebuilt.** It scored 11.5% crop-level FDI-exact where the published number is 71.5%, with correct
 > labels and wrong pixels, and it failed silently. Rebuilt from
@@ -455,6 +461,12 @@ arrived (§5):
 
 Sources: `RESULTS_LOG` 2026-12-06 and 2026-12-07; `docs/session-memory/2026-12-06-publication-council.md`
 and `docs/session-memory/2026-12-07-conecct-six-page-cut.md`.
+
+**8 Dec: the 15 Dec 2026 deadline is confirmed on CONECCT's official home page.** Its
+call-for-papers, tracks and registration pages still return 404. The 2027 page limit, fee, review
+model and indexing are therefore unconfirmed. The 2026 edition's rules were 6–8 pages and
+double-blind review. If 2027 keeps double-blind review, the cut's author block must be
+anonymised (§5).
 
 Full results ledger: **§2**. What's still open and who owns it: **§3–§4**. Publication target:
 **§5**. Where each fact in the codebase lives: **§7**. Machine/environment setup for a fresh
@@ -1181,7 +1193,8 @@ withdrawn.
 
 | Venue | What was found | Still to verify |
 |---|---|---|
-| IEEE CONECCT 2027 (13th edition, IEEE Bangalore Section) | Deadline 15 Dec 2026; notification 15 Feb 2027; held 29–31 Jul 2027, Bangalore. From a conference-series listing and a list of 21 Nov 2026; matches 10 Oct | Fee, Scopus for this edition, any extension, and whether the 2027 rules match the CFP page read 7 Dec (it shows the 2023 edition): A4 IEEE two-column, 4–6 pages including references, abstract ≤ 250 words, authors on the first page, CMT upload, TPC review. Accepted before April, presented after it |
+| IEEE CONECCT 2027 (13th edition, IEEE Bangalore Section) | Deadline 15 Dec 2026; notification 15 Feb 2027; held 29–31 Jul 2027, Bangalore. From a conference-series listing and a list of 21 Nov 2026; matches 10 Oct. **Confirmed 8 Dec 2026 on the official home page, `ieee-conecct.org`:** "15 DEC 2026 — Paper submission deadline", "15 FEB 2027 — Acceptance notification", CFP opens "DEC 2026". Its call-for-papers, tracks, registration and venue pages return 404, and the home page states no page limit, fee, review model, AI-use policy or indexing (its IEEE Xplore link is a placeholder). **Read 24 Nov:** a past edition is in Web of Science's Conference Proceedings Citation Index; the 2027 theme has 18 tracks under 7 focus areas, none named for health or medical imaging | Fee, Scopus for this edition, any extension, and whether the 2027 rules match the CFP page read 7 Dec (it shows the 2023 edition): A4 IEEE two-column, 4–6 pages including references, abstract ≤ 250 words, authors on the first page, CMT upload, TPC review. **The 2026 edition's instructions page, read 24 Nov, differs:** a regular track of 6–8 pages, double-blind review, and desk rejection of papers already posted to arXiv-like sites. If 2027 is double-blind, the cut's author block and its references to the authors' repository must be anonymised. Which track takes a dental-AI paper. Accepted before April, presented after it |
+| IC3ECSBHI 2027 (3rd edition; Gautam Buddha University, Greater Noida; IEEE UP Section co-sponsor) | Read 24 Nov on `ic3ecsbhi.com`: deadline 31 Dec 2026, notification 15 Jan 2027, held 9–11 Apr 2027; 6 pages, 8 for a fee. A named track for medical imaging. Its CFP says "AI-generated or AI-assisted content is strictly prohibited" | A 3rd edition is grade B, not S. Indexing of earlier editions. **Its AI-content ban rules out both drafts as written** (`research_paper/` and `paper/` were drafted with AI tools). Never alongside CONECCT (one venue at a time) |
 | INDIACom-2027 (BVICAM, New Delhi) | Deadline 7 Dec 2026; held 7–9 Apr 2027; IEEE Xplore, conference ID 74162 | Edition, page limit, fee, notification date. Deadline is 7 Dec, the day the six-page cut was built, with its author blanks unfilled. Feasible only with an extension, and never alongside CONECCT |
 | ICCECE 2027 (Kolkata) | Deadline 15 Dec 2026; held 5–6 Feb 2027 | Edition (likely low), indexing |
 | NCC 2027 | Deadline passed on 16 Oct; nothing was submitted | — |
@@ -1196,6 +1209,14 @@ On BRAR, 2 of 3 seats would put its MAE result in the six pages, through a dated
 the pre-registration's placement clause; one seat would keep it for a later paper. A separate
 BRAR paper sent while the conference paper is under review would overlap with it. **Residual
 risk:** a rejection on 15 Feb leaves no venue that decides before April.
+
+**8 Dec 2026: the CONECCT deadline confirmed, and a 24 Nov error not applied.** A venue search
+on 24 Nov (`docs/session-memory/2026-11-24-conference-venue-search.md`) gave the CONECCT
+deadline as 15 Feb 2027 and wrote it into an uncommitted edit of this section, which never
+reached `origin`. That date is the notification. The official home page, read 8 Dec, gives
+**15 Dec 2026** for paper submission. The 24 Nov edit was replaced by the two rows above, which
+keep its other findings. Its session file is kept as written. Source:
+`docs/session-memory/2026-12-08-repo-revisit-and-venue-reconcile.md`.
 
 ### Department publication guidelines — received 10 Oct 2026
 
@@ -1236,19 +1257,20 @@ Computers in Biology and Medicine as "both S-grade, no page limit", with an ISBI
 **Recommendation as of 10 Oct, for the mentor to accept or overrule.** The council that morning
 said journal first. The department guidelines arrived afterwards, and this paragraph is the
 session chair's update to that advice; it was not put back to a council. Make a conference in
-India the first submission and the journal its extended version:
+India the first submission and the journal its extended version. *(8 Dec: the 6 Dec council
+above confirmed this route; the 7 Dec decision put the BRAR result into the six pages, so
+"caries only" in item 1 no longer holds. NCC and ISBI have both passed unattempted.)*
 
 1. **Conference paper, six pages, caries only** — the constant baseline, the ladder, the three
    cohorts and Lever B. That cut also takes the bone-loss branch out of the paper, which would
    settle §3 item 5 for this submission. **IEEE CONECCT 2027** (15 Dec) is the realistic target.
-   **NCC 2027** (16 Oct) decides two months sooner and is the older venue, but it is six days
-   away: attempt it only if the mentor and both authors commit by 12 Oct.
+   **NCC 2027** (16 Oct) decided two months sooner and was the older venue; its deadline passed
+   with nothing submitted.
 2. **Journal afterwards** — the extended version, carrying what six pages leave out and
    disclosed as an extension of the conference paper. About 8 pages at JBHI costs nothing.
    *Oral Radiology* and *Dentomaxillofacial Radiology* were proposed as cheaper first choices;
    their limits and indexing were **not verified**.
-3. **ISBI 2027: drop.** Outside India, in person only, and sixteen days from a deadline that now
-   needs University approval first.
+3. **ISBI 2027: drop.** Outside India and in person only; its 26 Oct deadline has passed.
 
 Four questions decide the rest and only the mentor can answer them: by what date must the
 publication be secured, and does that mean submitted or accepted; does a journal paper still
