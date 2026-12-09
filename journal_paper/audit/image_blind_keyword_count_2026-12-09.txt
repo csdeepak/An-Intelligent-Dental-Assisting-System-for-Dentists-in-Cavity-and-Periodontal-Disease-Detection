@@ -1,0 +1,5 @@
+rows 84 unique titles 49
+buckets ['bone loss', 'caries', 'detection/numbering']
+titles whose extraction mentions a baseline/prior/chance term: 2
+ - ['baseline'] | dental panoramic radiograph analysis using yolo26 from tooth detection to disease diagnosis
+ - ['baseline'] | brar-anchored multimodal dataset of panoramic radiographs for periodontal bone resorption grading

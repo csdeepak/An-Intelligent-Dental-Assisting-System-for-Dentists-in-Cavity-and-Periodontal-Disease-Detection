@@ -10300,3 +10300,47 @@ manuscript now carries is from 2026-10-11g, -i and -j — and one new check, on 
   - **Before upload:** one pdfLaTeX build and an IEEE PDF eXpress check; confirm the 2027 page
     limit and fee.
   - **Not done:** no independent reader has reviewed the cut.
+
+---
+
+## 2026-12-09 — Survey and research merged into one journal manuscript; two new audit numbers
+
+- **What was done:** merged the survey (70 studies) and the research paper into one IEEE journal
+  manuscript (target IEEE Access) on branch `paper/journal-merge`, in `journal_paper/`. It also
+  carries the BRAR result, reworded from the CONECCT cut, and a new gap-closure section.
+  - Build: 21 pages, 0 errors, 0 undefined references, 105 references.
+  - Number trace: 591 distinct numbers, 0 untraced.
+  - Nothing is committed.
+- **Dataset / config:**
+  - The review sheet's extraction: `outputs/related_work_extract.csv`, 84 rows, 49 unique
+    task-relevant titles (entry 2026-08-27y).
+  - The scored DENTEX set: 164 images, 477 carious teeth.
+- **Metrics (new):**
+  - **Image-blind comparators in the extracted records: 0 of 49.** A keyword search for baseline,
+    prior, chance or constant comparators hit 2 records, and both are model baselines: a YOLOv8x
+    detector and an EfficientNet-B0 classifier. This counts over our extraction, not the papers'
+    full texts.
+  - **Flag-all floor on the scored DENTEX set.** Flagging all 32 codes gives p = 0.091 and
+    F1 = 2p/(1+p) = 0.167, against 0.320 for the eight-molar constant. This is an exact corollary
+    of Eq. (2).
+- **Key decision or insight:**
+  - Of the review's gaps, the evaluation gaps P2 (external testing) and P3 (image-blind floor) are
+    closed for caries.
+  - P1 is only narrowed. The survey's claim is about one open pipeline with severity staging and
+    bone-loss measurement; ours has two caries grades, a bone-loss model outside the pipeline, and
+    unreleased weights. This corrects the 9 Dec plan doc, which had "closed in engineering".
+  - The five field gaps G1–G5 are narrowed, and none is closed.
+  - The intro's "noticed no image-blind baseline (an observation, not a count)" is now a counted
+    statement, with its scope stated.
+- **Source:**
+  - `journal_paper/audit/image_blind_keyword_count.py` and its output `_2026-12-09.txt`.
+  - `journal_paper/audit/flag_all_floor.py` and its output `_2026-12-09.txt`.
+  - `journal_paper/paper_journal.md`; `journal_paper/OPEN_ISSUES.md`.
+  - `docs/session-memory/2026-12-09-journal-merge.md`.
+- **Follow-ups:**
+  - Route A or B.
+  - Authors, ORCID iDs and biographies.
+  - The IEEE Access template.
+  - DENTEX licence against the journal licence.
+  - Verifying the survey citations.
+  - A similarity check against the CONECCT cut.
