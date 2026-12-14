@@ -1,4 +1,4 @@
-# `tests/` — 213 tests, all passing
+# `tests/` — 243 tests: 240 pass, 3 skip (14 Dec 2026)
 
 ```bash
 python -m pytest tests/ -q
@@ -25,8 +25,16 @@ No pytest plugins or fixtures are required; every file also runs standalone
 | `test_c4_coverage.py` | 8 | Coverage–accuracy curve construction + the shuffled-confidence null |
 | `test_verify_invariants.py` | 8 | That `verify_invariants.py` itself resolves the right summary files/hashes |
 | `test_data_loader.py` | 2 | Tufts JSON parsing/joining |
+| `test_data_loader_parsing.py` | 10 | `src/data_loader.py` itself, on Tufts-format files in `tmp_path`: stems, corner-to-xywh, skipped records, mask classification, the three-way join (14 Dec 2026) |
+| `test_fdi_head_assignment.py` | 11 | Stage-2 `assign_from_scores` on hand-built scores: one-to-one matching, the 0.30 flag, more than 32 detections (14 Dec 2026) |
+| `test_visualization.py` | 8 | `src/utils/visualization.py`: the mask overlay and both diagnostic plots (14 Dec 2026) |
 
 ## Suites that exist because of real bugs
+
+- **`test_data_loader_parsing.py`** and **`test_visualization.py`** (14 Dec 2026) each hold a test
+  that failed before its fix: an empty input made `join_all_sources` raise `KeyError: 'stem'`; a
+  box with more than four values stopped `load_bbox_json` on `ValueError`; a plain list of scores
+  made `plot_overlap_distribution` raise `TypeError`.
 
 - **`test_fdi_converter.py`** names the historical Universal→FDI lower-arch defect explicitly —
   the shifted lower arch and the duplicated FDI 33/34 that collapsed the reverse lookup. It

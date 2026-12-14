@@ -15,7 +15,7 @@ not in a saved notebook output or a summary file, mark it `[UNVERIFIED]`. Never 
 limitation to make the work look better — Section 8 exists precisely so reviewers'
 questions are answered before they are asked.
 
-**Last updated:** 2026-11-02 (§7.7, §8.43, §8.44). This line read 2026-08-22 until 16 Nov 2026: it was not maintained, and each section carries its own date.
+**Last updated:** each section carries its own date; the latest is the 9 Dec 2026 note in §9. This line read 2026-08-22 until 16 Nov 2026: it was not maintained.
 
 ---
 
