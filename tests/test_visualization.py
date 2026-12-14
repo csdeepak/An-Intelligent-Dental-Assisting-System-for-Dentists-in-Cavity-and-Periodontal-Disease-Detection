@@ -16,6 +16,10 @@ from src.utils.visualization import (create_mask_overlay, plot_overlap_distribut
                                      plot_training_history)
 
 
+# The plots end in plt.show(), which the non-interactive test backend reports as a warning.
+pytestmark = pytest.mark.filterwarnings("ignore:FigureCanvasAgg is non-interactive")
+
+
 @pytest.fixture(autouse=True)
 def close_figures():
     yield
@@ -72,4 +76,12 @@ def test_training_history_is_saved(tmp_path):
     path = tmp_path / "history.png"
     plot_training_history({"train_loss": [1.0, 0.6, 0.4], "val_loss": [1.1, 0.8, 0.7],
                            "val_f1": [0.3, 0.5, 0.6]}, save_path=path)
+    assert path.stat().st_size > 0
+
+
+def test_overlap_distribution_accepts_a_plain_list_of_scores(tmp_path):
+    # A list is the natural way to collect scores in a loop; the function compared it with a
+    # float (`overlaps < 0.05`) and raised TypeError, though its numpy input worked.
+    path = tmp_path / "list.png"
+    plot_overlap_distribution([0.0, 0.004, 0.02, 0.3], 0.01, save_path=path)
     assert path.stat().st_size > 0
