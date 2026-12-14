@@ -17,6 +17,13 @@ import cv2
 import numpy as np
 import pandas as pd
 
+# Column order of each loader's output. Stated once, so that an input with no usable records
+# still gives a frame with these columns: pd.DataFrame([]) has none, and join_all_sources would
+# then fail with KeyError: 'stem' instead of returning an empty join.
+EXPERT_COLUMNS = ["stem", "description"]
+BBOX_COLUMNS = ["stem", "tooth_id", "x", "y", "w", "h"]
+MASK_COLUMNS = ["stem", "mask_path", "mask_empty", "mask_nonzero_pixels"]
+
 
 def load_expert_json(path):
     """
@@ -34,8 +41,7 @@ def load_expert_json(path):
         description = item.get("Description", "")
         records.append({"stem": stem, "description": description})
 
-    df = pd.DataFrame(records)
-    return df
+    return pd.DataFrame(records, columns=EXPERT_COLUMNS)
 
 
 def load_bbox_json(path, deciduous_ids=None):
@@ -73,8 +79,7 @@ def load_bbox_json(path, deciduous_ids=None):
                 "w": x2 - x1, "h": y2 - y1,
             })
 
-    df = pd.DataFrame(records)
-    return df
+    return pd.DataFrame(records, columns=BBOX_COLUMNS)
 
 
 def classify_expert_masks(mask_dir):
@@ -106,7 +111,7 @@ def classify_expert_masks(mask_dir):
         except Exception as e:
             print(f"  [ERROR] Mask {mf.name}: {e}")
 
-    return pd.DataFrame(records)
+    return pd.DataFrame(records, columns=MASK_COLUMNS)
 
 
 def join_all_sources(df_expert, df_bbox, df_masks):

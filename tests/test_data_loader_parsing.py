@@ -102,3 +102,17 @@ def test_join_keeps_only_images_with_all_three_sources(tmp_path):
     assert merged["tooth_id"].tolist() == ["3", "4"]
     assert set(merged["description"]) == {"a"}
     assert merged["mask_nonzero_pixels"].tolist() == [3, 3]
+
+
+def test_empty_inputs_keep_their_columns_and_join_to_nothing(tmp_path):
+    # An annotation file with no usable boxes, or a mask folder with no images, used to give a
+    # DataFrame with no columns at all, and join_all_sources then failed with KeyError: 'stem'.
+    expert = load_expert_json(write_json(tmp_path / "expert.json", []))
+    bbox = load_bbox_json(bbox_file(tmp_path, {"1.JPG": []}))
+    masks = classify_expert_masks(mask_dir(tmp_path, {}))
+    assert list(expert.columns) == ["stem", "description"]
+    assert list(bbox.columns) == ["stem", "tooth_id", "x", "y", "w", "h"]
+    assert list(masks.columns) == ["stem", "mask_path", "mask_empty", "mask_nonzero_pixels"]
+    merged, stems = join_all_sources(expert, bbox, masks)
+    assert stems == set() and merged.empty
+    assert "description" in merged.columns and "mask_empty" in merged.columns
