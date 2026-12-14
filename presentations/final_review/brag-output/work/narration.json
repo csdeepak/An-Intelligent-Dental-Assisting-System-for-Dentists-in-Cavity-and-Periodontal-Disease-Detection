@@ -1,0 +1,126 @@
+{
+ "voice": "en-IN-NeerjaNeural",
+ "rate": "+20%",
+ "scenes": [
+  {
+   "id": "s01_title",
+   "part": 0,
+   "min": 8.0,
+   "text": "This is our capstone final review: a dental assistant that reads a panoramic X-ray tooth by tooth, and proves that it reads the image."
+  },
+  {
+   "id": "s02_problem",
+   "part": 1,
+   "min": 8.0,
+   "text": "A panoramic radiograph, the O P G, shows every tooth and both jaws in one low-dose exposure. A dentist charts up to thirty-two teeth by eye, and early caries is a faint shadow."
+  },
+  {
+   "id": "s03_goal",
+   "part": 1,
+   "min": 8.0,
+   "text": "Our goal: a second reader. From one O P G, it writes one record per tooth: where it is, its F D I number, any caries and its severity. In seconds, on a laptop."
+  },
+  {
+   "id": "s04_survey",
+   "part": 2,
+   "min": 8.0,
+   "text": "We began with a survey of forty-seven deep-learning studies from 2021 to 2026: caries, periodontal disease, multi-task systems, explainable A I, datasets and tooth numbering."
+  },
+  {
+   "id": "s05_papers",
+   "part": 2,
+   "min": 8.0,
+   "text": "The field is strong on single tasks. Attention-based YOLO finds caries under crowns. U-Nets segment caries in children. CariesXrays released six thousand annotated O P Gs. And tooth numbering reaches expert level on cropped teeth."
+  },
+  {
+   "id": "s06_gaps",
+   "part": 2,
+   "min": 8.0,
+   "text": "But each study solves one piece. Across six capabilities, from tooth detection and F D I numbering to external testing and an image-blind baseline, our project is the only one that covers all six."
+  },
+  {
+   "id": "s07_floor",
+   "part": 2,
+   "min": 8.0,
+   "text": "That baseline is our key idea. Caries clusters on molars, so a fixed list naming the same eight molars in every image already scores well. We derived this image-blind floor in closed form, and every result must clear it."
+  },
+  {
+   "id": "s08_pipeline",
+   "part": 3,
+   "min": 8.0,
+   "text": "Our system has six stages. YOLO eleven detects every tooth. A ResNet numbers each one in F D I notation, with Hungarian assignment so no number repeats. A lesion detector reads the whole image for caries, a second network grades severity, an abnormality flag follows, and the last stages write the report."
+  },
+  {
+   "id": "s09_demo",
+   "part": 3,
+   "min": 8.0,
+   "text": "Here it is on a held-out image. Thirty teeth, thirty distinct F D I numbers, no duplicates. Four teeth flagged for caries, including the expert-marked caries on teeth twenty-six and forty-five, graded deep on forty-five."
+  },
+  {
+   "id": "s10_report",
+   "part": 3,
+   "min": 8.0,
+   "text": "Each tooth becomes a structured record, with its confidence and the exact model versions. The pipeline runs in one point seven seconds per image on a laptop C P U, as a browser demo or a Docker container."
+  },
+  {
+   "id": "s11_floor",
+   "part": 4,
+   "min": 8.0,
+   "text": "Now, the results. On one hundred and sixty-four leak-free DENTEX images, our lesion detector reaches an F1 of zero point four nine eight, clearing the best image-blind floor by almost fourteen points, with the whole interval above zero."
+  },
+  {
+   "id": "s12_vlm",
+   "part": 4,
+   "min": 8.0,
+   "text": "That doubles a thirty-three-billion-parameter vision-language model, with a pipeline over three hundred times smaller, on a laptop instead of a data-centre GPU."
+  },
+  {
+   "id": "s13_external",
+   "part": 4,
+   "min": 8.0,
+   "text": "And the lead holds at hospitals our models never saw. At four external Ningxia sites, it finds more expert lesions while flagging thirty-nine percent fewer teeth: plus nine point three points. On CariesXrays: plus fifteen point four."
+  },
+  {
+   "id": "s14_numbering",
+   "part": 4,
+   "min": 8.0,
+   "text": "Tooth identity is scored end to end. Our multi-corpus detector finds ninety-nine point six percent of DENTEX teeth and gets ninety-two point eight percent right, thirty-four points better than before. On a corpus no model trained on: seventy-seven percent."
+  },
+  {
+   "id": "s15_trust",
+   "part": 4,
+   "min": 8.0,
+   "text": "It also knows when to be unsure. Calibration cuts the expected error from zero point one three six to zero point zero four three, and deferring the least-confident quarter lifts numbering accuracy from ninety-three to ninety-eight percent."
+  },
+  {
+   "id": "s16_severity",
+   "part": 4,
+   "min": 8.0,
+   "text": "Severity grading reaches a macro-F1 of zero point seven seven two, against zero point four eight three for a position prior. And from the radiograph alone, our bone-loss model detects over one-third bone loss with an AUC of zero point eight nine eight."
+  },
+  {
+   "id": "s17_compare",
+   "part": 4,
+   "min": 8.0,
+   "text": "Compared with the literature, we score numbering end to end, not on crops; report external sites one by one, not pooled; measure every claim against an image-blind floor; and print calibrated confidence in every report."
+  },
+  {
+   "id": "s18_outcomes",
+   "part": 5,
+   "min": 8.0,
+   "text": "The outcome: a working assistant, a forty-seven-paper survey, the Phase 3 report, and a paper prepared for IEEE CONECCT 2027. Two hundred and ten tests pass, and all two hundred and fifteen manuscript numbers are verified."
+  },
+  {
+   "id": "s19_next",
+   "part": 5,
+   "min": 8.0,
+   "text": "Next: periodontal measurement from bone landmarks, saliency explanations, and a reader study with dentists."
+  },
+  {
+   "id": "s20_close",
+   "part": 5,
+   "min": 7.5,
+   "text": "A dental assistant that reads the radiograph, and proves it. Thank you."
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+1
+00:00:00,550 --> 00:00:02,656
+This is our capstone final review:
+
+2
+00:00:02,706 --> 00:00:07,344
+a dental assistant that reads a panoramic
+X-ray tooth by tooth, and proves that it reads
+
+3
+00:00:07,394 --> 00:00:08,608
+the image.
+
+4
+00:00:10,008 --> 00:00:16,377
+A panoramic radiograph, the OPG, shows every
+tooth and both jaws in one low-dose exposure.
+
+5
+00:00:16,427 --> 00:00:21,474
+A dentist charts up to 32 teeth by eye,
+and early caries is a faint shadow.
+
+6
+00:00:22,874 --> 00:00:23,605
+Our goal:
+
+7
+00:00:23,655 --> 00:00:25,180
+a second reader.
+
+8
+00:00:25,230 --> 00:00:28,316
+From one OPG, it writes
+one record per tooth:
+
+9
+00:00:28,366 --> 00:00:32,670
+where it is, its FDI number,
+any caries and its severity.
+
+10
+00:00:32,720 --> 00:00:34,988
+In seconds, on a laptop.
+
+11
+00:00:36,388 --> 00:00:42,067
+We began with a survey of 47
+deep-learning studies from 2021 to 2026:
+
+12
+00:00:42,117 --> 00:00:47,453
+caries, periodontal disease, multi-task
+systems, explainable AI, datasets and tooth
+
+13
+00:00:47,503 --> 00:00:48,718
+numbering.
+
+14
+00:00:50,118 --> 00:00:52,841
+The field is strong on single tasks.
+
+15
+00:00:52,891 --> 00:00:56,268
+Attention-based YOLO
+finds caries under crowns.
+
+16
+00:00:56,318 --> 00:00:58,841
+U-Nets segment caries in children.
+
+17
+00:00:58,891 --> 00:01:02,768
+CariesXrays released 6,000 annotated OPGs.
+
+18
+00:01:02,818 --> 00:01:06,408
+And tooth numbering reaches
+expert level on cropped teeth.
+
+19
+00:01:07,808 --> 00:01:10,312
+But each study solves one piece.
+
+20
+00:01:10,362 --> 00:01:15,093
+Across six capabilities, from tooth detection
+and FDI numbering to external testing
+
+21
+00:01:15,143 --> 00:01:19,970
+and an image-blind baseline, our project
+is the only one that covers all six.
+
+22
+00:01:21,370 --> 00:01:23,874
+That baseline is our key idea.
+
+23
+00:01:23,924 --> 00:01:28,780
+Caries clusters on molars, so a fixed list
+naming the same eight molars in every image
+
+24
+00:01:28,830 --> 00:01:30,624
+already scores well.
+
+25
+00:01:30,674 --> 00:01:35,980
+We derived this image-blind floor in closed
+form, and every result must clear it.
+
+26
+00:01:37,380 --> 00:01:39,676
+Our system has six stages.
+
+27
+00:01:39,726 --> 00:01:42,311
+YOLO11 detects every tooth.
+
+28
+00:01:42,361 --> 00:01:48,280
+A ResNet numbers each one in FDI notation,
+with Hungarian assignment so no number repeats.
+
+29
+00:01:48,330 --> 00:01:53,186
+A lesion detector reads the whole image for
+caries, a second network grades severity,
+
+30
+00:01:53,236 --> 00:01:57,774
+an abnormality flag follows, and
+the last stages write the report.
+
+31
+00:01:59,174 --> 00:02:01,574
+Here it is on a held-out image.
+
+32
+00:02:01,624 --> 00:02:05,980
+Thirty teeth, thirty distinct
+FDI numbers, no duplicates.
+
+33
+00:02:06,030 --> 00:02:11,449
+Four teeth flagged for caries, including
+the expert-marked caries on teeth 26 and 45,
+
+34
+00:02:11,499 --> 00:02:13,688
+graded deep on 45.
+
+35
+00:02:15,088 --> 00:02:20,446
+Each tooth becomes a structured record, with
+its confidence and the exact model versions.
+
+36
+00:02:20,496 --> 00:02:25,978
+The pipeline runs in 1.70 seconds per image
+on a laptop CPU, as a browser demo or a
+
+37
+00:02:26,028 --> 00:02:27,514
+Docker container.
+
+38
+00:02:28,914 --> 00:02:30,783
+Now, the results.
+
+39
+00:02:30,833 --> 00:02:37,074
+On 164 leak-free DENTEX images, our lesion
+detector reaches an F1 of zero point four
+
+40
+00:02:37,124 --> 00:02:41,283
+nine eight, clearing the best image-blind
+floor by almost fourteen points, with the
+
+41
+00:02:41,333 --> 00:02:43,428
+whole interval above zero.
+
+42
+00:02:44,828 --> 00:02:49,382
+That doubles a 33-billion-parameter
+vision-language model, with a pipeline over three
+
+43
+00:02:49,432 --> 00:02:53,942
+hundred times smaller, on a laptop
+instead of a data-centre GPU.
+
+44
+00:02:55,342 --> 00:02:58,721
+And the lead holds at
+hospitals our models never saw.
+
+45
+00:02:58,771 --> 00:03:03,638
+At four external Ningxia sites, it finds more
+expert lesions while flagging thirty-nine
+
+46
+00:03:03,688 --> 00:03:04,857
+percent fewer teeth:
+
+47
+00:03:04,907 --> 00:03:07,138
+plus 9.3 points.
+
+48
+00:03:07,188 --> 00:03:08,388
+On CariesXrays:
+
+49
+00:03:08,438 --> 00:03:10,432
+plus 15.4.
+
+50
+00:03:11,832 --> 00:03:14,492
+Tooth identity is scored end to end.
+
+51
+00:03:14,542 --> 00:03:20,451
+Our multi-corpus detector finds 99.6% of
+DENTEX teeth and gets ninety-two point eight
+
+52
+00:03:20,501 --> 00:03:23,680
+percent right, 34 points better than before.
+
+53
+00:03:23,730 --> 00:03:25,690
+On a corpus no model trained on:
+
+54
+00:03:25,740 --> 00:03:27,666
+77%.
+
+55
+00:03:29,066 --> 00:03:31,466
+It also knows when to be unsure.
+
+56
+00:03:31,516 --> 00:03:38,362
+Calibration cuts the expected error from 0.136
+to 0.043, and deferring the least-confident
+
+57
+00:03:38,412 --> 00:03:42,788
+quarter lifts numbering
+accuracy from 93% to 98%.
+
+58
+00:03:44,188 --> 00:03:51,911
+Severity grading reaches a macro-F1 of
+0.772, against 0.483 for a position prior.
+
+59
+00:03:51,961 --> 00:03:56,400
+And from the radiograph alone, our bone-loss
+model detects over one-third bone loss
+
+60
+00:03:56,450 --> 00:03:59,614
+with an AUC of 0.898.
+
+61
+00:04:01,014 --> 00:04:05,214
+Compared with the literature, we score
+numbering end to end, not on crops;
+
+62
+00:04:05,264 --> 00:04:08,256
+report external sites
+one by one, not pooled;
+
+63
+00:04:08,306 --> 00:04:10,943
+measure every claim against
+an image-blind floor;
+
+64
+00:04:10,993 --> 00:04:14,352
+and print calibrated
+confidence in every report.
+
+65
+00:04:15,752 --> 00:04:16,546
+The outcome:
+
+66
+00:04:16,596 --> 00:04:21,692
+a working assistant, a 47-paper survey, the
+Phase 3 report, and a paper prepared for
+
+67
+00:04:21,742 --> 00:04:24,610
+IEEE CONECCT 2027.
+
+68
+00:04:24,660 --> 00:04:30,098
+210 tests pass, and all 215
+manuscript numbers are verified.
+
+69
+00:04:31,498 --> 00:04:32,136
+Next:
+
+70
+00:04:32,186 --> 00:04:36,885
+periodontal measurement from bone landmarks,
+saliency explanations, and a reader study
+
+71
+00:04:36,935 --> 00:04:38,428
+with dentists.
+
+72
+00:04:39,828 --> 00:04:43,718
+A dental assistant that reads
+the radiograph, and proves it.
+
+73
+00:04:43,768 --> 00:04:45,030
+Thank you.
