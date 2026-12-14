@@ -68,7 +68,8 @@ def load_bbox_json(path, deciduous_ids=None):
             tooth_id = str(obj.get("title", "unknown")).strip()
             bbox_raw = obj.get("bounding box", None)
 
-            if bbox_raw is None or len(bbox_raw) < 4:
+            # A box is exactly four corner values; anything else is a malformed record.
+            if bbox_raw is None or len(bbox_raw) != 4:
                 continue
 
             y1, x1, y2, x2 = bbox_raw

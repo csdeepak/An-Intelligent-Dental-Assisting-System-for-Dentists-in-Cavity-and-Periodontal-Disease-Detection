@@ -116,3 +116,11 @@ def test_empty_inputs_keep_their_columns_and_join_to_nothing(tmp_path):
     merged, stems = join_all_sources(expert, bbox, masks)
     assert stems == set() and merged.empty
     assert "description" in merged.columns and "mask_empty" in merged.columns
+
+
+def test_a_box_with_more_than_four_values_is_skipped_not_fatal(tmp_path):
+    # Short boxes were skipped but long ones reached the 4-way unpacking and raised ValueError,
+    # stopping the whole file on one malformed record.
+    df = load_bbox_json(bbox_file(tmp_path, {"1.JPG": [("3", [0, 0, 10, 10, 99]),
+                                                       ("4", [0, 10, 10, 20])]}))
+    assert df["tooth_id"].tolist() == ["4"]
