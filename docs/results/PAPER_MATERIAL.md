@@ -3782,3 +3782,15 @@ branch for which seed-to-seed spread was measured.
 **13 Oct 2026 (night) — to write, from §8.36:** the Stage-4 text wherever the manuscript
 describes the shipped model; the severity model as unvalidated; and a line that the Ningxia
 periodontitis figure belongs to the checkpoint the pipeline no longer ships.
+
+**9 Dec 2026 — merged journal manuscript (`journal_paper/`, branch `paper/journal-merge`):**
+- **Now written.** The review half (Sections II–V), the BRAR subsection (IX-G), a gap-closure
+  section (X) and the two new audit numbers (`RESULTS_LOG` 2026-12-09):
+  - 0 of 49 extracted records with an image-blind comparator;
+  - a flag-all floor of 0.167 on DENTEX.
+- **Still to write:**
+  - author block, ORCID iDs and biographies;
+  - funding, conflicts of interest and author contributions.
+- **Still to do before submission:** see `journal_paper/OPEN_ISSUES.md`. That covers verifying the
+  survey citations, a similarity check against the CONECCT cut, and a licence check of the DENTEX
+  pixels.

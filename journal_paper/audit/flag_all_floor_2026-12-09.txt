@@ -1,0 +1,1 @@
+N=164 P=477 p=0.0909 (0.091) flag-all F1=0.1666 (0.167); eight-molar constant 0.320

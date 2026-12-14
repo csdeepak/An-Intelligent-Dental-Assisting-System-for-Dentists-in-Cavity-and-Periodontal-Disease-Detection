@@ -366,6 +366,15 @@ cohorts. Both threads are in the manuscript.
 
 ## 1. Where we are
 
+**9 Dec 2026: a merged survey and research journal manuscript is drafted, on branch
+`paper/journal-merge`, in `journal_paper/`. Nothing is committed yet.**
+- It targets IEEE Access and runs to 21 pages.
+- It carries the 70-study review, the research paper and the BRAR result, plus a gap-closure
+  section.
+- It builds clean, and all 591 of its numbers trace to a source.
+- Blocking items are in `journal_paper/OPEN_ISSUES.md`: route, authors, release, template,
+  DENTEX licence and verification of the survey citations.
+
 **Since 11 Oct 2026 the pipeline's tooth detector is the multi-corpus model, and the manuscript
 was rebuilt on it the same day — see the 11 Oct evening note above.**
 
@@ -718,6 +727,12 @@ undefined refs.
 ---
 
 ## 3. What is next
+
+**9 Dec 2026, the journal track.**
+- The merged manuscript (`journal_paper/`, branch `paper/journal-merge`) waits on the author
+  decisions in `journal_paper/OPEN_ISSUES.md` §1–§5.
+- It does not change the CONECCT deadline of 15 Dec. Under Route A, CONECCT goes first, and the
+  journal follows as its extended version.
 
 **Track A (manuscript + compliance) is the critical path and wins any time conflict.** Nothing
 in Track B (further levers) is queued or approved — do not start GPU work without a fresh
@@ -1138,6 +1153,7 @@ depends on this.
 
 | Decision | Why it needs a human |
 |---|---|
+| **Journal route, decided by nobody yet (9 Dec 2026).** Route A: CONECCT 15 Dec, then the merged manuscript (`journal_paper/`) as its extended version, 16 Feb 2027 at the earliest; it must cite the cut and stay under 35% similarity with it. Route B: skip CONECCT and submit the journal around 5 Jan. Never both in parallel. The APC is $2,160 plus taxes. | Venue, money and authorship are the authors' and the mentor's call (`journal_paper/OPEN_ISSUES.md`) |
 | **⚠️ Tufts licence breach, live — re-checked 10 Oct 2026: the folder still opens without signing in.** A Drive folder holding the raw release was found browsable without signing in (first recorded 26 Aug); the licence forbids exactly this. Restrict it — do not delete it; keep Tufts local-only; share the release *form*, not the files. Anything still needed from it should be fetched by a signed-in, named account after it is restricted. | Account owner's action; real submission risk |
 | **⚠️ SDH clinic data de-identification is void, live, and confirmed present on two copies.** `metadata/index.csv` sits beside `images/` on both the shared Drive tree *and* the local `D:\SDH dataset\dataset\` copy on this machine (re-checked directly 4 Sep). No clinic-derived number appears anywhere in this project, and none should until this is fixed. | Drive/account owner — this is clinical data governance, not a file-move I should do unilaterally |
 | **IRB paperwork** | Not started. Longest lead time of anything open. Needed only if clinic data is ever used in a result. |
