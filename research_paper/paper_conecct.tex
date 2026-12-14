@@ -17,8 +17,31 @@
 \begin{document}
 \bstctlcite{IEEEexample:BSTcontrol}
 \title{Reading the Radiograph or the Prior? Panoramic Caries and Bone-Loss Estimates Tested Against Image-Blind Baselines}
-\author{\IEEEauthorblockN{[ASK AUTHOR: author names]}
-\IEEEauthorblockA{[ASK AUTHOR: affiliations and e-mail addresses]}}
+\author{\IEEEauthorblockN{1\textsuperscript{st} C S Deepak}
+\IEEEauthorblockA{\textit{PES University}\\
+Bangalore, India\\
+csdeepak2005@gmail.com}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Chennupati Gunadeep}
+\IEEEauthorblockA{\textit{PES University}\\
+Bangalore, India\\
+gunadeep19082005@gmail.com}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} Archana M}
+\IEEEauthorblockA{\textit{PES University}\\
+Bangalore, India\\
+archana.meka1145@gmail.com}
+\and
+\IEEEauthorblockN{4\textsuperscript{th} Sai Srujan}
+\IEEEauthorblockA{\textit{PES University}\\
+Bangalore, India\\
+sai94496@gmail.com}
+\and
+\IEEEauthorblockN{5\textsuperscript{th} Dr. Mamatha H R}
+\IEEEauthorblockA{\textit{Professor \& Director}\\
+\textit{PES University}\\
+Bangalore, India\\
+mamathahr@pes.edu}}
 \maketitle
 \begin{abstract}
 Panoramic dental radiographs (OPGs) show every tooth on one image, and systems that chart findings on them report high tooth-level accuracy. Caries, however, clusters on the molars, so a model can score well by knowing where decay usually is without reading the image, and published systems are rarely scored beside an image-blind baseline. We derive the best image-blind list of tooth codes in closed form, the eight first and second molars on our development data, and score a six-stage pipeline (tooth detection, FDI numbering, caries localisation and grade, an abnormality flag, a tooth-level report) beside it, with paired cluster-bootstrap intervals, on one development and two external cohorts. A tooth-crop caries classifier was level with the list on development data once the list was restricted to detected teeth, and 22.42 points below it on one external cohort. Reformulated as whole-image lesion detection, the stage raised development F1 from 0.362 to 0.498 but tied the list on development lesion agreement; on four pooled external sites it led by 9.28 points [4.72, 13.73] while flagging fewer teeth, though the interval for an unseen site includes zero. The abnormality flag supports no periodontal claim. In a pre-registered single test pass on 197 held-out patients from one hospital, a ResNet18 reading only the radiograph estimated radiographic bone loss at the most affected tooth with mean absolute error 0.104 [0.093, 0.116], against 0.136 [0.119, 0.154] for a median regression on age and sex. Scores on dental radiographs should travel with an image-blind row.

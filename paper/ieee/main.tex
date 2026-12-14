@@ -15,8 +15,31 @@
 \begin{document}
 \bstctlcite{IEEEexample:BSTcontrol}
 \title{What a Tooth-Level Caries Score Cannot Tell You:\\ Positional Priors, Image-Blind Baselines and External Validation in Panoramic Dental Screening}
-\author{\IEEEauthorblockN{[ASK AUTHOR: author names]}
-\IEEEauthorblockA{[ASK AUTHOR: affiliations and e-mail addresses]}}
+\author{\IEEEauthorblockN{1\textsuperscript{st} C S Deepak}
+\IEEEauthorblockA{\textit{PES University}\\
+Bangalore, India\\
+csdeepak2005@gmail.com}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Chennupati Gunadeep}
+\IEEEauthorblockA{\textit{PES University}\\
+Bangalore, India\\
+gunadeep19082005@gmail.com}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} Archana M}
+\IEEEauthorblockA{\textit{PES University}\\
+Bangalore, India\\
+archana.meka1145@gmail.com}
+\and
+\IEEEauthorblockN{4\textsuperscript{th} Sai Srujan}
+\IEEEauthorblockA{\textit{PES University}\\
+Bangalore, India\\
+sai94496@gmail.com}
+\and
+\IEEEauthorblockN{5\textsuperscript{th} Dr. Mamatha H R}
+\IEEEauthorblockA{\textit{Professor \& Director}\\
+\textit{PES University}\\
+Bangalore, India\\
+mamathahr@pes.edu}}
 \maketitle
 \begin{abstract}
 Systems that find dental caries on panoramic radiographs are scored by which teeth they mark as carious. We show, in theory and on three cohorts, that this score mixes the pixels of the tooth with a prior over where caries usually occurs. We derive the F1 of a list that never reads the image in closed form: the best list holds exactly the teeth whose caries prevalence exceeds half its F1, and from 78 held-out radiographs the rule recovers the eight first and second molars, which score F1 0.320 on our 164 scored images. Against that constant we scored a six-stage pipeline (tooth detection, FDI numbering, caries, an abnormality flag and a per-tooth report) and two vision-language models, both of which scored below it. The pipeline's per-crop caries classifier led the constant by 4.27 F1 points on development data, but its scores on healthy teeth tracked each position's base rate, and on 337 radiographs from four external sites it was level with the constant. A whole-image lesion detector, adopted under a rule written before training, led the constant there by 9.28 points [+4.72, +13.73] while flagging fewer teeth, at three of the four sites. On these cohorts a tooth-level score alone could not show that a system reads the radiograph; an image-blind row, per-site external results and outputs a prior cannot produce should accompany it.
