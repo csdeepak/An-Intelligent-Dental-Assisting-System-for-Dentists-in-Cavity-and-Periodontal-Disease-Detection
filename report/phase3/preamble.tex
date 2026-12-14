@@ -60,6 +60,14 @@
 \titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{2}
+% No heading at the foot of a page (coordinator's corrections, Dec 2026): a heading needs room for itself
+% and a few lines of what follows, or it moves to the next page. A section asks for more than a
+% subsection does, so that a section heading never stays behind when its first subsection moves on.
+\usepackage{needspace}
+\usepackage{etoolbox}
+\pretocmd{\section}{\Needspace{12\baselineskip}}{}{\PackageError{preamble}{cannot patch section}{}}
+\pretocmd{\subsection}{\Needspace{8\baselineskip}}{}{\PackageError{preamble}{cannot patch subsection}{}}
+\pretocmd{\subsubsection}{\Needspace{5\baselineskip}}{}{\PackageError{preamble}{cannot patch subsubsection}{}}
 
 % Unnumbered front-matter and back-matter titles (centred, bold, Phase 2 style).
 \newcommand{\frontheading}[2][16]{%
@@ -99,6 +107,12 @@
   \fbox{\parbox[c][2.4cm][c]{0.9\linewidth}{\centering\footnotesize Image kept out of git:\\
   \texttt{\detokenize{#2}}\\ restore with \texttt{tools/restore\_images.py}}}}}
 \usepackage{float}
+\usepackage[figuresright]{rotating}    % sidewaysfigure: the architecture figure on a landscape page
+% Report-sized versions of the paper's figures (tools/make_report_figures.py: same code and data, text
+% that prints at 8 pt or more). The paper's own version, copied to figures/repo/, is the fallback: the
+% report versions of R01-R03 show DENTEX pixels and are not in git.
+\newcommand{\reportfig}[2][]{\IfFileExists{figures/report/#2}{\includegraphics[#1]{figures/report/#2}}%
+  {\includegraphics[#1]{figures/repo/#2}}}
 \usepackage[labelfont=bf,labelsep=colon,font=small,justification=centering,
             figurename=Figure,tablename=Table]{caption}
 \captionsetup[table]{position=top,skip=6pt}
@@ -160,6 +174,10 @@
   soft/.default=p2indigo,
   lbl/.style={font=\sffamily\scriptsize,text=p2grey,align=center},
 }
+% Diagrams print no text below 8 pt (coordinator's corrections, Dec 2026): their smallest size is
+% \scriptsize, and their monospace is not scaled down as the body text's is.
+\newfontfamily\diagmono{Consolas}
+\tikzset{every picture/.append style={execute at begin picture={\let\ttfamily\diagmono}}}
 
 % ---------------------------------------------------------------- TOC, LOF, LOT (Phase 2 style)
 \usepackage{tocloft}
@@ -198,4 +216,5 @@
 \newcommand{\fdi}[1]{\textsf{#1}}
 % Literature-survey entry header, as in the Phase 2 report.
 \newcommand{\litmeta}[3]{\par\noindent\textbf{Authors:} #1\quad\textbf{Year:} #2\quad\textbf{Venue:} #3\par}
-\newcommand{\litpart}[1]{\par\noindent\textbf{#1}\enspace}
+% Run-in label ("Strengths.", "Limitations."): kept with at least two lines of what follows.
+\newcommand{\litpart}[1]{\par\Needspace{4\baselineskip}\noindent\textbf{#1}\enspace}

@@ -21,9 +21,10 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 INDIGO, TEAL, MAROON, ORANGE, GREEN, GREY, ARROW = ("#3C348A", "#085142", "#6F271D", "#BA7218",
                                                     "#244E06", "#474348", "#9E9A94")
-plt.rcParams.update({"font.family": "Times New Roman", "font.size": 10, "axes.titlesize": 10.5,
-                     "axes.labelsize": 10, "legend.fontsize": 8.5, "xtick.labelsize": 9,
-                     "ytick.labelsize": 9, "axes.spines.top": False, "axes.spines.right": False,
+# Type sizes raised by 1 pt (coordinator's corrections, Dec 2026): every text prints at 8 pt or more.
+plt.rcParams.update({"font.family": "Times New Roman", "font.size": 11, "axes.titlesize": 11.5,
+                     "axes.labelsize": 11, "legend.fontsize": 9.5, "xtick.labelsize": 10,
+                     "ytick.labelsize": 10, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.color": "#E4E4E4", "grid.linewidth": 0.6,
                      "savefig.bbox": "tight", "pdf.fonttype": 42})
 
@@ -55,7 +56,7 @@ ax.plot([r["k"] for r in fit], [r["f1"] for r in fit], "-o", color=INDIGO, ms=4,
 ax.plot([r["k"] for r in orc], [r["f1"] for r in orc], "--", color=ARROW, lw=1.3,
         label="Constant, scored-set order (oracle)")
 ax.axvline(8, color=INDIGO, lw=0.8, ls=":")
-ax.annotate("eight molars\nF1 0.320", xy=(8, 0.3197), xytext=(12.4, 0.40), fontsize=8.5,
+ax.annotate("eight molars\nF1 0.320", xy=(8, 0.3197), xytext=(12.4, 0.40), fontsize=9.5,
             arrowprops=dict(arrowstyle="->", color=INDIGO, lw=0.8), color=INDIGO)
 style = {"pipeline_lesion_detector": (TEAL, "o", "Pipeline, lesion detector"),
          "pipeline_crop_classifier": (ORANGE, "s", "Pipeline, crop classifier"),
@@ -94,7 +95,7 @@ a2.set_ylabel("refits that include it (%)")
 a2.set_title("(b) How often each code is chosen")
 a2.text(0.98, 0.42, "scored F1 of the refits: median %.3f\n95%% within %.3f to %.3f" %
         (st["scored_f1"]["median"], st["scored_f1"]["p2_5"], st["scored_f1"]["p97_5"]),
-        transform=a2.transAxes, ha="right", va="center", fontsize=8.5,
+        transform=a2.transAxes, ha="right", va="center", fontsize=9.5,
         bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=ARROW, lw=0.6))
 fig.tight_layout()
 fig.savefig(OUT / "P2_constant_stability.pdf")
@@ -109,7 +110,7 @@ for y, k in enumerate(reversed(order)):
     d, (lo, hi) = mv[k]["diff_pp"], mv[k]["diff_ci95_pp"]
     ax.plot([lo, hi], [y, y], color=c, lw=2.2)
     ax.plot(d, y, m, color=c, ms=8, mec="white", mew=0.8)
-    ax.text(hi + 0.6, y, "%+.2f [%+.2f, %+.2f]" % (d, lo, hi), va="center", fontsize=8.5)
+    ax.text(hi + 0.6, y, "%+.2f [%+.2f, %+.2f]" % (d, lo, hi), va="center", fontsize=9.5)
 ax.axvline(0, color=GREY, lw=0.8)
 ax.set_yticks(range(len(order)))
 ax.set_yticklabels([style[k][2] for k in reversed(order)])
@@ -129,11 +130,12 @@ rows = [("test1 (cross-centre)", ps["test1"]["delta_pp"], ps["test1"]["ci95_pp"]
         ("random effects, DL", RE["mean_pp"], RE["ci95_pp"], INDIGO),
         ("random effects, HKSJ", HK["hksj"]["mean_pp"], HK["hksj"]["ci95_pp"], MAROON),
         ("prediction interval, new site", RE["mean_pp"], RE["prediction_interval_pp"], ARROW)]
-fig, ax = plt.subplots(figsize=(6.6, 3.2))
+# 5.0 in of axes: with the labels either side the plot is 6.7 in, printed at text width.
+fig, ax = plt.subplots(figsize=(5.0, 3.4))
 for y, (lab, d, (lo, hi), c) in enumerate(reversed(rows)):
     ax.plot([max(lo, -40), min(hi, 60)], [y, y], color=c, lw=2.2, ls=":" if "prediction" in lab else "-")
     ax.plot(d, y, "D" if "random" in lab or "prediction" in lab else "o", color=c, ms=6.5, mec="white", mew=0.7)
-    ax.text(62, y, "%+.2f [%+.2f, %+.2f]" % (d, lo, hi), va="center", fontsize=8)
+    ax.text(62, y, "%+.2f [%+.2f, %+.2f]" % (d, lo, hi), va="center", fontsize=9.5)
 ax.axvline(0, color=GREY, lw=0.8)
 ax.set_yticks(range(len(rows)))
 ax.set_yticklabels([r[0] for r in reversed(rows)])
@@ -158,11 +160,11 @@ x = range(len(bars))
 ax.bar([i - 0.19 for i in x], [100 * b[1] for b in bars], 0.36, color=[b[3] for b in bars], label="sensitivity")
 ax.bar([i + 0.19 for i in x], [100 * b[2] for b in bars], 0.36, color="#D9D9D9", edgecolor=GREY, lw=0.5, label="specificity")
 for i, b in enumerate(bars):
-    ax.text(i - 0.19, 100 * b[1] + 1.5, "%.1f" % (100 * b[1]), ha="center", fontsize=8)
-    ax.text(i + 0.19, 100 * b[2] + 1.5, "%.1f" % (100 * b[2]), ha="center", fontsize=8)
+    ax.text(i - 0.19, 100 * b[1] + 1.5, "%.1f" % (100 * b[1]), ha="center", fontsize=9.5)
+    ax.text(i + 0.19, 100 * b[2] + 1.5, "%.1f" % (100 * b[2]), ha="center", fontsize=9.5)
 ax.errorbar([2 - 0.19], [27.47], yerr=[[27.47 - 18.31], [37.98 - 27.47]], fmt="none", ecolor=GREY, capsize=3, lw=0.9)
 ax.set_xticks(list(x))
-ax.set_xticklabels([b[0] for b in bars], fontsize=8)
+ax.set_xticklabels([b[0] for b in bars], fontsize=9.5)
 ax.set_ylabel("%")
 ax.set_ylim(0, 112)
 ax.legend(loc="upper center", frameon=False, ncol=2, bbox_to_anchor=(0.5, 1.13))
@@ -178,7 +180,7 @@ ax.plot(ts, [cnt["phash_le_%d" % t] for t in ts], "-o", color=INDIGO, label="pHa
 ax.plot(ts, [cnt["dhash_le_%d" % t] for t in ts], "-s", color=TEAL, label="dHash")
 ax.axvline(ND["all_pairs_phash_quantiles"]["0.01"], color=MAROON, ls=":", lw=1)
 ax.text(ND["all_pairs_phash_quantiles"]["0.01"] + 0.3, 72, "unrelated pairs reach\npHash 8 at the 0.01th\npercentile",
-        fontsize=8, color=MAROON, va="top")
+        fontsize=9.5, color=MAROON, va="top")
 ax.set_xlabel("Hamming distance to the nearest of 1,389 other DENTEX images (bits)")
 ax.set_ylabel("scored images (of 164)")
 ax.legend(frameon=False, loc="upper left")
@@ -202,7 +204,7 @@ for j, (key, lab, c) in enumerate(arms):
     for x_, s in zip(xs, sites):
         n_img = F[s]["n_images"]
         ax.text(x_, 0.02, "%.1f" % (F[s]["arms"]["arm3c"][key]["teeth_flagged"] / n_img), ha="center",
-                fontsize=6.5, color="white", rotation=90)
+                fontsize=8.5, color="white", rotation=90)
 ax.set_xticks(range(len(sites)))
 ax.set_xticklabels(["%s\n(%d images)" % (s, F[s]["n_images"]) for s in sites])
 ax.set_ylabel("lesion agreement")
@@ -221,7 +223,7 @@ cols = [INDIGO, INDIGO, TEAL, ORANGE, TEAL, MAROON, MAROON]
 fig, ax = plt.subplots(figsize=(6.4, 2.6))
 ax.barh([l for _, l in reversed(labels)], [p[k] / 1e6 for k, _ in reversed(labels)], color=list(reversed(cols)))
 for i, (k, _) in enumerate(reversed(labels)):
-    ax.text(p[k] / 1e6 + 0.3, i, "%.2f M" % (p[k] / 1e6), va="center", fontsize=8.5)
+    ax.text(p[k] / 1e6 + 0.3, i, "%.2f M" % (p[k] / 1e6), va="center", fontsize=9.5)
 ax.set_xlabel("learnable parameters (millions)")
 ax.set_xlim(0, 30)
 fig.savefig(OUT / "P8_parameters.pdf")

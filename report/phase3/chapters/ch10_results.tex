@@ -34,22 +34,29 @@ CEJ heuristic & reliable on 62.5\% & exact agreement 15.1\%, within one class 61
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/phase2/p2_6_01_boneloss_training.jpg}
+% The Phase 2 image's three charts, printed separately so that their text is legible
+% (tools/split_panels.py crops them from p2_6_01_boneloss_training.jpg).
+\includegraphics[width=0.49\textwidth]{figures/phase2/p2_6_01_boneloss_training_a.jpg}\hfill
+\includegraphics[width=0.49\textwidth]{figures/phase2/p2_6_01_boneloss_training_b.jpg}\\[2mm]
+\includegraphics[width=0.49\textwidth]{figures/phase2/p2_6_01_boneloss_training_c.jpg}
 \caption[Phase 2 training curves of the binary bone-loss classifier]{Training and validation curves of
-the Phase 2 binary bone-loss classifier (Phase 2 report, Figure 6.1). Its validation split shared
+the Phase 2 binary bone-loss classifier (Phase 2 report, Figure 6.1): focal loss, per-class validation
+F1 and the learning-rate schedule; dashed vertical line: the selected epoch. Its validation split shared
 radiographs with training; see Table~\ref{tab:p2corrections}.}
 \label{fig:p2train}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\begin{subfigure}[b]{0.56\textwidth}
+\begin{subfigure}[b]{\textwidth}
+\centering
 \includegraphics[width=\textwidth]{figures/phase2/p2_6_02_boneloss_confusion.png}
 \caption{Binary model, validation split.}
 \label{fig:p2cm}
-\end{subfigure}\hfill
-\begin{subfigure}[b]{0.42\textwidth}
-\includegraphics[width=\textwidth]{figures/phase2/p2_6_03_severity_confusion.png}
+\end{subfigure}\\[3mm]
+\begin{subfigure}[b]{\textwidth}
+\centering
+\includegraphics[width=0.95\textwidth]{figures/phase2/p2_6_03_severity_confusion.png}
 \caption{Severity model, positive subset.}
 \label{fig:p2sev}
 \end{subfigure}
@@ -60,7 +67,7 @@ radiographs with training; see Table~\ref{tab:p2corrections}.}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.62\textwidth]{figures/phase2/p2_6_04_cej_vs_overlap.jpg}
+\includegraphics[width=0.8\textwidth]{figures/phase2/p2_6_04_cej_vs_overlap.jpg}
 \caption[Phase 2 CEJ estimation against overlap severity]{Agreement of the CEJ heuristic with the
 overlap-based severity labels (Phase 2 report, Figure 6.4).}
 \label{fig:p2cejagree}
@@ -108,7 +115,7 @@ its run's validation split, so these are selection diagnostics, not test results
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/repo/R04_training.pdf}
+\reportfig[width=\textwidth]{R04_training.pdf}
 \caption[Training logs of the four trained stages]{Training logs of the four trained stages, from the
 saved run files; validation splits, not test. (a) Tooth detector, 148 epochs, 150 Tufts radiographs.
 (b) Lesion detector, 54 epochs, 1,200 CariesXrays radiographs. (c) Numbering head, 15 epochs, 6,450
@@ -127,7 +134,7 @@ summarised in Figure~\ref{fig:lever1}. % {C033}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.86\textwidth]{figures/repo/lever1_summary.png}
+\includegraphics[width=\textwidth]{figures/repo/lever1_summary.png}
 \caption[Lever 1, the first multi-corpus detector]{Lever 1, the first multi-corpus detector: numbering
 on 164 DENTEX images rose (left), but the Tufts box-mAP guard failed (right), so it stayed an ablation.
 Its successor, Lever A, is the shipped detector.}
@@ -173,7 +180,7 @@ second molars receive a wrong code, and each such error moves any finding to the
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/repo/R08_numbering_reliability.pdf}
+\reportfig[width=\textwidth]{R08_numbering_reliability.pdf}
 \caption[Outputs a constant cannot produce]{Outputs a constant cannot produce. (a) Numbering outcome
 for each of 936 ground-truth DENTEX teeth (log scale). (b) Share of detected teeth given a wrong code,
 by position. (c) Accuracy on the items answered as the least confident are declined: numbering, from
@@ -185,7 +192,7 @@ confidence on 863 held-out crops, by stated probability (marker area proportiona
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.94\textwidth]{figures/repo/stage2_failure_taxonomy_arm3c.png}
+\includegraphics[width=\textwidth]{figures/repo/stage2_failure_taxonomy_arm3c.png}
 \caption[Numbering outcome taxonomy under the shipped detector]{Numbering outcome taxonomy under the
 shipped detector, 936 DENTEX teeth: outcome categories (left) and the error rate by tooth position
 (right).}
@@ -296,7 +303,7 @@ The crop-classifier pipeline leads only where its detector trained. % {C016}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.62\textwidth]{figures/repo/R07_paired_differences.pdf}
+\reportfig[width=0.69\textwidth]{R07_paired_differences.pdf}
 \caption[Lesion agreement of each caries option minus the constant]{Lesion agreement of each Stage-3a
 option minus the constant, paired 95\% cluster-bootstrap intervals (10,000 resamples). (a) Per cohort;
 DENTEX is development data for the front end and CariesXrays is the lesion detector's validation split.
@@ -386,7 +393,7 @@ transfers: the single-corpus arm reached 0.694 [0.674, 0.714] on CariesXrays but
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.94\textwidth]{figures/plots/P4_ningxia_pooling.pdf}
+\includegraphics[width=\textwidth]{figures/plots/P4_ningxia_pooling.pdf}
 \caption[Ningxia: per site and pooled]{Lesion detector minus constant on Ningxia: each site, the pooled
 difference with sites fixed, the random-effects mean with the DerSimonian--Laird and HKSJ intervals, and
 the prediction interval for a new site.}
@@ -399,7 +406,7 @@ lesions none found.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.86\textwidth]{figures/repo/R03_outcomes.pdf}
+\reportfig[width=\textwidth]{R03_outcomes.pdf}
 \caption[Pipeline output against the expert on three radiographs]{Pipeline output against the expert
 on three held-out DENTEX radiographs: left, the lesion detector; right, the constant placed by the same
 front end. (a) \texttt{test\_120}: all seven lesions found, 33 and 34 also flagged; the constant covers
@@ -457,7 +464,7 @@ coverage counts detected teeth, retaining 75\% of detections is 74.7\% of the te
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.94\textwidth]{figures/repo/c4_coverage_accuracy_arm3c.png}
+\includegraphics[width=\textwidth]{figures/repo/c4_coverage_accuracy_arm3c.png}
 \caption[Coverage against accuracy under abstention]{Coverage against accuracy as the least-confident
 answers are declined: numbering (left, with the 0.30 threshold) and the crop classifier (right).}
 \label{fig:coverage}
@@ -476,14 +483,14 @@ teeth well but fails at calibration and at its operating point. % {C036}
 \centering
 \begin{subfigure}[b]{\textwidth}
 \centering
-\includegraphics[width=0.86\textwidth]{figures/repo/caries_gate_calibration_test.png}
+\includegraphics[width=\textwidth]{figures/repo/caries_gate_calibration_test.png}
 \caption{Reliability (raw) and precision--recall on the test crops.}
 \end{subfigure}\\[2mm]
-\begin{subfigure}[b]{0.46\textwidth}
+\begin{subfigure}[b]{0.49\textwidth}
 \includegraphics[width=\textwidth]{figures/repo/caries_gate_temperature_scaling.png}
 \caption{Temperature scaling ($T$ = 1.38).}
 \end{subfigure}\hfill
-\begin{subfigure}[b]{0.46\textwidth}
+\begin{subfigure}[b]{0.49\textwidth}
 \includegraphics[width=\textwidth]{figures/repo/caries_gate_isotonic.png}
 \caption{Isotonic calibration.}
 \end{subfigure}

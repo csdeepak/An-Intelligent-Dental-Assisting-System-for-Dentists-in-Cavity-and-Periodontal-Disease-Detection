@@ -16,6 +16,12 @@ figures/phase2/p2_2_*
 # Tufts radiograph crops (Tufts licence: no redistribution), restored by tools/restore_images.py
 figures/phase2/p2_5_*
 
+# Report-sized radiograph figures (DENTEX pixels), redrawn by tools/make_report_figures.py; without them the
+# report uses the paper's versions in figures/repo/. R04-R08 are charts and are committed.
+figures/report/R01_*
+figures/report/R02_*
+figures/report/R03_*
+
 # Screenshots of the web demo showing a DENTEX radiograph (rendered media); recapture as described in
 # tools/restore_images.py. The build shows a placeholder without them.
 figures/screens/

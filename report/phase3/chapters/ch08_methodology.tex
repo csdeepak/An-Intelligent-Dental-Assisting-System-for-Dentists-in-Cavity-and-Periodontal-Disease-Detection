@@ -48,7 +48,7 @@ built 22,806 tooth-level crops with a strong imbalance, about 96\% normal and 4\
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.66\textwidth]{figures/phase2/p2_4_01_tufts_coverage.png}
+\includegraphics[width=0.85\textwidth]{figures/phase2/p2_4_01_tufts_coverage.png}
 \caption[Tufts annotation coverage]{Coverage matrix used to identify the Tufts radiographs that carry
 all required annotations (Phase 2 report, Figure 4.1).}
 \label{fig:tuftscoverage}
@@ -121,9 +121,14 @@ with a threshold of 0.01 chosen by inspecting the distribution of overlaps
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.8\textwidth]{figures/phase2/p2_4_02_overlap_distribution.jpg}
+% The Phase 2 image's three charts, printed separately so that their text is legible
+% (tools/split_panels.py crops them from p2_4_02_overlap_distribution.jpg).
+\includegraphics[width=0.49\textwidth]{figures/phase2/p2_4_02_overlap_distribution_a.jpg}\hfill
+\includegraphics[width=0.49\textwidth]{figures/phase2/p2_4_02_overlap_distribution_b.jpg}\\[2mm]
+\includegraphics[width=0.49\textwidth]{figures/phase2/p2_4_02_overlap_distribution_c.jpg}
 \caption[Distribution of overlap ratios]{Distribution of overlap ratios used for tooth-level label
-assignment (Phase 2 report, Figure 4.2).}
+assignment (Phase 2 report, Figure 4.2): all overlap scores of the annotated images, the borderline
+zone near zero, and the non-zero overlaps on a log scale. Dashed: the threshold 0.01.}
 \label{fig:overlapdist}
 \end{figure}
 
@@ -234,7 +239,7 @@ trained on them, and frozen before it is scored (Figure~\ref{fig:prior}). % {C01
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.94\textwidth]{figures/repo/R05_positional_prior.pdf}
+\reportfig[width=0.94\textwidth]{R05_positional_prior.pdf}
 \caption[The positional prior and the constant it implies]{The positional prior and the constant it
 implies. (a) Share of images in which the expert marked each FDI code carious, in chart order
 (patient's right to left, as displayed): grey, the fit set (78 DENTEX images with caries, excluded from

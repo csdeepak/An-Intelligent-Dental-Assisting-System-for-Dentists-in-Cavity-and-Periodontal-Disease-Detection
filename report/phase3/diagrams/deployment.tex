@@ -3,7 +3,7 @@
 \begin{tikzpicture}[
   host/.style={rectangle,rounded corners=4pt,draw=p2grey,line width=0.9pt,fill=lgrey,inner sep=6pt},
   ctr/.style={rectangle,rounded corners=4pt,draw=p2indigo,line width=0.9pt,fill=p2indigo!5,inner sep=6pt},
-  cmp/.style={box,fill=#1,text width=34mm,minimum height=8mm,font=\sffamily\tiny\bfseries}]
+  cmp/.style={box,fill=#1,text width=34mm,minimum height=8mm,font=\sffamily\scriptsize\bfseries}]
 \node[cmp=p2indigo] (st) at (0,0) {Streamlit server\\\texttt{app.py}, port 8501};
 \node[cmp=p2teal]   (pl) at (0,-1.25) {Pipeline\\\texttt{load\_models}, \texttt{run\_pipeline}};
 \node[cmp=p2green]  (md) at (0,-2.5) {Model checkpoints\\\texttt{models/} (copied at build)};

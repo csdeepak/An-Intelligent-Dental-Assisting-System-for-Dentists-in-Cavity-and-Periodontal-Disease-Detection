@@ -2,10 +2,10 @@
 % check_input, detect_upright, assign_fdi_head, run_caries_lesion_detector, run_bone_loss, build_report)
 % and app.py (load_models once via st.cache_resource, draw_overlay in memory).
 \begin{tikzpicture}[
-  ll/.style={box,fill=#1,text width=19mm,minimum height=7mm,font=\sffamily\tiny\bfseries},
+  ll/.style={box,fill=#1,text width=19mm,minimum height=7mm,font=\sffamily\scriptsize\bfseries},
   msg/.style={-{Stealth[length=2mm]},draw=p2grey,line width=0.6pt},
   ret/.style={-{Stealth[length=2mm]},draw=p2arrow,line width=0.6pt,dashed},
-  mt/.style={font=\sffamily\tiny,fill=white,inner sep=1pt}]
+  mt/.style={font=\sffamily\scriptsize,fill=white,inner sep=1pt}]
 \foreach \i/\n/\c/\t in {0/u/p2grey/User, 1/a/p2grey/{app.py / CLI}, 2/r/p2indigo/run\_pipeline,
                          3/d/p2indigo/Stage 1, 4/f/p2indigo/Stage 2, 5/c/p2teal/Stage 3, 6/b/p2maroon/Stage 4,
                          7/p/p2orange/build\_report} {

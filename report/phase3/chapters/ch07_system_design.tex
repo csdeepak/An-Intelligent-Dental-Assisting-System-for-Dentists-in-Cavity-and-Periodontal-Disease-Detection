@@ -16,9 +16,9 @@ target architecture. Teal: the caries branch; maroon: the abnormality branch.}
 \label{fig:flow}
 \end{figure}
 
-\begin{figure}[!htbp]
+\begin{sidewaysfigure}
 \centering
-\includegraphics[width=\textwidth]{figures/repo/R06_architecture.pdf}
+\reportfig[width=\linewidth]{R06_architecture.pdf}
 \caption[The pipeline as it ships, with parameter counts]{The pipeline as it ships, with its default
 checkpoints and learnable parameter counts read from the saved weights. The default configuration
 (Stages 1, 2, default 3a, 3b, 4a, and the withheld 4b with 11.18\,M) totals 95.34\,M. Blue: identity
@@ -26,13 +26,12 @@ stages; dark blue: the default caries path; dashed orange: the retained caries v
 comparison arm throughout; green: the abnormality flag. Thresholds are fixed in code; none was tuned
 on an evaluation cohort.}
 \label{fig:arch}
-\end{figure}
+\end{sidewaysfigure}
 % {C002} {C003}
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.94\textwidth]{figures/repo/R02_walkthrough.pdf}
-\caption[One held-out radiograph through the shipped pipeline]{One held-out DENTEX radiograph
+% The caption is written once; the report-sized figure (tools/make_report_figures.py) runs over two
+% pages, one panel per row, and the paper-sized fallback fits on one.
+\newcommand{\walkcaption}{One held-out DENTEX radiograph
 (\texttt{test\_0}, not used to train any model) through the shipped pipeline. (a) Input, 2,829 by
 1,316 pixels; dashed: the region shown in (b)--(f). (b) Stage 1: 30 teeth, with detection
 confidences. (c) Stage 2: one FDI code per tooth; ``?'' marks its two unsure codes (24, 42).
@@ -41,8 +40,26 @@ confidences. (c) Stage 2: one FDI code per tooth; ``?'' marks its two unsure cod
 caries; no Stage-4 flag. (f) The written overlay with the expert's three caries annotations (26, 45,
 48) in yellow: two found, 48 missed, 36 flagged with no annotated lesion. Radiograph:
 DENTEX~\cite{hamamci2023dentex}, CC~BY-NC-SA~4.0.}
+\IfFileExists{figures/report/R02_walkthrough_part1.pdf}{%
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.69\textwidth]{figures/report/R02_walkthrough_part1.pdf}
+\caption[One held-out radiograph through the shipped pipeline]{\walkcaption{} Panels (d)--(f) and
+the colour key follow on the next page.}
 \label{fig:walkthrough}
 \end{figure}
+\begin{figure}[p]
+\ContinuedFloat
+\centering
+\includegraphics[width=0.69\textwidth]{figures/report/R02_walkthrough_part2.pdf}
+\caption[]{(continued) Panels (d)--(f) of the radiograph in (a)--(c).}
+\end{figure}}{%
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/repo/R02_walkthrough.pdf}
+\caption[One held-out radiograph through the shipped pipeline]{\walkcaption}
+\label{fig:walkthrough}
+\end{figure}}
 
 \section{Stage 1: Tooth Detection}
 

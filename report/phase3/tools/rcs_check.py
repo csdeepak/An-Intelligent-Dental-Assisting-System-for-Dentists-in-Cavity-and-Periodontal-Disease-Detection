@@ -12,8 +12,12 @@ ERROR. G4 (review panel) and GI (integrity verifier) need isolated reviewer role
 not have, so they are recorded as not run, never as passed.
 
     python -I tools/rcs_check.py      (after tools/build.sh, tools/rcs_build.py and tools/export_md.py)
+
+The skill's tools are found in RCE_TOOLS (a checkout's tools/ folder), else in the temporary copy the
+6 Nov session used. Python's -I ignores PYTHON* variables, not this one.
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -21,7 +25,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 RCS = HERE / ".rcs"
 GATES = RCS / "audits" / "gates"
-TOOLS = Path.home() / "AppData/Local/Temp/claude/rws/tools"
+TOOLS = Path(os.environ.get("RCE_TOOLS") or Path.home() / "AppData/Local/Temp/claude/rws/tools")
+if not (TOOLS / "lint_draft.py").exists():
+    sys.exit(f"RCE tools not found in {TOOLS}: set RCE_TOOLS to the skill's tools/ folder")
 ROOT = HERE.parents[1]
 ACRONYMS = ("CPU,GPU,GPUs,JSON,PDF,CLI,PNG,JPEG,RGB,RAM,URL,API,IEEE,BMC,MD5,SHA,CSV,ISO,CC,BY,NC,SA,PES,CSE,UI,"
             "VRAM,OS,MB,GB,AI,ML,CNN,CNNs,OPGs,DENTEX,UFBA,YOLO,YOLO11,COCO,INMIC,AAAI,ICICKE,ICPC2T,IMSA,HUNT4,"

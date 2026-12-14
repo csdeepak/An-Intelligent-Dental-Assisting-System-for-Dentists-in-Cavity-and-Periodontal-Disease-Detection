@@ -60,7 +60,7 @@ label without lesion segmentation at inference (Figures~\ref{fig:p2grid} and~\re
 
 \begin{figure}[!htbp]
 \centering
-\optionalgraphics[width=0.66\textwidth]{figures/phase2/p2_5_01_crop_validation_grid.jpg}
+\optionalgraphics[width=0.95\textwidth]{figures/phase2/p2_5_01_crop_validation_grid.jpg}
 \caption[Validation grid of tooth boxes, expanded crops and mask-aligned crops]{Validation grid of
 tooth boxes, expanded crops and mask-aligned crops (Phase 2 report, Figure 5.1). Tufts radiographs.}
 \label{fig:p2grid}
@@ -68,7 +68,7 @@ tooth boxes, expanded crops and mask-aligned crops (Phase 2 report, Figure 5.1).
 
 \begin{figure}[!htbp]
 \centering
-\optionalgraphics[width=0.86\textwidth]{figures/phase2/p2_5_02_crop_samples.jpg}
+\optionalgraphics[width=\textwidth]{figures/phase2/p2_5_02_crop_samples.jpg}
 \caption[Representative tooth crops of the abnormality dataset]{Representative tooth crops of the
 abnormality dataset (Phase 2 report, Figure 5.2). Tufts radiographs.}
 \label{fig:p2samples}
@@ -94,7 +94,7 @@ for the bone crest, interquartile-range outlier removal and a confidence score
 
 \begin{figure}[!htbp]
 \centering
-\optionalgraphics[width=0.66\textwidth]{figures/phase2/p2_5_03_cej_overlays.jpg}
+\optionalgraphics[width=0.95\textwidth]{figures/phase2/p2_5_03_cej_overlays.jpg}
 \caption[CEJ-estimation overlays on tooth crops]{CEJ-estimation overlays on tooth crops from the
 exploratory branch (Phase 2 report, Figure 5.3). Tufts radiographs.}
 \label{fig:p2cej}
@@ -280,6 +280,9 @@ matched-volume comparison (Algorithm~\ref{alg:matched}), random-effects pooling 
 \end{algorithmic}
 \end{algorithm}
 
+% The eight algorithms above are floats; \clearpage sets them all before this section, which then opens
+% a page with its table instead of standing alone under the last of them.
+\clearpage
 \section{Verification and Testing}
 \label{sec:impl-verify}
 

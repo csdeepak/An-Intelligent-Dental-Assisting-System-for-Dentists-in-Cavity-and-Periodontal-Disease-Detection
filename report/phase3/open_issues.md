@@ -82,6 +82,21 @@ not come from an abstract.
     `RESULTS_LOG.md` and `model_metrics.md` but not in a timing file, so G1 warns that C001 rests on
     soft evidence only.
 
+## After the coordinator's corrections (14 Dec 2026)
+
+17. **Small text left in raster figures.** It can only be made larger by printing the image larger,
+    and these images are already printed at or near text width:
+    - the periodontal chart reproduced in Figure 3.9: the source is 953 pixels wide;
+    - the per-crop titles of the Phase 2 crop grids, Figures 9.2-9.4;
+    - the screenshots of Figure B.1: the source is 800 pixels wide; about 6.5 pt printed.
+
+    Recapturing the screenshots at a higher resolution would fix the last one
+    (`tools/restore_images.py` describes the capture).
+18. **Labels drawn on radiographs print at 6.5-7 pt** (Figures 1.1, 7.3 and 10.14), not 8 pt. At 8 pt the
+    per-tooth labels of neighbouring teeth would cover each other.
+19. **The report's PDF has to be sent to the coordinator by the authors.** The email asked for the
+    updated report to be shared.
+
 ## Lint warnings left as they are
 
 The current list is in `.rcs/audits/gates/G3_lint.json`. It has no errors.

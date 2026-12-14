@@ -1,14 +1,14 @@
 % Data-flow diagram, levels 0 and 1. Flows traced to scripts/run_inference.py run_pipeline() and
 % build_report(): boxes+confs -> fdi_assign -> caries -> bone -> teeth records -> report.
 \begin{tikzpicture}[
-  proc/.style={circle,draw=none,fill=#1,text=white,font=\sffamily\tiny\bfseries,align=center,
+  proc/.style={circle,draw=none,fill=#1,text=white,font=\sffamily\scriptsize\bfseries,align=center,
                minimum size=15mm,inner sep=1pt},
   ext/.style={rectangle,draw=p2grey,line width=0.8pt,fill=lgrey,font=\sffamily\scriptsize,align=center,
               minimum width=20mm,minimum height=8mm},
-  store/.style={rectangle,draw=p2grey,line width=0.6pt,font=\sffamily\tiny,align=left,
+  store/.style={rectangle,draw=p2grey,line width=0.6pt,font=\sffamily\scriptsize,align=left,
                 minimum width=30mm,minimum height=6mm,path picture={\draw[p2grey,line width=0.6pt]
                 ([xshift=5mm]path picture bounding box.north west) -- ([xshift=5mm]path picture bounding box.south west);}},
-  fl/.style={font=\sffamily\tiny,text=p2grey,align=center}]
+  fl/.style={font=\sffamily\scriptsize,text=p2grey,align=center}]
 % level 0
 \node[ext] (u0) at (-5.4,0) {User};
 \node[proc=p2indigo,minimum size=17mm] (p0) at (0,0) {0\\OPG analysis\\system};

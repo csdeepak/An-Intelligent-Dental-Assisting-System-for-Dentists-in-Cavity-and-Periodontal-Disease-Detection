@@ -91,11 +91,69 @@ Side deliverables never go on `main`.
   Integrity (GI) and the panel need isolated roles, which were not run, so they are recorded as
   `unverified`.
 
+## Coordinator's corrections (14 Dec 2026)
+
+The project coordinator (Vismaya, by email) asked for eight corrections and the guide's designation in
+a set form. What was done, item by item:
+
+| # | Correction | Done |
+|---|---|---|
+| 0 | Guide's designation as sent: "Professor & Director / Centre for Healthcare Engineering and Learning (cHEAL) and BEST PESU / Department of Computer Science and Engineering / PES University" | Cover, certificate, declaration and acknowledgement. The certificate's columns were widened and its spacing tightened so that it still fits one page |
+| 1 | The guide's department under her designation on the first page | Cover |
+| 2 | Acknowledgement in "we" and "our", justified | Rewritten; justified, no paragraph indent |
+| 3 | Shorter List of Figures entries for Figures 1.1, 1.2 and 2.1 | Short caption forms (`\caption[short]{long}`); Table 1.1 likewise |
+| 4 | Remove Section 3.1 and statements such as "The Phase 2 report cited this entry as reference [10]..." | Section 3.1 ("Approach") replaced by a short unnumbered chapter opening; the seven "(The Phase 2 report ...)" notes and the ten "as in the Phase 2 report" caption tails removed. Old 3.2 is now 3.1 |
+| 5 | No heading at the foot of a page (3.2.1, 3.2.6, 3.2.11) | The examples were the run-in labels "Limitations." and "Strengths."; `\litpart` now needs four lines, sections twelve and subsections eight (`needspace`, `preamble.tex`). Section 9.6 follows a `\clearpage`, so the eight algorithm floats come first |
+| 6 | All text in figures and tables readable when printed | See "Type sizes" below |
+| 7 | Figure 10.6 in two rows, enlarged | Redrawn 2 x 2 at full width (`tools/make_report_figures.py`, R08) |
+| 8 | Page numbers of the TOC, LoF and LoT verified once the layout is final | `tools/check_lists.py`: 240 entries, 0 problems |
+
+**Type sizes.** The rule: no text in a figure prints below 8 pt, except the labels drawn on radiographs
+(7 pt; 6.5 pt for the per-tooth confidences of Figure 7.3(b)) and ordinary superscripts. How:
+
+- **TikZ diagrams:** `\tiny` became `\scriptsize` (8 pt). Their monospace is no longer scaled to 0.9
+  (`\diagmono`). In the layers diagram the stage boxes now sit in two rows.
+- **The paper's figures R01-R08:** `tools/make_report_figures.py` redraws them at the width the report
+  prints them. It runs the paper's own figure functions on the same data, with the same assertions.
+  - Figure 7.2 (R06) is on a landscape page.
+  - Figure 7.3 (R02) runs over two pages, one panel per row.
+  - Figures 10.4 (R04) and 10.6 (R08) are 2 x 2 grids.
+  - R06's references to the paper's "Fig. 4" and "Sec. IV" now read Figure 7.3 and Section 6.4.
+- **The report's own plots P1-P8:** type is one point larger, and P4 is redrawn narrower so that it
+  prints at full size.
+- **Phase 2 and third-party rasters:** these can only be printed larger.
+  - Most were widened.
+  - The two three-chart Phase 2 images (Figures 8.3 and 10.1) are cut into their charts
+    (`tools/split_panels.py`).
+  - The confusion matrices of Figure 10.2 are stacked.
+  - The screenshots of Figure B.1 now cover two pages.
+  - Some small text remains where the source image is low resolution: the periodontal chart of
+    Figure 3.9 and the per-crop titles of Figures 9.2-9.4 (`open_issues.md`).
+
+The check used throughout: `pdftohtml -xml` gives every text's size, and every heading or bold line was
+checked for at least two lines under it on its page. Neither check is kept as a tool. Build:
+**125 pages**, 0 errors, 0 undefined references, 0 overfull boxes.
+
+**Build chain now.** Run the figure scripts only after the data or the drawing code changes.
+
+1. `py -3.13 tools/make_report_figures.py` (from the repository root). Needs the default models and
+   the DENTEX images for R01-R03; about 1 minute on a CPU.
+2. `python -I tools/split_panels.py`
+3. `python -I tools/make_plots.py`
+4. `bash tools/build.sh`
+5. `python -I tools/check_lists.py`
+6. The RCE chain below. `tools/rcs_check.py` now reads the skill's tools from `RCE_TOOLS`, for example
+   `C:/Users/csdee/PESU/research_skill/research_writing_skill/tools`. The temporary copy of 6 Nov is gone.
+
+Last run, 14 Dec: G1 PASSED (0 errors, 71 warnings, as on 6 Nov); G3 PASSED (0 errors, 14 warnings);
+numbers `--strict` 0 untraced; GL PASSED; abstract skim 0 errors. `check_report.py` gives all PASS
+with 1 OPEN, the CEO paragraph.
+
 ## Status (6 Nov 2026)
 
 **Built.** `Phase3_Report_PW26_MHR_06.pdf` has 114 pages: 15 front-matter pages, 11 chapters,
 references and two appendices. The build has 0 errors, 0 undefined references and 0 overfull boxes.
-Nothing is committed: the whole of `report/` is untracked on branch `report/phase3`.
+*(14 Dec: this is out of date. The report was committed on `report/phase3` in `5fdb9e5`.)*
 
 **Validated.** Run the chain in this order:
 

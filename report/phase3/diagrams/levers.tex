@@ -1,6 +1,6 @@
 % Experiment lineage. Traced to transfer.md section 2.6 (levers 1, 2, A, A2, B, C) and models/README.md.
 \begin{tikzpicture}[node distance=5mm and 7mm,
-  lev/.style={box,fill=#1,text width=32mm,minimum height=10mm,font=\sffamily\tiny\bfseries}]
+  lev/.style={box,fill=#1,text width=32mm,minimum height=10mm,font=\sffamily\scriptsize\bfseries}]
 \node[io,text width=32mm] (base) {Phase 2 modules\\[-1pt]{\normalfont crop classifier, Tufts-only detector}};
 \node[lev=p2arrow,right=of base,yshift=13mm] (l1) {Lever 1: multi-corpus detector\\[-1pt]{\normalfont Tufts guard failed}};
 \node[lev=p2orange,right=of l1] (la) {Lever A: 3- and 4-corpus detector\\[-1pt]{\normalfont arm 3C made default, 11 Oct}};

@@ -5,12 +5,12 @@
   lay/.style={rectangle,rounded corners=3pt,draw=#1,line width=0.8pt,fill=#1!6,minimum width=128mm,
               minimum height=14mm,inner sep=3pt},
   lname/.style={font=\sffamily\scriptsize\bfseries,text=#1,anchor=west},
-  comp/.style={box,fill=#1,text width=27mm,minimum height=8mm,font=\sffamily\tiny\bfseries}]
+  comp/.style={box,fill=#1,text width=27mm,minimum height=8mm,font=\sffamily\scriptsize\bfseries}]
 % layers
 \node[lay=p2grey]   (L1) at (0,0)     {};
 \node[lay=p2indigo] (L2) at (0,-1.75) {};
-\node[lay=p2teal,minimum height=17mm] (L3) at (0,-3.85) {};
-\node[lay=p2green]  (L4) at (0,-5.75) {};
+\node[lay=p2teal,minimum height=25mm] (L3) at (0,-4.15) {};
+\node[lay=p2green]  (L4) at (0,-6.45) {};
 \node[lname=p2grey]   at ($(L1.north west)+(1mm,-2mm)$) {Presentation};
 \node[lname=p2indigo] at ($(L2.north west)+(1mm,-2mm)$) {Orchestration};
 \node[lname=p2teal]   at ($(L3.north west)+(1mm,-2mm)$) {Stages};
@@ -23,21 +23,21 @@
 \node[comp=p2indigo] at (-1.45,-1.9) {\texttt{check\_input}\\input warnings};
 \node[comp=p2indigo] at (1.5,-1.9)  {\texttt{run\_pipeline}\\Stages 1--6};
 \node[comp=p2indigo] at (4.45,-1.9) {\texttt{runtime\_info}\\provenance};
-% stages (two rows)
-\node[comp=p2teal,text width=19mm] at (-5.05,-4.0) {1 Detect\\YOLOv11l};
-\node[comp=p2teal,text width=19mm] at (-2.95,-4.0) {2 Number\\ResNet18 + Hungarian};
-\node[comp=p2teal,text width=19mm] at (-0.85,-4.0) {3a Caries\\lesion detector};
-\node[comp=p2teal,text width=19mm] at (1.25,-4.0) {3b Severity\\ResNet18};
-\node[comp=p2maroon,text width=19mm] at (3.35,-4.0) {4a Abnormality\\ResNet18};
-\node[comp=p2orange,text width=19mm] at (5.45,-4.0) {5--6 Fuse +\\report, overlay};
+% stages (two rows of three: at 8 pt, six in one row would touch)
+\node[comp=p2teal,text width=32mm] at (-3.9,-3.75) {1 Detect\\YOLOv11l};
+\node[comp=p2teal,text width=32mm] at (0,-3.75) {2 Number\\ResNet18 + Hungarian};
+\node[comp=p2teal,text width=32mm] at (3.9,-3.75) {3a Caries\\lesion detector};
+\node[comp=p2teal,text width=32mm] at (-3.9,-4.75) {3b Severity\\ResNet18};
+\node[comp=p2maroon,text width=32mm] at (0,-4.75) {4a Abnormality\\ResNet18};
+\node[comp=p2orange,text width=32mm] at (3.9,-4.75) {5--6 Fuse +\\report, overlay};
 % models
-\node[comp=p2green,text width=36mm] at (-3.6,-5.9) {Checkpoints \texttt{models/<NN>\_*}\\SHA-256 pinned};
-\node[comp=p2green,text width=36mm] at (0.6,-5.9)  {JSON report\\\texttt{opg-report/1.6}};
-\node[comp=p2green,text width=30mm] at (4.6,-5.9)  {Overlay image};
+\node[comp=p2green,text width=36mm] at (-3.6,-6.6) {Checkpoints \texttt{models/<NN>\_*}\\SHA-256 pinned};
+\node[comp=p2green,text width=36mm] at (0.6,-6.6)  {JSON report\\\texttt{opg-report/1.6}};
+\node[comp=p2green,text width=30mm] at (4.6,-6.6)  {Overlay image};
 % evaluation layer at the side
 \node[rectangle,rounded corners=3pt,draw=p2orange,line width=0.8pt,fill=p2orange!8,text width=24mm,
-      minimum height=73mm,font=\sffamily\tiny,align=center] (ev) at (8.25,-2.9)
-      {\textbf{\scriptsize Evaluation}\\[2mm]\texttt{scripts/eval/}\\40 scripts\\[2mm]\texttt{verify\_paper\_numbers}\\215 numbers\\[2mm]\texttt{tests/}\\23 modules};
+      minimum height=80mm,font=\sffamily\scriptsize,align=center] (ev) at (8.25,-3.25)
+      {\textbf{\scriptsize Evaluation}\\[2mm]\texttt{scripts/eval/}\\40 scripts\\[2mm]\texttt{verify\_paper\_}\\\texttt{numbers}\\215 numbers\\[2mm]\texttt{tests/}\\23 modules};
 \draw[arr] (L1.south) -- (L2.north);
 \draw[arr] (L2.south) -- (L3.north);
 \draw[darr] (L3.south) -- (L4.north);

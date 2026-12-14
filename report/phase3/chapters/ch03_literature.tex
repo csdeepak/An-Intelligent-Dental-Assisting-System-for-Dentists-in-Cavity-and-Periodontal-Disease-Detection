@@ -1,16 +1,10 @@
 \chapter{Literature Review}
 \label{ch:lit}
 
-\section{Approach}
-
-This chapter keeps the fifteen studies reviewed in the Phase 2 report and adds the work that Phase 3
-depends on: external validation, shortcut learning and input-blind baselines, calibration and
-abstention, and vision-language models. Every citation resolves to an entry of the project
-bibliography that was checked against Crossref, OpenAlex, Semantic Scholar and arXiv in November
-2026. Every number attributed to a study below was checked against that study's published abstract;
-where a Phase 2 statement could not be confirmed it was removed or rewritten, and the correction is
-noted. Two Phase 2 entries had been attached to the wrong reference (Sections~\ref{lit:albano}
-and~\ref{lit:iacob}); both now cite the paper they describe.
+This chapter reviews fifteen studies of artificial intelligence on dental images and adds the work
+that Phase 3 depends on: external validation, shortcut learning and input-blind baselines, calibration
+and abstention, and vision-language models. Every number attributed to a study below was checked
+against that study's published abstract.
 
 \section{Reviewed Studies}
 
@@ -26,10 +20,9 @@ module (CBAM) (Figure~\ref{fig:lit-ayhan}).
 
 \begin{figure}[!htbp]
 \centering
-\optionalgraphics[width=0.62\textwidth]{figures/phase2/p2_2_01_yolov7_cbam.jpg}
+\optionalgraphics[width=0.85\textwidth]{figures/phase2/p2_2_01_yolov7_cbam.jpg}
 \caption[YOLOv7 + CBAM architecture for caries detection]{YOLOv7 + CBAM architecture for caries
-detection under prostheses (figure reproduced from~\cite{ayhan2025detection}, as in the Phase 2
-report).}
+detection under prostheses (figure reproduced from~\cite{ayhan2025detection}).}
 \label{fig:lit-ayhan}
 \end{figure}
 
@@ -56,9 +49,9 @@ smartphone intraoral images; YOLOv8 and ResNet-50 are built into a mobile applic
 
 \begin{figure}[!htbp]
 \centering
-\optionalgraphics[width=0.52\textwidth]{figures/phase2/p2_2_02_intraoral_pipeline.jpg}
+\optionalgraphics[width=0.85\textwidth]{figures/phase2/p2_2_02_intraoral_pipeline.jpg}
 \caption[Mobile application workflow for intraoral caries screening]{Mobile application workflow for
-intraoral caries screening (figure reproduced from~\cite{khuwaja2024ai}, as in the Phase 2 report).}
+intraoral caries screening (figure reproduced from~\cite{khuwaja2024ai}).}
 \label{fig:lit-khuwaja}
 \end{figure}
 
@@ -72,8 +65,7 @@ intraoral caries screening (figure reproduced from~\cite{khuwaja2024ai}, as in t
 \begin{itemize}
 \item Photographs show only visible tooth surfaces, with no radiographic depth.
 \item The abstract reports no quantitative metric, so the result cannot be compared with
-  radiograph-based systems. \emph{(The Phase 2 report quoted a dataset size and mAP that the abstract
-  does not contain; both are omitted here.)}
+  radiograph-based systems.
 \end{itemize}
 
 \subsection{Advanced AI-Assisted Panoramic Radiograph Analysis for Periodontal Prognostication~\cite{jundaeng2025advanced}}
@@ -87,10 +79,9 @@ bone loss is quantified and a prognosis is assigned to each tooth (Figure~\ref{f
 
 \begin{figure}[!htbp]
 \centering
-\optionalgraphics[width=0.42\textwidth]{figures/phase2/p2_2_03_periodontal_dual_yolo.jpg}
+\optionalgraphics[width=0.62\textwidth]{figures/phase2/p2_2_03_periodontal_dual_yolo.jpg}
 \caption[YOLO-based pipeline for periodontal bone-loss assessment]{YOLO-based pipeline for
-periodontal bone-loss assessment and prognosis (figure reproduced from~\cite{jundaeng2025advanced},
-as in the Phase 2 report).}
+periodontal bone-loss assessment and prognosis (figure reproduced from~\cite{jundaeng2025advanced}).}
 \label{fig:lit-jundaeng}
 \end{figure}
 
@@ -103,8 +94,7 @@ as in the Phase 2 report).}
 \litpart{Limitations.}
 \begin{itemize}
 \item All radiographs came from the same device, so variation in acquisition is not tested.
-\item No caries analysis. \emph{(The Phase 2 report quoted an mAP of 0.995 that the abstract does not
-  contain; it is omitted here.)}
+\item No caries analysis.
 \end{itemize}
 
 \subsection{Detection of Cavities from Dental Panoramic X-ray Images Using Nested U-Net Models~\cite{alharbi2023detection}}
@@ -117,9 +107,9 @@ nested variants aggregate multi-scale features to sharpen the cavity boundary
 
 \begin{figure}[!htbp]
 \centering
-\optionalgraphics[width=0.66\textwidth]{figures/phase2/p2_2_04_nested_unet.jpg}
+\optionalgraphics[width=\textwidth]{figures/phase2/p2_2_04_nested_unet.jpg}
 \caption[Nested U-Net architecture for cavity segmentation]{Nested U-Net architecture for cavity
-segmentation (figure reproduced from~\cite{alharbi2023detection}, as in the Phase 2 report).}
+segmentation (figure reproduced from~\cite{alharbi2023detection}).}
 \label{fig:lit-alharbi}
 \end{figure}
 
@@ -143,9 +133,9 @@ EfficientNet-B0 classifier labels each cropped tooth (Figure~\ref{fig:lit-chen23
 
 \begin{figure}[!htbp]
 \centering
-\optionalgraphics[width=0.72\textwidth]{figures/phase2/p2_2_05_two_stage_pipeline.jpg}
+\optionalgraphics[width=\textwidth]{figures/phase2/p2_2_05_two_stage_pipeline.jpg}
 \caption[Two-stage detection and classification pipeline]{Two-stage pipeline combining tooth
-detection and classification (figure reproduced from~\cite{chen2023deep}, as in the Phase 2 report).}
+detection and classification (figure reproduced from~\cite{chen2023deep}).}
 \label{fig:lit-chen23}
 \end{figure}
 
@@ -172,7 +162,7 @@ on panoramic X-rays (Figure~\ref{fig:lit-nassiri}).
 \centering
 \optionalgraphics[width=0.66\textwidth]{figures/phase2/p2_2_06_yolo_panoramic.jpg}
 \caption[YOLO-based framework for panoramic dental X-ray analysis]{YOLO-based framework for panoramic
-dental X-ray analysis (figure reproduced from~\cite{nassiri2025yolo}, as in the Phase 2 report).}
+dental X-ray analysis (figure reproduced from~\cite{nassiri2025yolo}).}
 \label{fig:lit-nassiri}
 \end{figure}
 
@@ -184,8 +174,7 @@ dental X-ray analysis (figure reproduced from~\cite{nassiri2025yolo}, as in the 
 \litpart{Limitations.}
 \begin{itemize}
 \item No abstract of this article is indexed by Crossref, OpenAlex or Semantic Scholar, so its
-  reported figures could not be checked for this report. \emph{(The Phase 2 report quoted a
-  comparison of YOLO versions on DENTEX with an mAP50 near 0.978; it is not relied on here.)}
+  reported figures could not be checked for this report.
 \end{itemize}
 
 \subsection{Deep Learning for Automatic Tooth Caries Segmentation in Paediatric Radiographs~\cite{asci2024deep}}
@@ -200,7 +189,7 @@ regions; results are reported for each dentition group and in total (Figure~\ref
 \centering
 \optionalgraphics[width=0.52\textwidth]{figures/phase2/p2_2_07_unet_pediatric.jpg}
 \caption[U-Net segmentation for paediatric caries detection]{U-Net segmentation for paediatric caries
-detection (figure reproduced from~\cite{asci2024deep}, as in the Phase 2 report).}
+detection (figure reproduced from~\cite{asci2024deep}).}
 \label{fig:lit-asci}
 \end{figure}
 
@@ -232,8 +221,7 @@ features in a detector.
 \litpart{Limitations.}
 \begin{itemize}
 \item Lesion boxes without tooth identity, so it cannot by itself produce a tooth-indexed report.
-\item No severity grade. \emph{(The Phase 2 report showed the Asci et al.\ figure for this entry by
-  mistake; it is not repeated.)}
+\item No severity grade.
 \end{itemize}
 
 \subsection{AI-Dentify: Deep Learning for Proximal Caries Detection on Bitewing X-rays~\cite{perez2024ai}}
@@ -246,9 +234,9 @@ HUNT4 Oral Health Study and compared with dental clinicians (Figure~\ref{fig:lit
 
 \begin{figure}[!htbp]
 \centering
-\optionalgraphics[width=0.6\textwidth]{figures/phase2/p2_2_09_ai_dentify.jpg}
+\optionalgraphics[width=0.85\textwidth]{figures/phase2/p2_2_09_ai_dentify.jpg}
 \caption[Detection of proximal caries in bitewing X-rays]{Detection of proximal caries in bitewing
-X-rays (figure reproduced from~\cite{perez2024ai}, as in the Phase 2 report).}
+X-rays (figure reproduced from~\cite{perez2024ai}).}
 \label{fig:lit-aidentify}
 \end{figure}
 
@@ -276,8 +264,7 @@ panoramic), assessed with QUADAS-2.
 \end{itemize}
 \litpart{Limitations.}
 \begin{itemize}
-\item A review: no new experiment and no unified framework. \emph{(The Phase 2 report cited this entry
-  as reference~[10], a different paper; it now cites the review itself.)}
+\item A review: no new experiment and no unified framework.
 \end{itemize}
 
 \subsection{DenseNet201-Powered Dental Radiograph Classification~\cite{kaushik2025densenet201}}
@@ -311,9 +298,7 @@ accuracy studies published between 2019 and 2024, with risk of bias assessed by 
 \litpart{Limitations.}
 \begin{itemize}
 \item The included studies use heterogeneous accuracy indices and imaging protocols, which limits
-  comparison and reproducibility. \emph{(The Phase 2 report attached this entry to
-  reference~[4]~\cite{muresanu2024automating}, a different study, and quoted an image count the
-  review's abstract does not contain.)}
+  comparison and reproducibility.
 \end{itemize}
 
 \subsection{The 2018 Classification of Periodontitis: Challenges from a Clinical Perspective~\cite{chmielewski20252018}}
@@ -327,10 +312,9 @@ intra-examiner agreement when the classification is used, with and without imple
 
 \begin{figure}[!htbp]
 \centering
-\optionalgraphics[width=0.62\textwidth]{figures/phase2/p2_2_10_aap_efp_2018.jpg}
+\optionalgraphics[width=\textwidth]{figures/phase2/p2_2_10_aap_efp_2018.jpg}
 \caption[Clinical inputs to the 2018 AAP/EFP classification]{Clinical inputs to the 2018 AAP/EFP
-classification of periodontitis (figure reproduced from~\cite{chmielewski20252018}, as in the Phase 2
-report).}
+classification of periodontitis (figure reproduced from~\cite{chmielewski20252018}).}
 \label{fig:lit-aapefp}
 \end{figure}
 
@@ -356,8 +340,6 @@ impacted teeth) and restorations (fillings, implants) more reliably than with on
 \litpart{Limitations.}
 \begin{itemize}
 \item Higher computational cost than a single model; no lesion localisation or severity grade.
-  \emph{(The Phase 2 report listed specific backbones, a crop count and a 92.93\% figure that the
-  abstract does not contain; they are omitted here.)}
 \end{itemize}
 
 \subsection[AI-Driven Approaches for Enhancing Early Detection of Dental Caries]{AI-Driven Approaches for Enhancing Early Detection of\\ Dental Caries~\cite{sastika2025ai}}
@@ -369,9 +351,9 @@ ensemble CNNs (Figure~\ref{fig:lit-sastika}).
 
 \begin{figure}[!htbp]
 \centering
-\optionalgraphics[width=0.72\textwidth]{figures/phase2/p2_2_11_ai_caries_overview.jpg}
+\optionalgraphics[width=\textwidth]{figures/phase2/p2_2_11_ai_caries_overview.jpg}
 \caption[Overview of AI-driven approaches for early caries detection]{Overview of AI-driven approaches
-for early caries detection (figure reproduced from~\cite{sastika2025ai}, as in the Phase 2 report).}
+for early caries detection (figure reproduced from~\cite{sastika2025ai}).}
 \label{fig:lit-sastika}
 \end{figure}
 
@@ -508,7 +490,7 @@ them. Three further gaps shape Phase 3.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.8\textwidth]{figures/phase2/p2_3_02_taxonomy.jpg}
+\includegraphics[width=\textwidth]{figures/phase2/p2_3_02_taxonomy.jpg}
 \caption[System-level taxonomy of dental AI approaches]{System-level taxonomy of dental AI approaches
 for panoramic radiographs, adapted from the project's companion survey (Phase 2 report, Figure 3.2).}
 \label{fig:taxonomy}
