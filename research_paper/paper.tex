@@ -15,6 +15,10 @@
 \begin{document}
 \bstctlcite{IEEEexample:BSTcontrol}
 \title{Reading the Radiograph or the Prior? A Tooth-Level Panoramic Analysis System Evaluated Against Image-Blind Baselines and External Cohorts}
+% \linebreakand starts a new centred author row (3 + 2), as in the IEEE conference template.
+\makeatletter
+\newcommand{\linebreakand}{\end{@IEEEauthorhalign}\hfill\mbox{}\par\mbox{}\hfill\begin{@IEEEauthorhalign}}
+\makeatother
 \author{\IEEEauthorblockN{1\textsuperscript{st} C S Deepak}
 \IEEEauthorblockA{\textit{PES University}\\
 Bangalore, India\\
@@ -29,7 +33,7 @@ gunadeep19082005@gmail.com}
 \IEEEauthorblockA{\textit{PES University}\\
 Bangalore, India\\
 archana.meka1145@gmail.com}
-\and
+\linebreakand
 \IEEEauthorblockN{4\textsuperscript{th} Sai Srujan}
 \IEEEauthorblockA{\textit{PES University}\\
 Bangalore, India\\
@@ -441,10 +445,6 @@ A tooth-level caries score mixes what a system sees with where caries usually is
 \section*{Ethics Statement}
 
 This study used only public, de-identified radiograph datasets released for research and collected no new patient data. [ASK AUTHOR: confirm whether the institution requires an exemption statement.]
-
-\section*{Acknowledgment}
-
-[ASK AUTHOR: confirm wording] Drafted with the Research Communication Engine and Claude Opus 5.5 from the project's saved artifacts; the authors are responsible for its content.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

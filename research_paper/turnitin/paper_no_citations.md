@@ -1,6 +1,6 @@
 # Reading the Radiograph or the Prior? A Tooth-Level Panoramic Analysis System Evaluated Against Image-Blind Baselines and External Cohorts
 
-[ASK AUTHOR: author names, affiliations and e-mail addresses]
+<!-- authors: paper/authors.tex -->
 
 ## Abstract
 
@@ -301,8 +301,3 @@ A tooth-level caries score mixes what a system sees with where caries usually is
 ## Ethics Statement
 
 This study used only public, de-identified radiograph datasets released for research and collected no new patient data. [ASK AUTHOR: confirm whether the institution requires an exemption statement.]
-
-## Acknowledgment
-
-[ASK AUTHOR: confirm wording] Drafted with the Research Communication Engine and Claude Opus 5.5 from the project's saved artifacts; the authors are responsible for its content.
-
