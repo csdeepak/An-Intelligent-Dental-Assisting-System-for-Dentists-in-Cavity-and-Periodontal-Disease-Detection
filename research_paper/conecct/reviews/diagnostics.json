@@ -1,0 +1,884 @@
+{
+ "packet_id": "pkt-aa8097f2",
+ "binding_personas": [
+  "A",
+  "B",
+  "C",
+  "E"
+ ],
+ "findings": [
+  {
+   "dimension": "problem",
+   "score": 5,
+   "persona": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "location": {
+    "section": "Abstract",
+    "paragraph": 1,
+    "quote": "a system that reports decay tooth by tooth can score well by knowing where decay usually is"
+   },
+   "observed": "Strength: the problem is concrete and arrives in the first sentence, in words an engineer without dental knowledge can follow.",
+   "reader_struggle": "It works because the shortcut is described as a behaviour (knowing where decay usually is) before any dental or statistical term is needed.",
+   "likely_consequence": "The reader holds the right question from the first line to the end.",
+   "revision_principle": "Keep the plain description of the shortcut ahead of all terminology."
+  },
+  {
+   "dimension": "motivation",
+   "score": 3,
+   "persona": [
+    "B",
+    "C",
+    "D"
+   ],
+   "location": {
+    "section": "I",
+    "paragraph": 1,
+    "quote": "A system that charts findings in advance could help, but only if its findings come from the image."
+   },
+   "observed": "The reason to care is asserted and stops there. What goes wrong for a dentist or a patient when a system follows the prior (unusual lesions missed, molars over-flagged) is never said.",
+   "reader_struggle": "A non-dental reader has to supply the harm. The shortcut could look like a benchmarking nicety, since a correct guess is still correct.",
+   "likely_consequence": "The reader accepts the question as methodological but cannot say who is hurt if the answer is bad.",
+   "revision_principle": "State one specific consequence of the problem at the point where the problem is introduced."
+  },
+  {
+   "dimension": "motivation",
+   "score": 3,
+   "persona": [
+    "A",
+    "B"
+   ],
+   "location": {
+    "section": "I",
+    "paragraph": 3,
+    "quote": "a sensitivity of 0.9800 for tooth numbering"
+   },
+   "observed": "The list of high dental figures includes a tooth-numbering result, which a caries prior cannot inflate.",
+   "reader_struggle": "I reread this to see how numbering bears on the shortcut. It does not, and the paper does not connect the figure to its own 63.5% and 44.5% end-to-end numbering either.",
+   "likely_consequence": "The sentence reads as a suggestion that published figures are prior-driven, without evidence.",
+   "revision_principle": "Use only examples that bear on the stated problem, and say what each shows."
+  },
+  {
+   "dimension": "research_question",
+   "score": 4,
+   "persona": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "I",
+    "paragraph": 2,
+    "quote": "does it help to make the model locate the lesion?"
+   },
+   "observed": "Three questions are numbered, early, and answered by number in the Discussion. RQ2 asks for the effect of a design choice that the experiment does not isolate.",
+   "reader_struggle": "The reader expects a controlled comparison for RQ2 and learns in IV-C that task and training data changed together.",
+   "likely_consequence": "RQ1 and RQ3 are easy to follow to an answer. RQ2 ends with an answer to a different question (does this detector beat the constant).",
+   "revision_principle": "Phrase a research question so that the experiment performed can answer it."
+  },
+  {
+   "dimension": "contribution",
+   "score": 3,
+   "persona": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "I",
+    "paragraph": 4,
+    "quote": "The best image-blind constant for tooth-level caries scoring, in closed form"
+   },
+   "observed": "Each contribution points to a section, which helps. All four are given equal rank, and the first is described more strongly than III-B supports: the rule is stated in terms of the optimum it defines, so the set must still be searched for.",
+   "reader_struggle": "I could not tell whether the paper's main offer is the baseline, the negative finding on the classifier, the detector, or the bone-loss test.",
+   "likely_consequence": "Different readers will name different primary contributions.",
+   "revision_principle": "Rank contributions, lead with the one the rest serve, and describe a derivation by what it gives the user."
+  },
+  {
+   "dimension": "method",
+   "score": 3,
+   "persona": [
+    "A",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "III-A",
+    "paragraph": 1,
+    "quote": "No threshold was tuned on an evaluation cohort."
+   },
+   "observed": "The operating thresholds of the crop classifier and the lesion detector are not given, nor the data on which they were set. Training settings are given for the bone-loss model but not for these two.",
+   "reader_struggle": "Flags per image decide lesion agreement, so the threshold decides much of Table 3. The reader is told only where it was not tuned, and CariesXrays is the detector's validation split.",
+   "likely_consequence": "The central comparison cannot be repeated or judged for fairness from the paper.",
+   "revision_principle": "Report the operating point and its origin for every system whose flag count enters a comparison."
+  },
+  {
+   "dimension": "method",
+   "score": 3,
+   "persona": [
+    "B",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "III-C",
+    "paragraph": 1,
+    "quote": "The constant flags whichever of the eight molars our tooth detector finds."
+   },
+   "observed": "The baseline changes meaning between measures. In F1 it is a fixed list. In lesion agreement it is the molars that the pipeline detects and numbers in the image.",
+   "reader_struggle": "I read this passage twice, because the abstract had defined the constant as one list given for every radiograph.",
+   "likely_consequence": "Readers will think Table 3's comparator uses no image at all.",
+   "revision_principle": "Define each variant of a baseline once, with what it knows, and give each its own name."
+  },
+  {
+   "dimension": "method",
+   "score": 3,
+   "persona": [
+    "A",
+    "E"
+   ],
+   "location": {
+    "section": "III-D",
+    "paragraph": 1,
+    "quote": "5,000 for the AUC and the repairs in Section IV-B, 1,000 for the gain in Section IV-A"
+   },
+   "observed": "Strength and friction: resampling radiographs is well justified, but the parenthesis refers to analyses the reader has not met.",
+   "reader_struggle": "The words 'repairs' and 'gain' have no referent yet.",
+   "likely_consequence": "The reader skips the detail or searches forward.",
+   "revision_principle": "State the general rule in the methods and put exceptions where the analysis appears."
+  },
+  {
+   "dimension": "experiment",
+   "score": 3,
+   "persona": [
+    "A",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "IV-B",
+    "paragraph": 2,
+    "quote": "although it flags 29% more teeth"
+   },
+   "observed": "On the external sites there is no equal-volume constant and no measure of false alarms. Both exist only for DENTEX, the development cohort.",
+   "reader_struggle": "The measure rewards flagging more, so the reader needs a volume-matched comparison exactly where the paper draws its conclusions.",
+   "likely_consequence": "The reader cannot tell how far behind or ahead either system is at equal flag counts on external data.",
+   "revision_principle": "Run or report the control for the known weakness of a metric on the cohorts that carry the conclusion."
+  },
+  {
+   "dimension": "experiment",
+   "score": 3,
+   "persona": [
+    "A",
+    "E"
+   ],
+   "location": {
+    "section": "Table 1",
+    "quote": "tooth recall 89.3% Tufts test, 66.6% UFBA-425 (95.6% widened)"
+   },
+   "observed": "Tooth detection and numbering are reported for Tufts, UFBA-425 and DENTEX, but nothing is said about either on Ningxia or CariesXrays, where the constant depends on them.",
+   "reader_struggle": "The reader is told that a numbering error can cost only the constant and then cannot find how large that error is.",
+   "likely_consequence": "The size of a bias in favour of both systems stays unknown.",
+   "revision_principle": "Measure a known source of bias on the data where the claim is made, or say that it cannot be measured there."
+  },
+  {
+   "dimension": "result",
+   "score": 4,
+   "persona": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "IV-B",
+    "paragraph": 2,
+    "quote": "which is not separable from zero"
+   },
+   "observed": "Strength: direction, size, comparator and interval are given for every main comparison, and an inconclusive difference is called inconclusive and not equal.",
+   "reader_struggle": "Works because one word, separable, is defined once and used the same way. Friction comes from the number of secondary results around the main ones.",
+   "likely_consequence": "The main findings are recalled correctly.",
+   "revision_principle": "Keep size, comparator and interval together, and give main results more room than secondary ones."
+  },
+  {
+   "dimension": "result",
+   "score": 4,
+   "persona": [
+    "A",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "IV-D",
+    "paragraph": 3,
+    "quote": "the estimate's error was no lower (MAE 0.084 against 0.067)"
+   },
+   "observed": "The error in the 15-33% band is about a quarter higher than that of age and sex, and the wording does not say higher.",
+   "reader_struggle": "The reader must compare the two numbers to see that the model was worse here.",
+   "likely_consequence": "A reader who skims the prose believes the two were about equal.",
+   "revision_principle": "Name the direction of an unfavourable difference as plainly as a favourable one."
+  },
+  {
+   "dimension": "interpretation",
+   "score": 3,
+   "persona": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "V",
+    "paragraph": 2,
+    "quote": "yes on these sites, for a reason still open"
+   },
+   "observed": "The answer opens with yes to whether locating the lesion helps, then explains that the cause is unknown. The evidence supports only that this detector led the constant.",
+   "reader_struggle": "The yes and the conjecture pull apart, and the reader has to decide which is the answer.",
+   "likely_consequence": "Many will remember that asking a model to locate the lesion helps.",
+   "revision_principle": "Make the first word of an answer match the weakest link in its evidence."
+  },
+  {
+   "dimension": "interpretation",
+   "score": 3,
+   "persona": [
+    "A",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "IV-C",
+    "paragraph": 2,
+    "quote": "reached an agreement of 0.694 there but only 0.086 on DENTEX and 0.240 on Ningxia"
+   },
+   "observed": "The most informative result for RQ2 is not read for the reader. III-C says the constant scored 0.399 on Ningxia with the previous tooth detector, so a detector with the same box-placing task fell well below the constant.",
+   "reader_struggle": "I had to join two sections to see this. The paper says only that the training mixture matters.",
+   "likely_consequence": "The reader misses that placing a box was not enough on its own.",
+   "revision_principle": "Place an ablation beside the baseline it should be judged against, and say what it implies for the question."
+  },
+  {
+   "dimension": "limitation",
+   "score": 4,
+   "persona": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "VI",
+    "paragraph": 1,
+    "quote": "The external lead is the weakest point."
+   },
+   "observed": "Strength: limitations are tied to named results and the most serious is named first. Friction: several that bear on headline claims appear only here (single runs, image format, commits as pre-registration).",
+   "reader_struggle": "A reader who stops at the Discussion has not met them.",
+   "likely_consequence": "Careful readers trust the authors; quick readers take away slightly stronger claims.",
+   "revision_principle": "Put a limitation where the claim it bounds is made, and use the section to collect them."
+  },
+  {
+   "dimension": "narrative_coherence",
+   "score": 3,
+   "persona": [
+    "A",
+    "B",
+    "C"
+   ],
+   "location": {
+    "section": "IV-E",
+    "paragraph": 1,
+    "quote": "Stage 3b was retrained and scored once under a pre-registration."
+   },
+   "observed": "The caries grade, the Stage 4 abnormality flags and the two language models answer none of the three questions and are not used in the Discussion.",
+   "reader_struggle": "The thread is image against prior. These parts read as a report on every stage of the pipeline.",
+   "likely_consequence": "The reader is unsure whether the paper is about a baseline or about a system.",
+   "revision_principle": "Keep a result in the body only if it moves a research question forward; reduce the rest to a table row."
+  },
+  {
+   "dimension": "narrative_coherence",
+   "score": 3,
+   "persona": [
+    "B",
+    "C"
+   ],
+   "location": {
+    "section": "IV-A",
+    "paragraph": 1,
+    "quote": "Numbering thus caps any score that names teeth."
+   },
+   "observed": "The first results section answers no numbered question, and its closing sentence says the numbers do not affect the main measure for the two systems.",
+   "reader_struggle": "The reader works through sixteen numbers before learning that they matter mainly for the baseline.",
+   "likely_consequence": "The results start slowly and RQ1 is delayed.",
+   "revision_principle": "Open the results with the question the paper asked, and introduce supporting measurements when they are needed."
+  },
+  {
+   "dimension": "terminology",
+   "score": 3,
+   "persona": [
+    "B",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "Table 3",
+    "quote": "the constant (Const.) and the lesion detector (Det.)"
+   },
+   "observed": "'Det.' means lesion detector in Table 3, while 'det.' means detected molars in Table 2. The text also has a tooth detector, often called only 'the detector'.",
+   "reader_struggle": "I misread 'Constant, det.' on the first pass, and 'That detector became the default' in II needed a second reading.",
+   "likely_consequence": "Readers may attribute a result to the wrong model or baseline.",
+   "revision_principle": "Give every model and baseline one short name that no other object shares, and use it everywhere."
+  },
+  {
+   "dimension": "terminology",
+   "score": 3,
+   "persona": [
+    "B",
+    "C"
+   ],
+   "location": {
+    "section": "II",
+    "paragraph": 2,
+    "quote": "it failed a guard on the Tufts data (box mAP@0.5 of 0.587, against 0.723 for a Tufts-only control)"
+   },
+   "observed": "Guard, adoption rule, registered rule, default and multi-corpus detector are used without definition. Tufts is named here before it is introduced in the next paragraph.",
+   "reader_struggle": "The reader does not know what a guard is, what was adopted, or what Tufts holds.",
+   "likely_consequence": "An important disclosure about model selection is not understood by the people who need it.",
+   "revision_principle": "Explain a process in ordinary words and leave internal project vocabulary out."
+  },
+  {
+   "dimension": "terminology",
+   "score": 3,
+   "persona": [
+    "B",
+    "C",
+    "D"
+   ],
+   "location": {
+    "section": "IV-D",
+    "paragraph": 2,
+    "quote": "The result is eligible under the registered rule (Table 4)."
+   },
+   "observed": "Eligible is defined in III-E as a rule but never as a consequence: eligible for what is not said. 'Widened', 'position prior' and 'image-blind row' are likewise used without an explanation where they first appear.",
+   "reader_struggle": "The ordinary sense of the word points to patients or studies, so the sentence stops the reader.",
+   "likely_consequence": "The success criterion is met, but the reader does not notice that this is what the sentence says.",
+   "revision_principle": "Name a criterion by what passing it means."
+  },
+  {
+   "dimension": "logical_flow",
+   "score": 3,
+   "persona": [
+    "B",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "II",
+    "paragraph": 2,
+    "quote": "That detector became the default against its own registered rule"
+   },
+   "observed": "Model selection is explained in the Data section before the pipeline, its two detectors or the baseline have been described.",
+   "reader_struggle": "I could not follow this paragraph until after reading III-A.",
+   "likely_consequence": "The reader skips the passage that qualifies the headline result.",
+   "revision_principle": "Introduce the objects before describing how they were chosen."
+  },
+  {
+   "dimension": "logical_flow",
+   "score": 3,
+   "persona": [
+    "B",
+    "C"
+   ],
+   "location": {
+    "section": "IV-D",
+    "paragraph": 1,
+    "quote": "The pipeline's own Stage 4 cannot answer RQ3."
+   },
+   "observed": "The section on RQ3 spends its longest paragraph on a stage that cannot answer the question, and the answer comes only after it and Table 4.",
+   "reader_struggle": "The reader expects bone loss and meets twenty-five numbers about abnormality flags.",
+   "likely_consequence": "Stage 4 results may be taken as bone-loss results.",
+   "revision_principle": "Answer the question first and put what could not answer it afterwards, briefly."
+  },
+  {
+   "dimension": "evidence_traceability",
+   "score": 3,
+   "persona": [
+    "A",
+    "E"
+   ],
+   "location": {
+    "section": "IV-B",
+    "paragraph": 3,
+    "quote": "Per-type thresholds and more positives had not helped."
+   },
+   "observed": "Several statements have no visible basis: this one, the training caries rates that scores are said to track, the results of two of the three repairs, and which models were run only once.",
+   "reader_struggle": "A verifying reader looks for a number, table or citation and finds none.",
+   "likely_consequence": "Those statements have to be taken on trust, next to others that are fully evidenced. Higher with a pointer for each, or their removal.",
+   "revision_principle": "Give every empirical statement a number, a table or a citation, or leave it out."
+  },
+  {
+   "dimension": "evidence_traceability",
+   "score": 3,
+   "persona": [
+    "A",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "I",
+    "paragraph": 2,
+    "quote": "Caries sits mostly on the first and second molars"
+   },
+   "observed": "The premise of the paper carries no citation and no pointer, although the paper holds evidence for it (the constant's recall of 0.600 on DENTEX). At two Ningxia sites the detected eight molars hold only about half of the lesions (0.494 and 0.500).",
+   "reader_struggle": "The reader cannot tell whether this is dental knowledge or a finding of these datasets.",
+   "likely_consequence": "The foundation looks weaker than it is, and 'mostly' looks too strong for two sites.",
+   "revision_principle": "Support the premise where it is first used, with its range across the cohorts."
+  },
+  {
+   "dimension": "evidence_traceability",
+   "score": 3,
+   "persona": [
+    "A",
+    "E"
+   ],
+   "location": {
+    "section": "I",
+    "paragraph": 3,
+    "quote": "we noticed no baseline that withholds the image, though the review did not record baselines as a field"
+   },
+   "observed": "The gap rests on an unpublished review that did not record the item. The count of 117 papers also repeats the 117 studies of the meta-analysis two paragraphs earlier.",
+   "reader_struggle": "I went back to check whether the two 117s were the same set.",
+   "likely_consequence": "Experts will treat the gap as unproven.",
+   "revision_principle": "State a gap at the strength of the search behind it, and make the search checkable."
+  },
+  {
+   "dimension": "figure_table",
+   "score": 3,
+   "persona": [
+    "B",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "Figure 1",
+    "quote": "Lesion agreement minus the constant's, paired 95% intervals."
+   },
+   "observed": "The plot itself is clear: both systems by colour and shape with a zero line. The caption does not state the takeaway or which side favours the system, the random-effects bar is not identified as one of the two intervals in the text, and the prediction interval is cut at the axis limits and drawn as about [-29, 29].",
+   "reader_struggle": "The reader has to learn from a small label that the true range is -36 to 55, and from the text which bar is drawn.",
+   "likely_consequence": "The widest uncertainty in the paper looks narrower and more symmetric than it is.",
+   "revision_principle": "Let a caption state what to see, and draw an interval at its real extent or mark clearly that it is cut."
+  },
+  {
+   "dimension": "figure_table",
+   "score": 3,
+   "persona": [
+    "B",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "Table 3",
+    "quote": "teeth flagged per image, same order"
+   },
+   "observed": "Three values are packed into one column in an order given only in the caption, and abbreviations must be decoded. DENTEX uses a different matching rule from the rows below it, which the table does not say.",
+   "reader_struggle": "I kept returning to the caption to assign the flag counts, and read the DENTEX row as comparable with the others.",
+   "likely_consequence": "The flag counts, which are essential for reading the agreement values, are the hardest part to use.",
+   "revision_principle": "Give each quantity its own column and mark rows measured by a different rule."
+  },
+  {
+   "dimension": "figure_table",
+   "score": 3,
+   "persona": [
+    "B",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "Table 1",
+    "quote": "66.6% UFBA-425 (95.6% widened)"
+   },
+   "observed": "The evidence column mixes recall, end-to-end accuracy, point differences, sensitivity and macro-F1, and uses 'widened', 'the constant' and 'position prior' before they are explained. It is headed held-out although DENTEX and Tufts are training corpora for two stages.",
+   "reader_struggle": "At this point an engineer cannot read half of the entries.",
+   "likely_consequence": "The table is skipped, or the DENTEX 92.8% is taken as independent evidence.",
+   "revision_principle": "Let an early table describe the system, and present results after the terms needed to read them."
+  },
+  {
+   "dimension": "figure_table",
+   "score": 3,
+   "persona": [
+    "C",
+    "D",
+    "E"
+   ],
+   "location": {
+    "section": "Table 2",
+    "quote": "The last two were added later."
+   },
+   "observed": "Captions of Tables 2 and 3 start with an unexplained asterisk after the number, and this caption says columns were added later without saying later than what.",
+   "reader_struggle": "The asterisk looks like a missing footnote.",
+   "likely_consequence": "The reader searches for a note and misses that these are post hoc comparisons.",
+   "revision_principle": "Explain every mark, and call a post hoc analysis post hoc."
+  },
+  {
+   "dimension": "claim_evidence_alignment",
+   "score": 3,
+   "persona": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "Abstract",
+    "paragraph": 1,
+    "quote": "one list of tooth codes given for every radiograph"
+   },
+   "observed": "On the external cohorts the comparator is not this list but its detected and numbered molars. Its score moved from 0.399 to 0.591 on Ningxia through a change of the authors' own tooth detector, and numbering errors cost it alone.",
+   "reader_struggle": "The abstract's definition and the tested object differ, and the difference affects the size of the lead.",
+   "likely_consequence": "The +9.28 points are read as a margin over a fixed, independent reference. Higher once the claim names the comparator used.",
+   "revision_principle": "Describe a baseline in the headline claim exactly as it was computed for that claim."
+  },
+  {
+   "dimension": "claim_evidence_alignment",
+   "score": 3,
+   "persona": [
+    "A",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "VII",
+    "paragraph": 1,
+    "quote": "A whole-radiograph estimate of bone loss passed the same kind of test at one hospital."
+   },
+   "observed": "The caries conclusions rest on images from other sources. The bone-loss result rests on a random split within one hospital, which the paper elsewhere treats as weak evidence.",
+   "reader_struggle": "The two tests share an image-blind comparator but not the external data that did the work for caries.",
+   "likely_consequence": "The reader gives both answers the same weight.",
+   "revision_principle": "Apply one standard of evidence to all questions, or say where it differs."
+  },
+  {
+   "dimension": "unsupported_inference",
+   "score": 3,
+   "persona": [
+    "A",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "V",
+    "paragraph": 1,
+    "quote": "A good tooth-level score on development data is therefore weak evidence that a model reads the image."
+   },
+   "observed": "A general rule is drawn from one classifier in one pipeline. In the same paper the lesion detector's large development F1 lead did go with a lead on the external sites.",
+   "reader_struggle": "The word therefore carries more than one case can.",
+   "likely_consequence": "The sentence, repeated in the abstract, becomes the remembered finding. Higher if it were kept to this classifier or offered as advice.",
+   "revision_principle": "Match the scope of a conclusion to the number of cases behind it, and discuss the case that points the other way."
+  },
+  {
+   "dimension": "unsupported_inference",
+   "score": 3,
+   "persona": [
+    "A",
+    "E"
+   ],
+   "location": {
+    "section": "IV-B",
+    "paragraph": 2,
+    "quote": "so volume is not the whole reason"
+   },
+   "observed": "The inference rests on 0.200 against 0.188 with no interval, while the paper gives intervals for most of its other differences.",
+   "reader_struggle": "The reader cannot tell whether the gap is larger than sampling error.",
+   "likely_consequence": "A small descriptive gap is taken as an explanation.",
+   "revision_principle": "Hold explanatory comparisons to the same test as headline comparisons."
+  },
+  {
+   "dimension": "redundancy",
+   "score": 4,
+   "persona": [
+    "A",
+    "B",
+    "C"
+   ],
+   "location": {
+    "section": "Figure 1",
+    "quote": "(b) The four Ningxia sites, their pooled difference"
+   },
+   "observed": "Most repetition orients. The exception is that Figure 1 redraws the last two columns of Table 3 row by row; only the random-effects summary is new.",
+   "reader_struggle": "The reader checks one against the other for a difference that is not there.",
+   "likely_consequence": "Space is spent in a six-page paper whose prose is already tight.",
+   "revision_principle": "Let a figure and a table carry different information."
+  },
+  {
+   "dimension": "cognitive_load",
+   "score": 2,
+   "persona": [
+    "B",
+    "C",
+    "D"
+   ],
+   "location": {
+    "section": "IV-B",
+    "paragraph": 3,
+    "quote": "None gave a separable gain in this small test."
+   },
+   "observed": "This paragraph holds six separate analyses (score by tooth type, flag rate, within-type AUC, past fixes, three repairs, two side effects) in 140 words. The same density appears in II para 2, III-A, III-C and IV-D paras 1 and 3, the last two with about 25 numbers each.",
+   "reader_struggle": "I read all of these twice. The reader must hold seven datasets, two tooth detectors, two caries systems, at least four image-free comparators and two matching rules.",
+   "likely_consequence": "Engineers new to the field follow the abstract and Discussion and lose the evidence between them.",
+   "revision_principle": "One message per paragraph; keep only the numbers that decide it and move the rest to a table or the repository."
+  },
+  {
+   "dimension": "cognitive_load",
+   "score": 2,
+   "persona": [
+    "B",
+    "C",
+    "E"
+   ],
+   "location": {
+    "section": "III-C",
+    "paragraph": 1,
+    "quote": "so there lesions and flagged teeth are paired one to one"
+   },
+   "observed": "One paragraph defines the main measure, a second matching rule for DENTEX, its bias toward more flags, the changed constant, the range across sites, a numbering asymmetry and a sensitivity to the tooth detector.",
+   "reader_struggle": "The definition is buried among seven caveats, each of which matters later.",
+   "likely_consequence": "The reader remembers the share of lesions in flagged teeth and misses that the constant alone pays for numbering errors.",
+   "revision_principle": "Define the measure first with an example, then give its known biases one at a time."
+  },
+  {
+   "dimension": "cognitive_load",
+   "score": 2,
+   "persona": [
+    "B",
+    "C",
+    "D"
+   ],
+   "location": {
+    "section": "III-A",
+    "paragraph": 1,
+    "quote": "It was built for bone loss and is named for what its label shows."
+   },
+   "observed": "The six stages, their training data, rules, system size and speed are in a single paragraph of about 260 words, and this sentence asks the reader to reconstruct a project history.",
+   "reader_struggle": "The reader cannot tell which stages matter for the research questions.",
+   "likely_consequence": "The two caries systems, the heart of the paper, are lost among the other stages.",
+   "revision_principle": "Give space in proportion to importance for the questions asked."
+  },
+  {
+   "dimension": "orientation",
+   "score": 3,
+   "persona": [
+    "B",
+    "C",
+    "D"
+   ],
+   "location": {
+    "section": "IV-A",
+    "paragraph": 1,
+    "quote": "A wrong code puts a correct finding on the wrong tooth."
+   },
+   "observed": "RQ labels on IV-B to IV-D help greatly. IV-A and IV-E carry no such label, Section II opens with no statement of why seven datasets are needed, and Figure 1 sits in the RQ2 section although RQ1 uses it first.",
+   "reader_struggle": "The reader does not know what role these sections play.",
+   "likely_consequence": "Attention goes to material that the conclusions do not use.",
+   "revision_principle": "Open each section with the question it answers and how it serves the research questions."
+  },
+  {
+   "dimension": "orientation",
+   "score": 3,
+   "persona": [
+    "B",
+    "C"
+   ],
+   "location": {
+    "section": "III-E",
+    "paragraph": 2,
+    "quote": "The protocol had kept this result out of the six-page paper; that placement, and nothing else, was amended after the test."
+   },
+   "observed": "The reader is told a fact about the paper's own planning without being told why it matters.",
+   "reader_struggle": "I read this twice. It needs the inference that a favourable result was promoted after it was seen.",
+   "likely_consequence": "Most readers will be puzzled, and the few who understand may be more worried than needed.",
+   "revision_principle": "When disclosing a deviation, say what risk it creates and how large it is."
+  },
+  {
+   "dimension": "so_what",
+   "score": 4,
+   "persona": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "location": {
+    "section": "V",
+    "paragraph": 4,
+    "quote": "an image-blind constant fitted away from the test set"
+   },
+   "observed": "Strength: the recommendation is concrete, modest and usable by anyone who scores tooth-level output. It gets 36 words, and the numbering item is not shown to change a judgement.",
+   "reader_struggle": "Works because it names three things to report. A practitioner would still look for the eight tooth codes in one place.",
+   "likely_consequence": "The reader leaves with one clear habit to adopt.",
+   "revision_principle": "Give the most reusable advice the space and the practical detail needed to use it."
+  }
+ ],
+ "inference_issues": [
+  {
+   "kind": "unsupported_conclusion",
+   "location": {
+    "section": "V",
+    "paragraph": 2
+   },
+   "claim_text": "**RQ2: yes on these sites, for a reason still open.**",
+   "missing_link": "RQ2 asks whether making the model locate the lesion helps. No experiment isolates that. The paper's own ablation points the other way: the version trained on CariesXrays alone has the same box-placing task and reached 0.240 on Ningxia, below the constant's 0.399 with the previous tooth detector (III-C). Besides task and training data, the architecture (ResNet18 to YOLOv11l) and the input (crop to whole image) also changed, and neither is named as a confound."
+  },
+  {
+   "kind": "limitation_not_respected",
+   "location": {
+    "section": "III-C",
+    "paragraph": 1
+   },
+   "claim_text": "It alone needs the tooth numbers, so a numbering error can cost the constant but not the two systems.",
+   "missing_link": "This favours both systems in every lesion-agreement comparison, including the +9.28 points. It is not among the 'Three things' that limit the lead in IV-C, nor in the abstract, Discussion or Limitations. Numbering accuracy on Ningxia and CariesXrays is not reported, while it is 44.5% end to end on the one fully unseen corpus as distributed."
+  },
+  {
+   "kind": "overstrong_language",
+   "location": {
+    "section": "I",
+    "paragraph": 4
+   },
+   "claim_text": "scored its outputs beside the best answer available without the image",
+   "missing_link": "The set is optimal for F1 on 78 DENTEX training images. It is then judged by lesion agreement, a different measure for which F1 optimality says nothing, on cohorts with other prevalences. In that measure it also uses the tooth detector and the numbering stage, so it is not without the image."
+  },
+  {
+   "kind": "selective_presentation",
+   "location": {
+    "section": "IV-C",
+    "paragraph": 1
+   },
+   "claim_text": "On the four external sites pooled it leads by 9.28 points [+4.72, +13.73], with 4.35 flagged teeth per image against 7.15.",
+   "missing_link": "Lesion agreement has no penalty for false alarms, and no false-alarm measure or equal-volume constant is given for Ningxia. A hit rate per flag is given for CariesXrays only, for two of the three arms. Table 3 allows a rough version for Ningxia (marked lesions covered per flagged tooth: about 0.20 classifier, 0.25 constant, 0.47 lesion detector), which would probably support the paper's reading, but the reader has to compute it."
+  },
+  {
+   "kind": "selective_presentation",
+   "location": {
+    "section": "Abstract",
+    "paragraph": 1
+   },
+   "claim_text": "A lesion detector led the constant on the four sites by 9.28 points [+4.72, +13.73] with fewer flagged teeth.",
+   "missing_link": "The abstract leaves out the third cohort on the same measure: on DENTEX the lesion detector did not lead the constant (-3.55 [-10.11, +2.64]) and trailed the classifier by 20.67 points, and the classifier led the constant by 17.12."
+  },
+  {
+   "kind": "overgeneralization",
+   "location": {
+    "section": "V",
+    "paragraph": 1
+   },
+   "claim_text": "A good tooth-level score on development data is therefore weak evidence that a model reads the image.",
+   "missing_link": "One classifier in one pipeline failed to carry its lead over. The lesion detector, with a development F1 lead of 17.80 points, did lead on the external sites. The same general sentence closes the abstract."
+  },
+  {
+   "kind": "limitation_not_respected",
+   "location": {
+    "section": "Abstract",
+    "paragraph": 1
+   },
+   "claim_text": "In a pre-registered, single-pass test on 197 patients from one hospital",
+   "missing_link": "The reader learns only in the last paragraph of VI that the registrations are dated commits in the authors' own repository, and in III-E that the decision to place this result in the paper was changed after the test. The abstract and contribution 4 use the term without either qualification."
+  },
+  {
+   "kind": "limitation_not_respected",
+   "location": {
+    "section": "II",
+    "paragraph": 1
+   },
+   "claim_text": "we treat its four test sets as four external sites",
+   "missing_link": "The same sentence says the dataset comes from three hospitals, so at least two of the four sets may share one. The random-effects mean, I-squared and the prediction interval treat them as four independent sites. The label external also stays in contribution 2, IV-C, VII and Figure 1 although results on these sets entered the choice of both detectors."
+  },
+  {
+   "kind": "limitation_not_respected",
+   "location": {
+    "section": "VI",
+    "paragraph": 1
+   },
+   "claim_text": "the interval for a new site includes zero, so the lead may not hold elsewhere",
+   "missing_link": "The weaker statement is the one repeated. The interval for the mean lead across sites also includes zero by both methods ([-0.54, +19.76] and [-5.02, +24.24]), which appears only in IV-C. The abstract, Limitations and Conclusion mention only a new site."
+  },
+  {
+   "kind": "limitation_not_respected",
+   "location": {
+    "section": "V",
+    "paragraph": 3
+   },
+   "claim_text": "**RQ3: yes at one hospital.**",
+   "missing_link": "The gain sits almost entirely in one image format (159 of 197 patients), which is disclosed only in VI and not set against this answer. The text adds that this format holds 64 of the 77 advanced cases without saying that this is about its share of patients (83% against 81%), so the reader cannot tell whether it is a warning or a coincidence."
+  },
+  {
+   "kind": "selective_presentation",
+   "location": {
+    "section": "IV-D",
+    "paragraph": 3
+   },
+   "claim_text": "between 15% and 33% the estimate's error was no lower (MAE 0.084 against 0.067)",
+   "missing_link": "The error was about 25% higher than that of age and sex. No interval is given, and the Discussion repeats 'it did no better'. The abstract gives only the overall gain and not that it comes from advanced loss."
+  },
+  {
+   "kind": "overgeneralization",
+   "location": {
+    "section": "VII",
+    "paragraph": 1
+   },
+   "claim_text": "A whole-radiograph estimate of bone loss passed the same kind of test at one hospital.",
+   "missing_link": "For caries the decisive test used images from other sources. For bone loss it was a random split within one hospital and one device, the sort of evidence the paper calls weak for caries."
+  },
+  {
+   "kind": "causal_overreach",
+   "location": {
+    "section": "IV-B",
+    "paragraph": 3
+   },
+   "claim_text": "The classifier's mistakes follow the prior.",
+   "missing_link": "The support is that mean scores on unmarked teeth rise from incisors to molars on 34 radiographs, 'tracking how often each type is carious in training'. Those training rates are not shown, no association is measured, and some unmarked molars may carry caries the annotators missed."
+  },
+  {
+   "kind": "unsupported_conclusion",
+   "location": {
+    "section": "IV-B",
+    "paragraph": 2
+   },
+   "claim_text": "so volume is not the whole reason",
+   "missing_link": "Rests on 0.200 against 0.188 hits per flag with no interval or test."
+  },
+  {
+   "kind": "unsupported_conclusion",
+   "location": {
+    "section": "IV-B",
+    "paragraph": 3
+   },
+   "claim_text": "Per-type thresholds and more positives had not helped.",
+   "missing_link": "No number, table or citation is given for either attempt."
+  },
+  {
+   "kind": "limitation_not_respected",
+   "location": {
+    "section": "VI",
+    "paragraph": 3
+   },
+   "claim_text": "Most models are single runs.",
+   "missing_link": "The models are not named. If they include the crop classifier and the lesion detector, the intervals behind RQ1 and RQ2 cover the choice of radiographs but not variation between training runs, and the claims do not say so. Three runs are shown for the bone-loss, abnormality and caries-grade models only."
+  },
+  {
+   "kind": "overstrong_language",
+   "location": {
+    "section": "I",
+    "paragraph": 4
+   },
+   "claim_text": "in closed form, from F1-optimal thresholding",
+   "missing_link": "The rule of III-B includes a code when its prevalence is above half of the optimal F1, which is itself unknown until the set is found. It characterises the best set; it does not give it in closed form. III-B adds that it was derived after the measurements and checked on one corpus."
+  }
+ ],
+ "objective_discrepancies": [
+  "The objective asks whether findings come from the image or from a prior. The paper answers a narrower question: whether a system scores better than an image-blind comparator. It says itself that what the bone-loss model reads is not shown, and for caries only a small check on 34 radiographs looks at the classifier's behaviour.",
+  "The objective gives equal weight to how such findings should be reported. The paper gives this one paragraph of 36 words in the Discussion and one sentence in the Conclusion, and it is not among the four contributions.",
+  "The objective speaks of findings in general. Nearly a third of the results prose concerns pipeline components (numbering, Stage 4 flags, caries grade, repairs) that do not test image against prior or do so only in passing, so the paper also conveys a system report."
+ ],
+ "injection_suspected": []
+}

@@ -1,0 +1,13 @@
+# Provisional. CONECCT 2027 has not published its 2027 author rules (site read 14 Dec 2026); ICICI 2027's page limit was not found.
+venue: {name: "IEEE-style conference, venue undecided", type: conference, guideline_urls: [{url: "https://ieee-conecct.org", retrieved: "2026-12-14"}, {url: "https://icinci.com", retrieved: "2026-12-14"}]}
+structure:
+  section_template: [Abstract, Introduction, Data, Methods, Results, Discussion, Limitations, Conclusion, References]
+  results_discussion: separate
+  related_work_position: either
+  limitations_section_required: true
+  assumed: true
+limits: {pages_main: 6, words_main: 4300, abstract_words: 250, supplement_allowed: false, assumed: true}
+style: {citation_style: IEEE, voice_preference: "active voice; 'we' for author actions", spelling: US, abstract_format: unstructured, abstract_citations_allowed: false, assumed: true}
+required_statements: {data_availability: true, code_availability: true, ethics: true, ai_use_disclosure: "Acknowledgment", assumed: true}
+ai_policy: {disclosure_required: null, where: "Acknowledgment", permitted_uses: [], prohibited_uses: [], source_url: "", retrieved: "", assumed: true}
+reporting_guideline: null

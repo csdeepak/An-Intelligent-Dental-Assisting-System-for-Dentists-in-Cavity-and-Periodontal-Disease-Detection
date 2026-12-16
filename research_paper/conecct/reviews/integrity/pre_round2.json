@@ -1,0 +1,179 @@
+{
+ "draft_sha256": "ed60f9f02260af2c6ad1058b4c20a0e2fb47f3601ddbf22f1af5d28003e96dda",
+ "round": 2,
+ "isolation": "isolated",
+ "modes": {
+  "M1": {
+   "status": "CLEAR",
+   "evidence": [
+    "research_paper/conecct/flags_per_image.json: DENTEX now 1439/988/603 over 148 images = 9.72/6.68/4.07, matching per_image rows in outputs/stage1_switch/C_dentex_*_arm3c/lesion_localization.json; CariesXrays, Ningxia and the four sites unchanged and correct",
+    "Table 3: agreement, differences and intervals recomputed from per-image counts; all match",
+    "Table 2: precision, recall, F1, +17.80, +4.27, +13.94 and +0.41 with their intervals recomputed from saved predictions and the DENTEX labels in outputs/stage1_switch/B_dentex_arm3c/stage2_rows_head.json (477 carious teeth); all match",
+    "Table 4: every MAE and paired difference recomputed from outputs/brar_bone_loss/test_rows.json (round 1); values unchanged in v002"
+   ],
+   "detail": "The round 1 denominator error is fixed in research_paper/tools/build_rcs_conecct.py, which now takes the image count from the result file. No other implementation error found. Models were not run."
+  },
+  "M2": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "evidence": [
+    "All support quotes in the 20 rows are present verbatim in research_paper/literature/quotes_conecct_2026-12-14.json, including the new ones for SRC-003 and SRC-005",
+    "A003, A005, A006 and A020, overstated in round 1, now agree with their quotes",
+    "SRC-018: lookup_verified is 'unresolvable' in corpus/source_registry.json. The installed ultralytics 8.4.127 package metadata names Glenn Jocher and Jing Qiu as authors and YOLO11 among its models"
+   ],
+   "detail": "No sign of an invented citation or of a quote that contradicts its sentence. What is missing: the high-impact literature rows rest on abstracts only, and no index or person has confirmed SRC-018 in the registry. Reading the papers behind A001, A003, A006, A007, A008, A014, A015, A016 and A020, and a person's sign-off on SRC-018, would decide it."
+  },
+  "M3": {
+   "status": "CLEAR",
+   "evidence": [
+    "Every number new in v002 traced: 0.684/0.455/0.500 in outputs/lever_b_eval/acceptance_rule_B-pooled.json; +8.39 and -20.67 in outputs/stage1_switch/stage1_switch_results.log lines 58 and 27; 77.2% and 95.6% in the same log, row P",
+    "+4.88 [-0.31, +9.93] in outputs/caries_arms/arms_comparison.json; 0.3504 against 0.2455 on 48 radiographs in models/18_bone_loss_radiograph_split/run_summary.txt:95; 0.294/0.328/0.382 against 0.334 in models/19_bone_severity_overlap/run_summary.txt",
+    "0.084 against 0.067 and 134 against 122 in outputs/brar_bone_loss/posthoc_2026-12-06.json; +0.39 and +1.39 in outputs/review_round1/constant_stability_and_curve.json; 277 of 1,069 = 25.9% recomputed",
+    "1.95 points recomputed from saved predictions (189/593/288 against 286/1026/191); 12 of 164 images and F1 0.490 against 0.498 recomputed"
+   ],
+   "detail": "No number in the draft lacks a source. Where a number is right but the sentence around it is too firm, see M5."
+  },
+  "M4": {
+   "status": "SUSPECTED",
+   "evidence": [
+    "Section IV-C: 46.3% and 28.4% count all molars including third molars (207/447 and 291/1023; scripts/eval/stage1_switch_intervals.py:475 maps positions 6, 7 and 8 to molar), while 25.9% counts first and second molars only (277/1069)",
+    "Recomputed on first and second molars for all three: 178/377 = 47.2%, 249/807 = 30.9%, 277/1069 = 25.9%",
+    "Abstract: 'two external cohorts'; Sections II and VI say CariesXrays is the lesion detector's validation split and that only Ningxia is external to it",
+    "C023 and C063, flagged by the tool for a missing license, compare arms on the same images and teeth; both are matched",
+    "Round 1 items on Tufts, the tooth-detector front end, Ningxia's role and the DENTEX label density are now disclosed"
+   ],
+   "detail": "One comparison sets unlike sets of teeth side by side without saying so. The ordering holds on a like-for-like count and the gap over the constant is slightly larger, so the error does not favour the authors. The abstract's 'external' is true for the crop classifier but not for the default lesion detector."
+  },
+  "M5": {
+   "status": "SUSPECTED",
+   "evidence": [
+    "Section IV-B: 'with the previous one the classifier was 1.95 points behind the constant'. docs/results/PAPER_MATERIAL.md:2658 marks this gap not separable; recomputed interval for the same-machine run is -1.95 [-5.31, +1.25]. v001 printed an interval and v002 does not",
+    "Section IV-B: 'Outside the development data the lead is gone', against Table 3, site test2: +12.32 [+5.01, +19.20], separable",
+    "Sections IV-D and V: 'between 15% and 33% it did worse' has no interval; recomputed from test_rows.json (81 patients, post hoc): +0.016 [-0.001, +0.033]",
+    "Section IV-B: wider crops 'raised precision'; outputs/caries_arms/arms_comparison.json also records a separable recall loss of 7.94 points [-15.67, -0.78], not mentioned",
+    "Negative results E011, E016, E017, E023, E034 and E035 checked: none is presented as positive"
+   ],
+   "detail": "Wording, not numbers. Four statements are firmer than the records or leave out the qualifier that the paper's own definition of separable asks for. No negative result is turned into a positive one."
+  },
+  "M6": {
+   "status": "SUSPECTED",
+   "evidence": [
+    "Section III-D: 10,000 resamples except the AUC and the abstention gain. The new interval for contrast equalisation in Section IV-B, [-0.31, +9.93], used 5,000 (outputs/caries_arms/PRE_REGISTRATION.md, acceptance rule; outputs/caries_arms/run_summary.txt, paired deltas)",
+    "10,000 confirmed for the other intervals: caries_intervals.py:37, bone_loss_heldout.py:39 (used by the BRAR and Stage 4 scripts), outputs/caries_severity_v2/test_summary.json",
+    "Confirmed against code or configs: DENTEX one-to-one matching with centre fallback (validate_fdi_assignment.py:126-152); neither system arm uses tooth numbers in lesion_localization.py; 4,750 crops (models/09_caries_gate_v3/run_summary.txt:39); whole-tooth boxes for half of each epoch; both adoption rules; average precision as the registered metric for the three repairs"
+   ],
+   "detail": "One method statement is still incomplete. Every other method sentence that changed in v002 matches code or records."
+  },
+  "M7": {
+   "status": "CLEAR",
+   "evidence": [
+    "state.json story_changes: five dated entries; the questions in v002 are the same as in story/rq_check.md and story/spine.md",
+    "story/alternatives.md lists an alternative for each central finding; Sections IV-B, IV-C, V and VI carry those marked not excluded",
+    "Section V reads results in both directions: RQ2 now says the detector trailed the classifier on DENTEX, RQ3 says it added nothing at 15%"
+   ],
+   "detail": "No unrecorded change. One small gap: alternatives.md keeps visible tooth loss or restorations open for the bone-loss gain; the draft says only that what the model reads is not shown."
+  }
+ },
+ "alignment": [
+  {
+   "row": "A001",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result. The 2021 corrigendum is unread."
+  },
+  {
+   "row": "A003",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result. Round 1 defect fixed: the new quote gives the prevalence reason."
+  },
+  {
+   "row": "A006",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result. Round 1 defect fixed: 'without such a check' is gone."
+  },
+  {
+   "row": "A007",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result. The survey is from 2019, so the present tense is dated."
+  },
+  {
+   "row": "A008",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result. The quote carries the threshold result; the closed form is the authors' own step."
+  },
+  {
+   "row": "A010",
+   "verdict": "supported",
+   "note": "Hospitals and image counts match; the draft now says the split is its own."
+  },
+  {
+   "row": "A011",
+   "verdict": "supported",
+   "note": "Datasets identified; Tufts is now named as training data. 'No model trained' on UFBA-425 holds for the pipeline; an unused ablation detector did."
+  },
+  {
+   "row": "A013",
+   "verdict": "not_checkable",
+   "note": "EXISTENCE, not read depth: SRC-018 is unresolvable in the registry. Cited only as the software used, which the installed package corroborates."
+  },
+  {
+   "row": "A014",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result."
+  },
+  {
+   "row": "A015",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result. The set form follows by algebra."
+  },
+  {
+   "row": "A016",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result. The resample counts are the authors' own and incomplete; see M6."
+  },
+  {
+   "row": "A019",
+   "verdict": "supported",
+   "note": "Cited for the model's identity; the result is the authors' own."
+  },
+  {
+   "row": "A020",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result. Round 1 defect fixed: the sentence was rewritten to match the new quote."
+  },
+  {
+   "row": "A012",
+   "verdict": "supported",
+   "note": "Label and hospital match the quote."
+  },
+  {
+   "row": "A009",
+   "verdict": "supported",
+   "note": "Dataset identified; 'development cohort' is the authors' label."
+  },
+  {
+   "row": "A005",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result. Round 1 defect fixed: the new quote covers the rebalancing."
+  },
+  {
+   "row": "A002",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result."
+  },
+  {
+   "row": "A004",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result."
+  },
+  {
+   "row": "A017",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result."
+  },
+  {
+   "row": "A018",
+   "verdict": "not_checkable",
+   "note": "READ DEPTH ONLY. A reader of the quote would agree with the sentence at its strength and scope; not_checkable because the source was read as an abstract and is cited for a method or result."
+  }
+ ],
+ "notes_private": "Fourteen rows are not_checkable for read depth alone; none is a case where the abstract cannot show the claim. integrity.md omits the abstract-only clause of integrity_agent.md; under it those fourteen would be supported. M2 follows integrity.md, where high-impact not_checkable rows count as insufficient evidence. Record slips outside the draft: E016 and C024 still say five repairs, E016 also says no interval excludes zero; open_issues.md lists YOLO11 as SRC-013 and OralBBNet as SRC-024, but the registry has SRC-018 and SRC-016. Not done: no model run, no radiograph opened, no paper read, Table 1 intervals compared with saved results only."
+}

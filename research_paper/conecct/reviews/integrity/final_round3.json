@@ -1,0 +1,150 @@
+{
+ "draft_sha256": "fb3e1f4fe81cd37cc5f9fb530213fe457aff96847e238c5aa20b104e179a3ed7",
+ "round": 3,
+ "isolation": "isolated",
+ "modes": {
+  "M1": {
+   "status": "CLEAR",
+   "evidence": [
+    "Rounds 1 and 2 recomputation stands; no table cell changed in v006",
+    "outputs/lever_b_eval/dentex_{constant,lesion_b_single}/lesion_localization.json, own code: +2.42 [-0.03, +5.09] at equal volume; the draft's [-0.07, +4.97] differs by bootstrap noise only",
+    "599/1,013 x 80/767 = 6.17 points, the draft's 'about 6'"
+   ],
+   "detail": "No implementation error found behind a printed number."
+  },
+  "M2": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "evidence": [
+    "bundle M2 signal UNRESOLVABLE_SOURCE SRC-015; registry lookup_verified 'unresolvable'; Q-005 has no answer in checkpoints/pending.json",
+    "Installed package metadata, ultralytics 8.4.127: authors Glenn Jocher and Jing Qiu, repository github.com/ultralytics/ultralytics",
+    "bundle rows A001 to A017: 16 supported, 1 not_checkable (A012)"
+   ],
+   "detail": "The only open item is the YOLO11 software reference. The coordinator reports that the Ultralytics documentation page gives the same authors, version 11.0.0 and 2024. That reading is not in the quotes file or the registry, and I could not open the page. Save the citation line with its address and date, and have a named person answer Q-005."
+  },
+  "M3": {
+   "status": "CLEAR",
+   "evidence": [
+    "stage1_switch_results.json: classifier minus constant, previous tooth detector, pooled Ningxia +0.79 [-3.27, +4.71]",
+    "stage1_switch_results.json row O, Tufts: 40 + 27 + 3 + 10 = 80 found without a listed code, 92 not detected, 939 in all",
+    "Equal volume by site: -23.47, -8.34 and -12.36 separable, -3.38 at test3 not, as 'separably at three' now says"
+   ],
+   "detail": "Every new number traces. The 6-point scenario assumes that miscoded molars hold lesions at the average rate, which the sentence does not say; taken at face value it would leave about 3 of the 9.28 points, less than the half-width of the pooled interval. Worth one clause."
+  },
+  "M4": {
+   "status": "CLEAR",
+   "evidence": [
+    "Selection on Ningxia, the CariesXrays validation split with its four repeated images, and DENTEX as in-domain are stated where the results are claimed; unchanged since round 2",
+    "Section IV-B now says the harsh cut falls on the constant in the +15.18 comparison",
+    "C023 and C063 (bundle signals): both arms scored on the same images, flag counts and equal volume printed"
+   ],
+   "detail": "No undisclosed leakage, selection or unmatched comparison found."
+  },
+  "M5": {
+   "status": "CLEAR",
+   "evidence": [
+    "Section V, RQ2 now reads 'We cannot say whether locating lesions is what helped, since data and network changed too'",
+    "Section IV-B reports the CariesXrays-only version's losses (0.240, 0.086), its equal-volume lead on Ningxia and the lack of one on DENTEX",
+    "Section IV-A: the post hoc choice of RQ1's comparison is stated beside the result, with the figure under the previous tooth detector"
+   ],
+   "detail": "The round 2 problem is fixed: the registered loss is no longer used to support a mechanism."
+  },
+  "M6": {
+   "status": "CLEAR",
+   "evidence": [
+    "Learning rates: models/10 run_summary.txt (1e-3, backbone x0.1), models/16 args.yaml and models/15 run_summary.txt (lr0 0.001), train_caries_cascade.py (1e-3)",
+    "'had failed another Tufts check': outputs/detector_multicorpus/PRE_REGISTRATION.md, floor of 0.75",
+    "'chose this comparison after reading the main results': RESULTS_LOG 2026-10-11i",
+    "'on 50 images': outputs/brar_bone_loss/AUDIT_PLAN.md section 0",
+    "Bone-loss wording and labels against PRE_REGISTRATION.md sections 8 and 11"
+   ],
+   "detail": "All round 1 and round 2 points are fixed and match the records. One new sentence in the Discussion is too broad, though it describes a recommendation and not a step that was run: 'They need only tooth-coded training labels' now covers both rows, but the placed constant also needs a tooth detector and a numbering model, as Section III-D says. Write 'The constant needs only tooth-coded training labels; the placed one also needs the teeth found and numbered'."
+  },
+  "M7": {
+   "status": "CLEAR",
+   "evidence": [
+    ".rcs/state.json: new story_changes entry of 2026-12-14 with the change of RQ1, the split of the constant, the new results, L017 to L020 and the reason",
+    "story/rq_check.md: RQ1 reworded, with the date and the old wording",
+    "story/alternatives.md: rows added for miscoded molars, flag volume, failure to transfer and repeated images"
+   ],
+   "detail": "The change is now on record with its reason. Two repairs: the entry's 'record' field points to research_paper/conecct/reviews/ and RESULTS_LOG 2026-12-14, and neither exists (the log's last entry is 2026-12-07), so the new post hoc results are not logged yet; and spine.md item 4 still says 'the best possible answer that never sees the image', the wording RQ1 dropped."
+  }
+ },
+ "alignment": [
+  {
+   "row": "A001",
+   "verdict": "supported"
+  },
+  {
+   "row": "A002",
+   "verdict": "supported",
+   "note": "'pass benchmarks and fail elsewhere' is a fair short form of the quote."
+  },
+  {
+   "row": "A003",
+   "verdict": "supported"
+  },
+  {
+   "row": "A004",
+   "verdict": "supported"
+  },
+  {
+   "row": "A005",
+   "verdict": "supported"
+  },
+  {
+   "row": "A006",
+   "verdict": "supported",
+   "note": "The citation covers the threshold result only."
+  },
+  {
+   "row": "A007",
+   "verdict": "supported"
+  },
+  {
+   "row": "A008",
+   "verdict": "supported"
+  },
+  {
+   "row": "A009",
+   "verdict": "supported",
+   "note": "The absence of a number and a hospital rests on the recorded search."
+  },
+  {
+   "row": "A010",
+   "verdict": "supported",
+   "note": "The later clause 'on 50 images' comes from AUDIT_PLAN.md; a quote would complete the file."
+  },
+  {
+   "row": "A011",
+   "verdict": "supported"
+  },
+  {
+   "row": "A012",
+   "verdict": "not_checkable",
+   "note": "He and Kuhn are supported. SRC-015 is still marked unresolvable and Q-005 is unanswered. High-impact row."
+  },
+  {
+   "row": "A013",
+   "verdict": "supported"
+  },
+  {
+   "row": "A014",
+   "verdict": "supported",
+   "note": "Exceptions to 10,000 resamples are stated where they occur."
+  },
+  {
+   "row": "A015",
+   "verdict": "supported"
+  },
+  {
+   "row": "A016",
+   "verdict": "supported"
+  },
+  {
+   "row": "A017",
+   "verdict": "supported",
+   "note": "Chang et al. quote stage two as 15% to 33%."
+  }
+ ],
+ "notes_private": "NOT A FRESH CONTEXT: the same VERIFIER context judged rounds 1, 2 and 3, and the coordinator said which points had been acted on. It is separate from the AUTHOR. integrity.md section 6 asks for a fresh context on re-verification. Stage-pre report and review diagnostics not opened. No model run, no radiograph opened, no network. paper/paper.md equals v006 with tags removed, citation keys in place of names, and a References heading. Small points: 'It is 18.99 points behind at test1' follows a bracket about the previous tooth detector, so 'It' can be misread; name the classifier and the current detector. 'All datasets are publicly released' is loose for Tufts, which needs a signed agreement (PAPER_MATERIAL.md 8.19.2); v005 said 'available for research'. The widened UFBA figure rests on an aspect ratio nobody verified (RESULTS_LOG 2026-10-12b). Evidence E098 still summarises the tooth detector's rule as external agreement 'not to fall'."
+}

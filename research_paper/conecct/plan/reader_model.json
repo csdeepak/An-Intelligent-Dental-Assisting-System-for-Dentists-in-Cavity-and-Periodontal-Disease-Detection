@@ -1,0 +1,18 @@
+{"personas": [{
+ "id": "B",
+ "description": "Engineering or machine-learning reviewer: knows deep learning, F1 and confidence intervals; not dentistry, FDI tooth numbers, these datasets or meta-analysis terms.",
+ "binding": true,
+ "known_terms": ["ML", "AI", "F1", "CI", "AUC", "ROC", "CPU", "JSON", "precision", "recall", "sensitivity", "specificity", "ResNet18", "YOLO", "bootstrap", "ablation"],
+ "prerequisite_concepts": [
+  {"concept": "image-blind list", "needs": ["FDI tooth code", "caries prevalence by tooth"]},
+  {"concept": "lesion agreement", "needs": ["flagged tooth", "image-blind list"]},
+  {"concept": "prediction interval for a new site", "needs": ["site", "pooled difference"]},
+  {"concept": "bone loss as a fraction of root length", "needs": ["most affected tooth"]}],
+ "likely_misconceptions": [
+  {"misconception": "A high tooth-level score shows the model reads the radiograph.", "trigger_terms": ["tooth-level", "F1"], "corrective_point": "A fixed list of eight molars, chosen without any image, already earns part of that score.", "corrective_terms": ["fixed list", "without"]},
+  {"misconception": "The pooled external lead will hold at a new hospital.", "trigger_terms": ["external", "pooled"], "corrective_point": "The interval for a new site includes zero.", "corrective_terms": ["new site", "includes zero"]},
+  {"misconception": "The abnormality flag or the bone-loss estimate diagnoses periodontitis.", "trigger_terms": ["bone loss", "abnormality"], "corrective_point": "Neither is a periodontitis diagnosis, stage or grade.", "corrective_terms": ["not", "diagnosis"]},
+  {"misconception": "The external cohort was untouched.", "trigger_terms": ["Ningxia", "external"], "corrective_point": "No model trained on it, but its results informed which models were adopted.", "corrective_terms": ["informed"]}],
+ "reader_questions": ["What is a tooth code?", "Why would a fixed list score well?", "Is the difference larger than noise?", "Was the test data seen before?", "What does it not show?"],
+ "venue_expectations": ["six pages", "data and code availability", "AI-use statement"],
+ "new_term_budget": 2}]}

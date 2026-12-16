@@ -1,0 +1,215 @@
+{
+ "seat": "devils_advocate",
+ "phase": "review",
+ "packet_id": "pkt-aa8097f2",
+ "commitment_sha256": "0b152fd380fee00acd399b4069b99deb5f582dd8fc8ab2901028a0f406da3359",
+ "criteria": [
+  {
+   "criterion_id": "DA1",
+   "judgement": "fails",
+   "location": {
+    "section": "V. Discussion",
+    "paragraph": 1,
+    "quote": "A good tooth-level score on development data is therefore weak evidence that a model reads the image."
+   },
+   "note": "Fails on one alternative only: failure to transfer from a single training source is never named as a rival to 'the score is the prior'. The others are handled. Weak training: the within-type AUC of 0.745 is reported, and five remedies were tried. Upstream numbering does not touch the classifier's lesion agreement, and any numbering loss falls on the constant, which would make the tie worse for the classifier, not better. Labelling habit is named and tied to the constant in Section VI. Power: the interval half-width is about 4.7 points, and the same images did register a 9.28-point lead for the other system, which serves as a positive control. The constant was fitted away from the test images."
+  },
+  {
+   "criterion_id": "DA2",
+   "judgement": "fails",
+   "location": {
+    "section": "IV-C. RQ2",
+    "paragraph": 1,
+    "quote": "On the four external sites pooled it leads by 9.28 points [+4.72, +13.73]"
+   },
+   "note": "Fails because the comparator's dependence on tooth numbering, stated in Section III-C, is absent wherever the detector's lead is claimed. Other routes are well handled. Selection on Ningxia is disclosed in the abstract, Section II and Section V; the change of training data is stated beside the claim; inference of age from the radiograph is answered by the partial correlation of 0.60 given age, and tooth loss by the added-counts prior. (The comparison value of 0.06 is near zero by construction, since the prior given age holds only sex.)"
+  },
+  {
+   "criterion_id": "DA3",
+   "judgement": "fails",
+   "location": {
+    "section": "VII. Conclusion",
+    "paragraph": 1,
+    "quote": "A whole-radiograph estimate of bone loss passed the same kind of test at one hospital."
+   },
+   "note": "The separability rule is stated and the same verb is used for most zero-crossing intervals, including the detector's on DENTEX and at test1. Each question had a reachable contrary result. The failure is that an in-domain win is discounted for caries and accepted for bone loss, and the paper does not say so."
+  },
+  {
+   "criterion_id": "DA4",
+   "judgement": "fails",
+   "location": {
+    "section": "IV-B. RQ1",
+    "paragraph": 2,
+    "quote": "On CariesXrays the classifier is 22.42 points behind."
+   },
+   "note": "Fails on one missing cell: the equal-volume constant is given for the development cohort and not for either external cohort. Disclosure is otherwise unusually full: the overridden guard, the 14 passes, columns added later, the amended placement of the bone-loss result, the worst of three seeds reported as registered, withheld heads, and unfavourable sites in both Table 3 and Figure 1."
+  },
+  {
+   "criterion_id": "DA5",
+   "judgement": "partly",
+   "location": {
+    "section": "IV-C. RQ2",
+    "paragraph": 1,
+    "quote": "The lesion detector has to place a box, so a guess by position costs it precision."
+   },
+   "note": "Answers are closely sized: 'not reliably', 'on these sites', 'at one hospital', 'not shown for a new site', 'What the model reads is not shown'. The title is a question. One mechanism is stated as fact in the results and only later called a conjecture. The scope of the bone-loss sentence in the conclusion is dealt with under DA3, and the RQ1 inference under DA1."
+  }
+ ],
+ "findings": [
+  {
+   "id": "DA-1",
+   "criterion_id": "DA1",
+   "severity": "major",
+   "location": {
+    "section": "V. Discussion",
+    "paragraph": 1,
+    "quote": "A good tooth-level score on development data is therefore weak evidence that a model reads the image."
+   },
+   "problem": "The classifier's external tie and its CariesXrays deficit are used as evidence that its score is the prior rather than the image. The rival reading, that it does read the image on its own kind of data and fails to transfer, is never named. It is live: the classifier was trained on 4,750 crops from DENTEX alone, and the paper shows that training source decides transfer for the other system (0.694 at home, 0.240 on Ningxia when trained on one corpus). The paper's own numbers favour it. Within a tooth type the AUC is 0.745 [0.660, 0.842]; on development F1 the classifier beats both the constant (+4.27) and the equal-volume constant (+5.50), and the lead goes only against the detected-molar constant, a comparison added later, or with the previous tooth detector (-1.95 [-5.31, +1.25]). Outside development data the classifier does not visibly move with the prior, though four sites are few: across them its agreement is 0.519, 0.702, 0.512, 0.624 where the constant has 0.709, 0.579, 0.494, 0.500. The evidence that its mistakes follow position comes from 34 held-out radiographs, apparently DENTEX although the text does not say, and is placed beside the external results as their explanation.",
+   "why_it_matters": "The title question is image or prior. A tie in score does not show that two systems get it from the same source. If the cause is transfer, the lesson is the known one, test externally, and the image-blind row did not diagnose the failure. The sentence in question is the paper's main takeaway and is repeated in the abstract.",
+   "repair_goal": "Name failure to transfer as a competing explanation beside the RQ1 result and in the discussion, and size the RQ1 inference to what the in-domain comparisons support without it. If existing outputs allow, separate the two on an external cohort, for example by how far the classifier's flags coincide with the eight molars or by ranking within a tooth type; otherwise say that it is open."
+  },
+  {
+   "id": "DA-2",
+   "criterion_id": "DA4",
+   "severity": "major",
+   "location": {
+    "section": "IV-B. RQ1",
+    "paragraph": 2,
+    "quote": "On CariesXrays the classifier is 22.42 points behind."
+   },
+   "problem": "Every external result rests on lesion agreement, which by Section III-C has no penalty for false alarms and can only rise with more flags. The paper has a control for this, a constant naming as many codes as the system, but reports it only for the development cohort (Table 2). Externally the two sides differ widely in flags: the classifier has 31% fewer than the constant on CariesXrays and 29% more on Ningxia. From Table 3, at each side's average lesions per flag, matching the volume would shrink the 22.42-point deficit to roughly 4 to 5 points and turn the +0.89 tie into a deficit of about 12 (my rough arithmetic; the real curves are not linear). The only support for 'volume is not the whole reason' is 0.200 against 0.188, given without an interval although the paper's rule is that a difference must be separable; no such figure is given for Ningxia. The abstract states the flag count for the detector's lead but for neither classifier result. The constant is also derived as optimal for F1, not for lesion agreement, where flagging every tooth would be the best image-blind answer.",
+   "why_it_matters": "Both RQ1 numbers in the abstract mix reading ability with how often the classifier fires at a fixed threshold on a new cohort, and the correction could be large and in opposite directions. The detector's lead is not threatened by this: it comes with fewer flags.",
+   "repair_goal": "Give a volume-matched comparison with the constant, with intervals, for both systems on Ningxia and CariesXrays, or explain why it cannot be had and stop giving the two classifier differences without their flag counts in the abstract, Table 1 and the RQ1 answer. Any claim that volume does not explain the deficit needs to meet the paper's own separability rule."
+  },
+  {
+   "id": "DA-3",
+   "criterion_id": "DA2",
+   "severity": "major",
+   "location": {
+    "section": "IV-C. RQ2",
+    "paragraph": 1,
+    "quote": "On the four external sites pooled it leads by 9.28 points [+4.72, +13.73]"
+   },
+   "problem": "The constant can flag a molar only if the pipeline finds it and numbers it correctly; the two systems need no number. Section III-C says so and adds that a change of tooth detector alone moved the constant from 0.399 to 0.591 on Ningxia, about twice the size of the lead. Yet Section IV-C, the RQ2 answer and the limitations do not mention that part of the 9.28 points may be numbering error charged to the constant. Numbering accuracy on Ningxia is not reported and its absence is not explained, while on the one corpus no stage trained on it is 44.5%, or 77.2% after widening. The lead equals about 94 lesions; the constant misses about 414, and how many of those lie on misnumbered or undetected first and second molars is not known. The lead is also absent at the one site where the constant is strongest.",
+   "why_it_matters": "A lead over a handicapped image-blind baseline overstates what the image adds, and the size of this lead is the paper's main positive caries result. It is not fatal: the detector has about 0.47 lesions per flag against 0.25 for the constant, so better numbering would be unlikely to erase its advantage at equal volume, and by the reported figures the lead was similar with the previous tooth detector (0.500 against 0.399).",
+   "repair_goal": "State at the RQ2 claim and in the limitations that numbering and detection errors lower only the constant, and bound the effect on Ningxia, for example with a constant that does not depend on predicted numbers or with a checked sample of numbering. If no bound is possible, say that the 9.28 points may be inflated by an unknown amount, and say why numbering accuracy is missing for this cohort, since Section V asks others to report it."
+  },
+  {
+   "id": "DA-4",
+   "criterion_id": "DA3",
+   "severity": "major",
+   "location": {
+    "section": "VII. Conclusion",
+    "paragraph": 1,
+    "quote": "A whole-radiograph estimate of bone loss passed the same kind of test at one hospital."
+   },
+   "problem": "The bone-loss test is a random split of the same hospital and device that supplied the training data, so it is in-domain evidence. For caries the paper treats an in-domain win as weak evidence and relies on external cohorts to overturn it. For bone loss an in-domain win is the whole basis for 'yes', and the conclusion calls it 'the same kind of test' as the external one. With the current tooth detector the crop classifier also beat the fixed constant in-domain (+4.27 [+1.58, +7.05]), so it would have passed a test of this kind too. The text gives 'one hospital' and 'one device' but never says that this is the weaker of its two kinds of evidence. Registration and a single pass protect against selection, not against in-domain shortcuts. The stronger image-free prior with tooth counts is a fair extra check and is in the paper's favour.",
+   "why_it_matters": "The paper's contrast, a caries classifier that fails and a bone-loss model that passes, is partly a contrast between an external and an internal test. A reader told that good development scores are weak evidence will not see that the rule applies to RQ3.",
+   "repair_goal": "Make the standard explicit and apply it to all three questions: identify the bone-loss result as in-domain where it is answered and concluded, say which caries comparison it corresponds to, and remove the suggestion that it passed what the classifier failed."
+  },
+  {
+   "id": "DA-5",
+   "criterion_id": "DA4",
+   "severity": "minor",
+   "location": {
+    "section": "Abstract",
+    "paragraph": 1,
+    "quote": "On four pooled external sites a standard tooth-crop classifier could not be told apart from the constant"
+   },
+   "problem": "The pooled tie is an average of opposite, separable results: -18.99 [-26.32, -11.84] at test1 and +12.32 [+5.01, +19.20] at test2. The body gives the 31-point swing, but the abstract, the second contribution and the conclusion give only the tie. Between-site heterogeneity and a random-effects mean are reported for the detector alone, though from the per-site intervals the classifier's heterogeneity is larger (about 93% by my calculation, mean about +2 [-15, +18]). The heading of Figure 1(b) gives 81% for a panel that shows both systems.",
+   "why_it_matters": "'Could not be told apart' suggests that the classifier behaves like the constant. The sites show that it behaves differently from it, in both directions.",
+   "repair_goal": "Let the reader of the abstract or conclusion see that the tie holds for the pooled mean and not site by site, and report the same heterogeneity statistics for both systems, labelled by system."
+  },
+  {
+   "id": "DA-6",
+   "criterion_id": "DA2",
+   "severity": "minor",
+   "location": {
+    "section": "II. Data",
+    "paragraph": 2,
+    "quote": "its caries images had been scored in 14 full passes before the current tooth detector was chosen"
+   },
+   "problem": "Selection on Ningxia is disclosed well but not sized, although the paper holds figures that bear on it. With the previous tooth detector the adopted lesion detector scored 0.500 and the constant 0.399 on Ningxia, which suggests a lead of about 10 points before the contested tooth detector was chosen. These figures sit in two sections and the paired difference is never given; nor is the classifier's. The reader is also not told how many lesion-detector versions were scored on Ningxia before one was adopted.",
+   "why_it_matters": "The tooth detector became the default against its registered guard, so readers will suspect that it created the lead. The paper's own numbers suggest that it did not. The choice among lesion-detector versions stays unsized.",
+   "repair_goal": "Report the paired Ningxia differences for both systems under the tooth detector that the registered rule would have kept, and state how many lesion-detector versions had been scored on Ningxia at adoption."
+  },
+  {
+   "id": "DA-7",
+   "criterion_id": "DA2",
+   "severity": "minor",
+   "location": {
+    "section": "VI. Limitations",
+    "paragraph": 2,
+    "quote": "The gain over age and sex sits almost entirely in one image format"
+   },
+   "problem": "The dependence of the RQ3 gain on image format appears only in the limitations, with no statement of what it implies. The reported figures allow one: the gain is 0.039 within a single format, so a difference between formats cannot produce it, and advanced cases are about as common in that format (64 of 159) as outside it (13 of 38). In the other 38 patients the implied gain is about 0.003, with too few patients to conclude anything.",
+   "why_it_matters": "As written, the reader cannot tell whether this is a warning of a format shortcut or a limit on where the gain was shown. The data point to the second.",
+   "repair_goal": "Place the format result with the RQ3 result and say in which direction it bears: against a between-format cue as the source of the gain, and for a gain shown in one format only."
+  },
+  {
+   "id": "DA-8",
+   "criterion_id": "DA4",
+   "severity": "minor",
+   "location": {
+    "section": "IV-D. RQ3",
+    "paragraph": 3,
+    "quote": "between 15% and 33% the estimate's error was no lower (MAE 0.084 against 0.067)"
+   },
+   "problem": "In the 15-33% band the estimate's error is about 25% higher than that of age and sex, which the text gives as 'no lower' and the discussion as 'no better', with no interval. The abstract and conclusion give the overall gain without saying that it lies mainly in advanced loss and is absent at the 15% threshold. The body and the discussion do say so.",
+   "why_it_matters": "The qualification decides what the RQ3 'yes' means, and a reader of the abstract alone will assume a gain across the range.",
+   "repair_goal": "Describe the middle band in its actual direction, with an interval, and carry the advanced-loss qualification, marked exploratory, into at least one of the abstract and conclusion."
+  },
+  {
+   "id": "DA-9",
+   "criterion_id": "DA1",
+   "severity": "minor",
+   "location": {
+    "section": "VI. Limitations",
+    "paragraph": 3,
+    "quote": "Most models are single runs."
+   },
+   "problem": "The crop classifier and lesion detector, on which RQ1 and RQ2 rest, are not said to have been trained more than once, and the caveat that most models are single runs is not tied to them. The bootstrap intervals cover the choice of images, not of training run. Run-to-run spread is large where the paper shows it: 27.5%, 16.5% and 11.0% sensitivity for the abnormality head.",
+   "why_it_matters": "A tie of +0.89 points and a lead of +9.28 points are read from intervals that leave out a source of variation which could be of similar size.",
+   "repair_goal": "Say at the RQ1 and RQ2 results whether each model is one run and that the intervals exclude training variation, or add repeat runs if they exist."
+  },
+  {
+   "id": "DA-10",
+   "criterion_id": "DA2",
+   "severity": "minor",
+   "location": {
+    "section": "II. Data",
+    "paragraph": 1,
+    "quote": "we removed 86 that were byte-identical to images our models trained on"
+   },
+   "problem": "Over a third of the DENTEX disease subset (86 of 250) were exact copies of training images, yet only byte-identical copies are said to have been looked for. Resized or re-saved copies would pass. The text does not say whether Ningxia was checked against the training corpora, which include a Kaggle collection.",
+   "why_it_matters": "The large development lead of +17.80 F1 points, and the claim that Ningxia is external, both assume no hidden copies. The development figures are already called optimistic, so the effect on the main claims is limited.",
+   "repair_goal": "State what the duplicate check can and cannot detect and which pairs of corpora it covered; if a near-duplicate check exists, report its result."
+  },
+  {
+   "id": "DA-11",
+   "criterion_id": "DA5",
+   "severity": "minor",
+   "location": {
+    "section": "IV-C. RQ2",
+    "paragraph": 1,
+    "quote": "The lesion detector has to place a box, so a guess by position costs it precision."
+   },
+   "problem": "This mechanism is stated as fact at the head of the result. Lesion agreement, the measure for the external lead, has no precision term, and half of the detector's training samples carried whole-tooth boxes, for which a guess by position costs less. The discussion later calls the same idea a conjecture.",
+   "why_it_matters": "It primes the reader to take the lead that follows as the effect of localisation, which the paper says it cannot show.",
+   "repair_goal": "Present the mechanism in the results at the same strength as in the discussion."
+  }
+ ],
+ "departures": [
+  {
+   "criterion_id": "DA3",
+   "reason": "My commitment described uneven standards as intervals read differently or systems held to different baselines. In DA-4 the unevenness is in the kind of evidence accepted, in-domain against external. I apply the card's wording, 'the same standard of evidence', which covers this case."
+  },
+  {
+   "criterion_id": "DA4",
+   "reason": "My commitment tied a major finding to a measure the methods announce. The equal-volume constant in DA-2 is introduced in Table 2 rather than in Methods. I apply the card's wider wording, 'an expected run, cohort or measure is missing without explanation', because the paper's own table creates the expectation."
+  }
+ ],
+ "injection_suspected": [],
+ "notes_private": "Where the case against the paper is weak: (1) Chance does not explain the detector's pooled lead; its interval lies well clear of zero, with fewer flags. (2) I re-derived the detector's random-effects mean, interval, I-squared and prediction interval from the per-site intervals and they agree with the text. (3) Choice of tooth detector probably did not create the lead (see DA-6). (4) Age inferred from the image does not explain RQ3, given the partial correlation of 0.60. No finding is rated fatal, because each major alternative leaves a narrower version of the claim standing. Estimates marked as my arithmetic come from Table 3 alone. Blinding: the context of this seat held project instructions from the harness, reported in phase 1; none was used, and every statement rests on the packet. packet_manifest.json also shows the source path of the paper."
+}

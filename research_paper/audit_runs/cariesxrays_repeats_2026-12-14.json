@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-14",
+ "method": "MD5 of all 6,000 JPEGs of the CariesXrays release against outputs/stage1_switch/cariesxrays_val_1200.csv (stem,split). Post hoc; no model ran.",
+ "images": 6000,
+ "unique": 5992,
+ "repeated_pairs": 8,
+ "pairs_across_the_split": 4,
+ "validation_images_identical_to_a_training_image": [
+  "030480",
+  "030664",
+  "030454",
+  "030576"
+ ],
+ "pairs": [
+  [
+   "030494",
+   "030660"
+  ],
+  [
+   "030480",
+   "030659"
+  ],
+  [
+   "030398",
+   "030657"
+  ],
+  [
+   "030656",
+   "030664"
+  ],
+  [
+   "030454",
+   "030658"
+  ],
+  [
+   "030615",
+   "030662"
+  ],
+  [
+   "030576",
+   "030661"
+  ],
+  [
+   "030648",
+   "030663"
+  ]
+ ]
+}

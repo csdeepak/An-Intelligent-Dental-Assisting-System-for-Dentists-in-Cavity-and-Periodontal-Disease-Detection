@@ -1,0 +1,128 @@
+{
+  "packet_id": "pkt-aa8097f2",
+  "field": "Machine learning for medical imaging (dental radiography)",
+  "subfield": "Evaluation of tooth-level caries detection and radiographic bone-loss estimation on panoramic radiographs against image-blind baselines",
+  "venue": "IEEE-style engineering conference in India, venue undecided; six pages including references, no supplement",
+  "article_type": "empirical: evaluation paper with a negative result, a comparison of two detection approaches, and one pre-registered test",
+  "criteria_source": "No published review criteria were supplied for the venue, and its limits and required statements are marked as assumed in venue_profile.yaml. The criteria come from the paper type and the twenty dimensions of evaluation_rubric.md, calibrated to a six-page engineering conference that expects sound method and honest reporting. Severity words follow seat_protocol.md: fatal = cannot be repaired from evidence that exists; major = can be repaired and must be before the paper goes forward; minor = real but limited effect. A limitation the paper discloses is not a failure in itself; the question is whether the claims respect it.",
+  "cards": [
+    {
+      "seat": "journal_fit",
+      "criteria": [
+        {
+          "id": "JF1",
+          "criterion": "The first page states one answerable question, and why it matters, in terms an engineer who knows machine learning but no dentistry can recognise as their concern. FATAL: no engineering or computing question can be identified anywhere in the paper. MAJOR: the question, or its relevance to people who build or evaluate models, has to be inferred from the methods or results. MINOR: the question is clear but comes late, or is worded differently in the abstract, introduction and conclusion."
+        },
+        {
+          "id": "JF2",
+          "criterion": "Each listed contribution is something this reader can use or now knows (a baseline, a procedure, a measured result), points to the section, table or figure that supports it, and any negative result is presented as a finding with a stated consequence for practice. FATAL: no listed contribution is backed by a result the paper reports. MAJOR: a main contribution has no located evidence, is described as more than was reported, or the negative result is left without a consequence for the reader. MINOR: contributions overlap, or a pointer is missing or wrong."
+        },
+        {
+          "id": "JF3",
+          "criterion": "The paper stands alone within six pages: data, methods, results organised by research question, a limitations section, statements on data and code availability, ethics of using public patient images and AI assistance, and tables and figures that can be read from their captions. FATAL: a part needed to assess the main result is absent and the paper indicates it does not exist. MAJOR: limitations, data availability or ethics is missing, a main result depends on a document the reader is not given, or a main table or figure cannot be understood from its caption and the text. MINOR: formatting, ordering, density or length slips; the venue's limits are assumed, so a breach of them is never more than minor here."
+        },
+        {
+          "id": "JF4",
+          "criterion": "Statements of importance and of readiness for use in the title, abstract, introduction and conclusion are in proportion to a retrospective study on public datasets, and the abstract gives the main results with their reference values and uncertainty. FATAL: the paper's stated purpose is to offer a system ready for use, and nothing reported supports that. MAJOR: the abstract or conclusion presents importance or readiness that the body does not support, or omits the comparison value that gives a headline number its meaning. MINOR: an isolated promotional phrase, or a secondary number in the abstract without its reference."
+        }
+      ],
+      "serious_failure": "A contribution this venue's readers cannot find or cannot use: the question is only clinical, the negative result has no consequence for people who build or evaluate models, or the paper cannot be assessed without material outside its six pages. Not a failure at this venue: the absence of a new network architecture, of a prospective clinical study, or of a clinical-journal reporting checklist."
+    },
+    {
+      "seat": "methodology",
+      "criteria": [
+        {
+          "id": "ME1",
+          "criterion": "The image-blind baseline is fully specified, fitted on data separate from the images it is scored on, and given its strongest reasonable form; it and every model are scored on the same images, with the same matching rule and the same upstream stages, and differences in the number of positive outputs are reported or controlled. FATAL: model and baseline were scored under different images or rules for the main claim, and no matched comparison exists. MAJOR: an evidently stronger image-blind baseline is left out without a reason, the baseline is fitted on the evaluation data without saying so, or a measure that rises with the number of flags is interpreted without the flag counts. MINOR: a secondary comparison is not fully matched, or a baseline detail is missing but recoverable."
+        },
+        {
+          "id": "ME2",
+          "criterion": "For every cohort the paper says whether it served for training, tuning, model selection or testing only, at what unit it was split (patient, image or crop) and how duplicates were handled, and it uses words such as held-out, unseen and external accordingly. FATAL: the main claim rests only on images that were trained on or leaked, with no clean cohort to fall back on. MAJOR: reuse of an evaluation cohort for selection is not disclosed, or is disclosed while the claim is still worded as an untouched test; or crops of one radiograph sit on both sides of a split that supports a claim. MINOR: the split unit or duplicate check is unstated for a cohort that carries no main claim."
+        },
+        {
+          "id": "ME3",
+          "criterion": "Uncertainty is computed at the independent unit (patient or radiograph, not tooth or lesion), differences between systems are paired, multi-site results are shown per site with their heterogeneity, and the policy on multiple comparisons and on repeated training runs is stated. FATAL: the main conclusion disappears once the correct unit or the paper's own reported variation is applied. MAJOR: teeth or lesions are treated as independent for a main claim, a difference that cannot be separated from zero is analysed as equality, fixed-site pooling is used as evidence about new sites, or a single run is treated as a stable property of a method. MINOR: the interval type, number of resamples or multiplicity policy is missing for a secondary result."
+        },
+        {
+          "id": "ME4",
+          "criterion": "Where one detection approach is compared with another, everything that differed between them (task formulation, training data, upstream detector, operating threshold, model capacity) is listed, and an advantage is credited to a factor only if an ablation or control isolates it. FATAL: the main claim is that one factor caused the advantage, and no isolating evidence exists. MAJOR: an advantage is credited to one factor while others changed and this is not said where the claim is made. MINOR: a difference with little likely effect is not listed."
+        },
+        {
+          "id": "ME5",
+          "criterion": "For the pre-registered test, the outcome, comparators, success rule, split and the run to be reported were fixed before the test, the paper reports the result under that rule, states how the registration can be dated, declares every deviation, and labels later analyses exploratory; model and training details allow a rerun from the paper and its stated materials. FATAL: the rule or the test set changed after results were seen, and no result under the original rule is given. MAJOR: a deviation, an extra run or an extra pass over the test set is undisclosed, an exploratory analysis is offered as confirmation, or nothing lets a reader date the registration. MINOR: a training or software detail is missing that the stated materials would supply."
+        }
+      ],
+      "serious_failure": "A design that cannot answer the paper's own question: whether an output comes from the image or from a prior. That means no matched image-blind comparison, evaluation data that leaked into training with no clean cohort left, or a confirmatory claim whose rule was set after the result. Not a failure at this venue: single training runs, public data or registration in the authors' own repository, provided each is stated and the claims are sized to it."
+    },
+    {
+      "seat": "domain",
+      "criteria": [
+        {
+          "id": "DO1",
+          "criterion": "Standard quantities (micro and macro F1, AUC, mean absolute error, cluster bootstrap, random-effects mean, prediction interval) are defined and used correctly, any derivation holds under its stated assumptions, and any measure the authors define is given completely, including what it does not penalise. FATAL: an error in a derivation or measure invalidates the main result. MAJOR: a standard method is described or applied wrongly in support of a main claim, or a property of a custom measure that changes how the main result reads is not stated. MINOR: a notation slip, or an imprecise description with no effect on a result."
+        },
+        {
+          "id": "DO2",
+          "criterion": "Dental terms (caries, radiographic bone loss, periodontitis, tooth codes) are used as dentistry uses them, and for each label the paper says what was marked, on what evidence and by whom as far as the dataset reports it, and keeps a radiographic label distinct from a clinical diagnosis. FATAL: the label does not measure the thing the main claim is about. MAJOR: a radiographic label is presented as a diagnosis, stage or grade, or the source of the label behind a main claim is not given. MINOR: a loose term in a passage that carries no claim, or a missing label detail for a secondary cohort."
+        },
+        {
+          "id": "DO3",
+          "criterion": "The stated gap is real and its wording is limited to the search the authors describe, and the paper acknowledges where its central idea already exists in other fields. FATAL: the contribution is already established in this subfield and the paper adds no result to it. MAJOR: novelty is claimed in absolute terms with no search to support it, or an idea taken from another field is presented as the authors' own. MINOR: the scope of the search is described too vaguely to tell what it covered."
+        },
+        {
+          "id": "DO4",
+          "criterion": "The paper engages the kinds of prior work a specialist expects (caries detection and tooth numbering on panoramic radiographs, image-based bone-loss estimation, shortcut learning and input-ablated baselines, external validation in medical imaging), describes them fairly, and quotes earlier figures with the task and setting that produced them. FATAL: the question exists only because prior work is misdescribed. MAJOR: a whole kind of work that bears on a main claim is absent, or figures from different tasks or measures are set side by side as comparable. MINOR: one kind is covered thinly, which a six-page limit can explain."
+        }
+      ],
+      "serious_failure": "A central technical error in a measure, derivation or label, or a contribution the subfield already has. Includes a label that does not stand for the disease the claim names. Not a failure at this venue: brief related work, provided each needed kind of work is present and fairly described."
+    },
+    {
+      "seat": "perspective",
+      "criteria": [
+        {
+          "id": "PE1",
+          "criterion": "A reader who knows detectors, classifiers, F1 and confidence intervals but no dentistry can follow the main comparison: dental terms, the tooth-numbering scheme, the baseline and every non-standard measure are explained at or before first use, and each pipeline stage needed for a claim has a stated purpose. FATAL: the main comparison cannot be followed and the missing explanation cannot be supplied from anything the paper reports. MAJOR: a term or step needed for a main result is undefined, or is used in two senses. MINOR: a secondary term is unexplained, or a passage is so dense with numbers that its point must be searched for."
+        },
+        {
+          "id": "PE2",
+          "criterion": "The paper says what people, hospitals, devices and labelling practices its cohorts represent as far as the releases allow, which groups are missing (for example, people without disease), and where its argument assumes that disease frequency or location in these cohorts resembles that elsewhere. FATAL: the claimed reach rests on a population property the data lack altogether, and no narrower claim stands without it. MAJOR: a feature of cohort composition that changes how a main result reads is not stated, or a conclusion is addressed to a setting no cohort represents. MINOR: a cohort description is incomplete in a way that affects no claim."
+        },
+        {
+          "id": "PE3",
+          "criterion": "Advice offered to other researchers follows from what was tested, is concrete enough to apply to a different tooth-level or region-level task, and is marked as a proposal wherever it reaches beyond the evidence. FATAL: relevance beyond dental radiographs is the main claim and nothing reported supports it. MAJOR: a general rule for the field is stated as established from this study alone, or the advice cannot be carried out from what the paper gives. MINOR: the advice omits a practical condition, such as what data it needs or when it would not apply."
+        },
+        {
+          "id": "PE4",
+          "criterion": "The paper states who would use such outputs, what validation has and has not been done, what missed findings and false flags would mean for a patient, and that the images were obtained and used under terms that permit it. FATAL: the paper's central message promotes clinical use that has not been evaluated. MAJOR: validation status is missing, the error figures that matter to a patient are omitted or not interpreted, or the terms of use of a dataset behind a main claim are passed over. MINOR: the statement is present but generic, or is placed where a reader would miss it."
+        }
+      ],
+      "serious_failure": "An assumption that, once questioned, removes the claimed reach: for example, that the cohorts stand for patients in general, or that disease location in one labelled collection is a property of disease rather than of how the collection was gathered or labelled. Not a failure at this venue: the absence of a reader study or of patient involvement, provided the paper says so and claims no clinical benefit."
+    },
+    {
+      "seat": "devils_advocate",
+      "criteria": [
+        {
+          "id": "DA1",
+          "criterion": "For a result that a model does no better than an image-blind baseline, the paper rules out, tests or openly leaves standing the other explanations: a weakly trained model, upstream detection or numbering errors, noisy or habitual labels, a shift between cohorts, a measure that cannot register the difference, and too few cases to detect it. FATAL: one of these accounts for the whole central result, existing evidence cannot exclude it, and the claim needs it excluded. MAJOR: a live alternative to a main negative finding is never mentioned. MINOR: an alternative is named but not tied to the claim it weakens."
+        },
+        {
+          "id": "DA2",
+          "criterion": "For a result that a model does better than an image-blind baseline, the paper separates reading the disease from the other ways of winning: cues of device, image format or burned-in marks, inference of patient characteristics from the image, use of evaluation results in choosing the model, and more or different training data. FATAL: such a route accounts for the whole advantage and nothing reported can separate them, while the claim depends on the difference. MAJOR: a live route is not mentioned where the claim is made, or beating the baseline is taken as proof of reading disease. MINOR: the route is discussed, but its likely size or direction is left out when the data would give it."
+        },
+        {
+          "id": "DA3",
+          "criterion": "For each research question a reader can say which result would have counted against the paper's answer, the study had enough cases to produce that result, and the same standard of evidence is applied to the systems the authors favour and those they do not. FATAL: no possible outcome could have contradicted the central claim. MAJOR: intervals that include zero are read one way for one system and another way for another, or a question is answered with a test too small to have answered otherwise and this is not said. MINOR: the standard is consistent but never stated."
+        },
+        {
+          "id": "DA4",
+          "criterion": "Every run, seed, cohort, site, version and measure that the design implies is reported or accounted for, choices made after seeing results are marked as such, and unfavourable results appear beside the favourable ones they qualify. FATAL: the central result holds only in a selected subset, and the full set contradicts it. MAJOR: an expected run, cohort or measure is missing without explanation, or an unfavourable result that changes the main message appears only in the limitations. MINOR: a secondary omission, or a result reported in a place where its bearing on the claim is easy to miss."
+        },
+        {
+          "id": "DA5",
+          "criterion": "The answer given to each research question goes no further than its result: not shown is not turned into does not exist, the sites studied are not turned into any site, one hospital is not turned into a population, and a smaller error is not turned into a mechanism. FATAL: the central conclusion needs a generality nothing reported supports, and no narrower version of it would stand. MAJOR: an answer to a research question, in the abstract, discussion or conclusion, makes one of these steps without a qualifier. MINOR: a single sentence outruns its result but is correctly qualified elsewhere."
+        }
+      ],
+      "serious_failure": "A central claim with a live alternative explanation that the paper never addresses, in either direction: a negative result that could come from a weak model or an insensitive measure, or a positive result that could come from a shortcut, from selection on the evaluation data or from a change of training data. If the paper names the alternative and sizes its claim to it, the case against it is weaker and the seat should say so."
+    }
+  ]
+}

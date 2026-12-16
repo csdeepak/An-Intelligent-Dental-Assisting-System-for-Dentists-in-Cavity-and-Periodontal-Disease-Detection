@@ -1,0 +1,260 @@
+{
+ "items": [
+  {
+   "id": "N-1",
+   "verdict": "fixed",
+   "quote": "A tooth that is not found is lost to all three methods.",
+   "remaining": "The 2.3-point scenario is gone and the stable lead (+10.07 to +9.28) is used as evidence on missed teeth."
+  },
+  {
+   "id": "N-2",
+   "verdict": "fixed",
+   "quote": "At equal volume it leads by 15.18 points [12.58, 17.84].",
+   "remaining": "Recomputed: 0.240 - 0.399 x 1.28/5.79 = 15.18. 'Not enough' and 'did not suffice' are gone. See P-3 for the sentence that replaced them in V."
+  },
+  {
+   "id": "N-3",
+   "verdict": "fixed",
+   "quote": "It is the lesion detector's validation split, so only Ningxia is external to that detector.",
+   "remaining": "Contribution, IV-B, V and VII now agree with it."
+  },
+  {
+   "id": "N-4",
+   "verdict": "fixed",
+   "quote": "We propose publishing a tooth-level score beside the constant, fitted away from the test set, and beside the same constant placed on the teeth found, with flag counts for all, numbering accuracy, and results per site.",
+   "remaining": "The false 'so' is gone. The abstract and conclusion still name only the image-blind row (P-5)."
+  },
+  {
+   "id": "N-5",
+   "verdict": "fixed",
+   "quote": "The crop classifier led on its development data, could not be told apart from the placed constant on pooled Ningxia, with sites on both sides, and fell behind on CariesXrays.",
+   "remaining": ""
+  },
+  {
+   "id": "N-6",
+   "verdict": "fixed",
+   "quote": "against 0.136 for age and sex; an exploratory analysis places most of the gain in advanced cases.",
+   "remaining": ""
+  },
+  {
+   "id": "N-7",
+   "verdict": "fixed",
+   "quote": "Under the previous tooth detector, the second of two versions met it on Ningxia and on CariesXrays, its own validation split, and tied with both on DENTEX.",
+   "remaining": "The DENTEX figures under that tooth detector are not shown, so the tie with the classifier cannot be checked from the paper."
+  },
+  {
+   "id": "N-8",
+   "verdict": "partly",
+   "quote": "On DENTEX it costs the placed constant nothing overall: 60.0% of the carious teeth carry a listed code and it scores 0.630 by place, since a miscoded neighbour can also earn it a lesion.",
+   "remaining": "The Table 3 caption now states 479 marks. Why 479 and not 477 is not said, and 0.581, the score by code, is still missing from this sentence."
+  },
+  {
+   "id": "N-9",
+   "verdict": "fixed",
+   "quote": "against 92.8% of the marked teeth on DENTEX",
+   "remaining": "The 48 radiographs and the BRAR article's own task are restored too. Which Stage 4 run gave 0.35 is no longer said (P-6)."
+  },
+  {
+   "id": "N-10",
+   "verdict": "fixed",
+   "quote": "Diamonds, thick lines: random-effects mean and interval; dotted: prediction interval for a new site (the classifier's, -78 to +81, is cut).",
+   "remaining": "The axis now runs to 60, so the detector's interval is complete."
+  },
+  {
+   "id": "N-11",
+   "verdict": "partly",
+   "quote": "the system with more flags loses flags at random until the cohort totals match, in expectation.",
+   "remaining": "Matching unit and 'behind at every site' added. Not said: why no equal-volume figure is given for the adopted detector."
+  },
+  {
+   "id": "N-12",
+   "verdict": "fixed",
+   "quote": "the head that grades the abnormality did not reliably beat such a prior",
+   "remaining": ""
+  },
+  {
+   "id": "N-13",
+   "verdict": "fixed",
+   "quote": "That detector replaced one trained on Tufts alone, the *previous* tooth detector.",
+   "remaining": "'Widened' and 'extended by prevalence' are explained too."
+  },
+  {
+   "id": "N-14",
+   "verdict": "partly",
+   "quote": "We propose reporting tooth-level scores beside an image-blind row and flag counts.",
+   "remaining": "Abstract is down from 255 to 245 words. The text before the references grew again, from 5,373 to 5,518 words. I cannot check the page count."
+  },
+  {
+   "id": "R-1",
+   "verdict": "fixed",
+   "quote": "Outside its development data the classifier could not be told apart from the constant, once placed on the teeth in the image, on one cohort and was behind it on the other (Section IV-A).",
+   "remaining": ""
+  },
+  {
+   "id": "R-2",
+   "verdict": "fixed",
+   "quote": "*Numbering:* miscoded molars cost only the placed constant, so part of the lead may be an artefact of unknown size.",
+   "remaining": "See P-2 for the Tufts figure."
+  },
+  {
+   "id": "R-3",
+   "verdict": "partly",
+   "quote": "does a standard tooth-level caries classifier do better than a fixed answer that never looks for decay?",
+   "remaining": "'Best' is now limited to F1 everywhere. Small remainder: no equal-volume figure for the adopted detector and no reason given; no flag volume in the RQ1 answer; effect of a prior fitted elsewhere not sized."
+  },
+  {
+   "id": "R-7",
+   "verdict": "partly",
+   "quote": "Code, number checks and registrations are in the authors' repository",
+   "remaining": "The address (known open point); optimiser of Stages 1 to 3a; training settings of Stages 3b and 4."
+  },
+  {
+   "id": "R-8",
+   "verdict": "partly",
+   "quote": "neither their number nor the hospital is given",
+   "remaining": "Unchanged: X-ray units for Ningxia and CariesXrays, country and age for CariesXrays, sex, and case selection are neither given nor declared unreported."
+  },
+  {
+   "id": "R-9",
+   "verdict": "fixed",
+   "quote": "Its article grades this ratio divided by age; two examiners agreed at $\\kappa = 0.88$, and no measurement error is given.",
+   "remaining": "The article's own result is not given; not needed for RQ3."
+  },
+  {
+   "id": "R-11",
+   "verdict": "partly",
+   "quote": "That mean hides opposite results, 18.99 points behind at test1 and 12.32 ahead at test2 (Figure 1).",
+   "remaining": "V is repaired, but 'single sites went both ways' was cut from the abstract, so the abstract, contribution and conclusion now all carry only the pooled reading."
+  },
+  {
+   "id": "R-12",
+   "verdict": "fixed",
+   "quote": "had less error than age and sex, in exploratory analyses mainly for advanced cases in one image format.",
+   "remaining": "The effect of grouping by the true label is still not mentioned."
+  },
+  {
+   "id": "R-14",
+   "verdict": "partly",
+   "quote": "when the tooth detector changed, all three methods gained 18 to 19 points on Ningxia",
+   "remaining": "This implies the classifier was already about 1 to 2 points ahead, but its paired difference under the previous tooth detector is not given."
+  },
+  {
+   "id": "R-15",
+   "verdict": "partly",
+   "quote": "Four of the 1,200 are byte-identical to training images",
+   "remaining": "A new, honest disclosure, though whose training images is not said. The Kaggle set, UFBA-425 and re-saved copies for Ningxia and CariesXrays are still not covered."
+  },
+  {
+   "id": "R-16",
+   "verdict": "partly",
+   "quote": "since a miscoded neighbour can also earn it a lesion",
+   "remaining": "Same remainder as N-8: 0.581."
+  },
+  {
+   "id": "R-19",
+   "verdict": "fixed",
+   "quote": "but with 1.28 flags per image against 5.79.",
+   "remaining": ""
+  },
+  {
+   "id": "R-21",
+   "verdict": "not fixed",
+   "quote": "A position prior predicts from the tooth code alone.",
+   "remaining": "Unchanged: the data the priors are fitted on, the classes of the Stage 4b macro-F1, and plain words for 'deep caries' and 'apical lesion'."
+  },
+  {
+   "id": "R-23",
+   "verdict": "not fixed",
+   "quote": "On the 48 test radiographs with an abnormality its average precision was 0.35, against 0.25 for a position prior",
+   "remaining": "No interval here, none paired for 0.772 against 0.483, and no word on resampling within sites. The default Stage 4 run is no longer identified."
+  },
+  {
+   "id": "R-24",
+   "verdict": "fixed",
+   "quote": "It met the rule and replaced an earlier model (Table 1)",
+   "remaining": ""
+  },
+  {
+   "id": "R-25",
+   "verdict": "not fixed",
+   "quote": "On CariesXrays it was 22.42 points behind [20.18, 24.62], and 3.51 at equal flag volume.",
+   "remaining": "No interval for 3.51 or for the bone-loss comparison."
+  },
+  {
+   "id": "R-29",
+   "verdict": "fixed",
+   "quote": "micro-averaged by tooth code.",
+   "remaining": "Captions still read 'Table 2*.' and 'Table 3*.' in my copy; check the typeset version."
+  },
+  {
+   "id": "R-30",
+   "verdict": "not fixed",
+   "quote": "In our own non-systematic review of 117 papers in 2026",
+   "remaining": "Sources and selection; 'in 2026' is ambiguous."
+  },
+  {
+   "id": "R-33",
+   "verdict": "not fixed",
+   "quote": "The DENTEX, Ningxia and BRAR articles report ethics approval.",
+   "remaining": "CariesXrays is still not covered or declared unverified. See P-4."
+  }
+ ],
+ "new_problems": [
+  {
+   "id": "P-1",
+   "severity": "minor",
+   "location": "VI Caries, against IV-A, I and the abstract",
+   "quote": "the classifier's lesion agreement against the constant's under the current tooth detector",
+   "problem": "The limitations now say that this comparison was chosen after the main results had been read. It is what the introduction calls the main contribution, and it gives both classifier figures in the abstract (+0.89, -22.42). Nothing beside Table 3, in the contribution, in the RQ1 answer or in the abstract says so, while the bone-loss part is carefully labelled registered or exploratory.",
+   "why_it_matters": "The disclosure is honest but is the second of seven items in one list. I rate it minor because the result is negative and, from the reported gains, the classifier was about level with the constant under the previous tooth detector too.",
+   "repair_goal": "One clause beside Table 3 and in the RQ1 answer, with the classifier's paired difference under the previous tooth detector (this also closes R-14)."
+  },
+  {
+   "id": "P-2",
+   "severity": "minor",
+   "location": "III-D Numbering",
+   "quote": "On the Tufts test split this befell 80 of 939 first and second molars, while 92 were not found.",
+   "problem": "(a) 80 of the 847 molars found is 9.4%, but Table 1 implies that about 29% of all teeth found on Tufts are miscoded or uncoded (89.3% found, 63.5% found and numbered). The two fit only if a swap between listed codes is not counted, which is not said. (b) The consequence is not drawn. If Ningxia had the Tufts rate and nothing were offset, the constant would reach about 0.65 (0.591 x 847/767) and the lead would be about 3 points. Tufts also trains Stages 1 and 2, so the rate on Ningxia may be higher. The text draws only the reassuring DENTEX reading, which is in-domain.",
+   "why_it_matters": "A careful reader will do this sum and find that the paper left it out. 'Unknown size' is right, but the paper now holds a figure that shows the size could be large. The sign of the lead is not at risk, because it comes with 39% fewer flags.",
+   "repair_goal": "Define what is counted, and say in one clause that at the Tufts rate the loss before any offset would be about 6 points."
+  },
+  {
+   "id": "P-3",
+   "severity": "minor",
+   "location": "V RQ2",
+   "quote": "Trained on lesion boxes alone it found the most lesions per flag, so locating lesions may be what helps; but data and network changed too",
+   "problem": "True by my arithmetic on Ningxia under the previous tooth detector (0.56 per flag, against 0.39 for the adopted version and 0.21 for the constant), but none of these figures is printed and the cohort and tooth detector are not named. The version with the most lesions per flag also has by far the fewest flags, and the hit rate usually rises as flags fall. The counter-evidence in IV-B, 0.086 on DENTEX, is not weighed.",
+   "why_it_matters": "The only evidence offered for a mechanism is not in the results. The hedge 'may be' keeps it acceptable.",
+   "repair_goal": "Print the per-flag figures in IV-B, name the cohort, and mention DENTEX in the same sentence."
+  },
+  {
+   "id": "P-4",
+   "severity": "minor",
+   "location": "Data, Code and Ethics",
+   "quote": "All datasets are available for research",
+   "problem": "The next sentence says that no licence was found for CariesXrays or the Kaggle set, so permission for research is asserted for data whose terms are unknown. The statement that the data are de-identified was cut.",
+   "why_it_matters": "A licence claim contradicts itself, and the ethics statement lost its main ground.",
+   "repair_goal": "Say 'publicly released' and restore 'de-identified' where the releases state it."
+  },
+  {
+   "id": "P-5",
+   "severity": "minor",
+   "location": "V What to report; Abstract; VII",
+   "quote": "Scores on dental radiographs should be published with an image-blind row.",
+   "problem": "V recommends two rows, and it was the placed one that removed the classifier's lead. The conclusion names only the blind row and says 'should' where V says 'we propose'. The earlier statement of what the row needs (tooth-coded training labels) was cut, which reopens part of R-28; the placed row also needs a tooth finder and numbering.",
+   "why_it_matters": "The take-home line recommends the weaker half of the proposal, in stronger words.",
+   "repair_goal": "Name both rows in the conclusion, word it as a proposal, and restore the half-sentence on data needed."
+  },
+  {
+   "id": "P-6",
+   "severity": "minor",
+   "location": "I; IV-C; IV-D",
+   "quote": "The label is radiographic and patient-level, not a periodontitis diagnosis, stage or grade.",
+   "problem": "Cuts left loose ends. 'Periodontitis' and 'staging' are no longer explained anywhere. 'Beside such answers' in the last paragraph of I points back two paragraphs, over the bone-loss paragraph. The run behind the Stage 4 average precision is not named after three runs are listed. The 15% and 33% cut-offs are now cited to a study that used them, not to their origin.",
+   "why_it_matters": "The stated readers know no dentistry.",
+   "repair_goal": "A few words each: 'periodontitis, the gum disease behind bone loss'; 'beside answers that never look for decay'; the run; the original source if space allows."
+  }
+ ],
+ "recommendation": "minor",
+ "reason": "No fatal or major problem remains: N-1 and N-2 are fixed and the new figures check. Of the ten blocking items, seven are closed (R-1, R-2, R-4, R-5, R-6, R-9, R-10). R-7 stays open until the repository address is in the paper. R-3 and R-8 have small remainders that a sentence each would close. The six new problems are minor and come mostly from shortening. The abstract, contributions, discussion and conclusion say no more than the results, except that the conclusion words the proposal more strongly than V (P-5) and that the after-the-fact status of the main caries comparison is told only in the limitations (P-1). All repairs are wording; none needs a new run."
+}

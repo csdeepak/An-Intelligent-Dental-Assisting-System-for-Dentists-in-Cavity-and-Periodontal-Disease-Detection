@@ -10300,3 +10300,68 @@ manuscript now carries is from 2026-10-11g, -i and -j — and one new check, on 
   - **Before upload:** one pdfLaTeX build and an IEEE PDF eXpress check; confirm the 2027 page
     limit and fee.
   - **Not done:** no independent reader has reviewed the cut.
+
+## 2026-12-14 — Six-page paper restructured and reviewed; four repeats across the CariesXrays split; the external comparison at equal flag volume
+
+- **What was done:**
+  - The six-page cut (`research_paper/paper_conecct.md`) was restructured with the RCE skill
+    (`3e4411f`, mode `restructure`), outline approved by the owner. Source is now
+    `research_paper/conecct/paper_tagged.md`.
+  - An isolated integrity checker (three rounds before review, three after), a blind reader and a
+    five-seat review panel read it. Decision of the panel: **major revision**, no fatal finding;
+    14 major and 37 minor findings. Two further rechecks by a fresh reviewer: no major problem left.
+  - Five authors (PES University) are in the author block of all manuscripts (`a691880`).
+- **Dataset / config:** no model was trained or run. Every new figure is recomputed from saved
+  per-image counts by `research_paper/tools/derive_conecct.py`, which stops unless the published
+  figures reproduce first. 10,000 resamples, seed 42, image as the unit. **Post hoc, all of it.**
+- **Metrics:**
+  - **Equal flag volume** (the system with more flags loses flags at random; harsh on that system):
+
+    | Classifier minus placed constant, lesion agreement | As scored | Equal volume |
+    |---|---|---|
+    | CariesXrays | -22.42 [-24.62, -20.18] | **-3.51 [-5.38, -1.61]** |
+    | Ningxia, pooled | +0.89 [-3.86, +5.57] | **-12.53 [-16.53, -8.49]** (behind at all four sites, separably at three) |
+    | DENTEX | +17.12 [+12.15, +21.89] | -8.01 [-12.33, -3.61] |
+
+  - **Lesions found per flag**, classifier / placed constant / lesion detector: Ningxia 0.20 / 0.25 /
+    0.47; CariesXrays 0.18 / 0.20 / 0.82; DENTEX 0.27 / 0.31 / 0.47.
+  - **Across the four Ningxia sites** the classifier's difference has I² 92.8%, mean +1.66
+    [-15.08, +18.40] (the detector's is 81.0%, +9.61, published before).
+  - **Lever B single-corpus arm on Ningxia** (previous tooth detector): -15.89 [-19.63, -12.12] behind
+    the constant as scored, with 1.28 flags per image against 5.79; **+15.18 [+12.58, +17.84] at
+    equal volume**. On DENTEX +2.42 [-0.07, +4.97], not separable.
+  - **First and second molars only**, share of flags that are carious on DENTEX: lesion detector 47.2%
+    (178/377), classifier 30.9% (249/807), placed constant 25.9% (277/1,069).
+  - **BRAR, 15-33% band:** the estimate errs more than age and sex, +0.016 [-0.001, +0.034].
+- **Key decision or insight:**
+  - **Four of the 1,200 CariesXrays validation images are byte-identical to training images** of the
+    lesion detector (030480, 030664, 030454, 030576; the release holds 8 repeated pairs, 4 across
+    our split). Earlier checks compared file names, or CariesXrays with other corpora. Effect:
+    the detector's lead is +15.37 without them against +15.38. Every other figure on that split
+    (Lever 2 and Lever B AP included) was computed with them and has not been redone.
+  - **Most of the classifier's 22-point deficit on CariesXrays is flag volume.** The 7 Dec six-page
+    text said volume could not explain it and argued from the constant having more flags; more
+    flags help the constant, so that reasoning ran backwards.
+  - **Miscoded and missed molars are different costs.** A missed tooth is lost to every arm; only a
+    found tooth with a wrong or no code costs the constant alone. On the Tufts test split that is
+    80 of 939 first and second molars; on Ningxia it cannot be measured (no tooth codes). At the
+    Tufts rate the constant on Ningxia would gain about 6 points and leave the lead at about 3,
+    before lesions it earns through a miscoded neighbour.
+  - **Wrong in the longer papers, not changed there:**
+    - "five repairs ... under a rule fixed in advance" (`paper/paper.md`, `research_paper/paper.md`):
+      three were tested under the plan, two had failed before it was written, and the plan and its
+      results share one commit (`b799f8c`);
+    - the 46.3 / 28.4 / 21.8% molar comparison (`research_paper/paper.md`) mixes third molars with
+      first and second, and takes the constant before teeth are found.
+  - **Venue:** CONECCT 2027 moved to a 30 Apr 2027 deadline and a 15 Jun notification, after the
+    April results. ICICI 2027 (paper 11 Jan, decision 8 Feb, 5th edition) is the one venue found
+    that decides before April. Read on the official sites, 14 Dec.
+- **Source:** `research_paper/conecct/derived_2026-12-14.json`, `flags_per_image.json`;
+  `research_paper/audit_runs/cariesxrays_repeats_2026-12-14.json`; reports in
+  `research_paper/conecct/reviews/`; `docs/session-memory/2026-12-14-six-page-restructure-and-review.md`.
+- **Follow-ups:**
+  - **Authors:** Q-001 to Q-005 in `research_paper/conecct/open_issues.md`; the venue.
+  - Carry the two corrections, the repeats and the equal-volume figures into the 14-page paper
+    before it becomes the journal version.
+  - Saving flagged tooth codes per image in the next external run would let "leans on position" and
+    "does not transfer" be told apart.

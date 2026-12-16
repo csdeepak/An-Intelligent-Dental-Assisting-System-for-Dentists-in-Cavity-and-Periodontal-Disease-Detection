@@ -1,0 +1,26 @@
+{
+ "seat": "journal_fit",
+ "phase": "commitment",
+ "plan": [
+  {
+   "criterion_id": "JF1",
+   "how_judged": "Read the title, abstract and first page as an ML engineer with no dentistry. Look for one stated question, in the form of whether panoramic caries and bone-loss models read the image or exploit label priors, tested against image-blind baselines, and a stated reason this matters to people who build or evaluate models (shortcut learning, baseline discipline, evaluation validity). Satisfied if the question is answerable yes/no or by a number, appears on page one, and is worded consistently in abstract, introduction and conclusion, with dental terms explained in a clause.",
+   "fails_when": "FATAL if no engineering or evaluation question can be identified anywhere. MAJOR if the question or its relevance to model builders must be inferred from the methods or results, or is framed only as a clinical problem. MINOR if it is clear but arrives late or is worded differently in abstract, introduction and conclusion."
+  },
+  {
+   "criterion_id": "JF2",
+   "how_judged": "List each stated contribution and check that it is a usable baseline, procedure or measured result, and that it points to a section, table or figure that holds the supporting numbers. Check that the paper's claims in the contribution list match what the tables report (no more). For any negative or null result (e.g. the model not beating the image-blind baseline), look for it being framed as a finding with an explicit consequence for how others should evaluate or report such models.",
+   "fails_when": "FATAL if no listed contribution is backed by a reported result. MAJOR if a main contribution has no located evidence, is described as stronger than reported, or a negative result is stated with no consequence for the reader. MINOR if contributions overlap or a pointer is missing or wrong."
+  },
+  {
+   "criterion_id": "JF3",
+   "how_judged": "Check, within six pages, for: dataset description and splits; methods sufficient to follow; results organised by research question; a limitations section; data and code availability statements; ethics statement on public patient images; disclosure of AI assistance; tables and figure understandable from captions plus text. Check that no main result relies on an appendix, repository file or document the reader is not given. Length and venue-format breaches are assumed possible and treated as minor only.",
+   "fails_when": "FATAL if a part needed to assess the main result is absent and the paper indicates it does not exist. MAJOR if limitations, data/code availability, or ethics is missing, a main result depends on an unprovided document, or a main table or figure cannot be understood from caption and text. MINOR for formatting, ordering, density or length slips."
+  },
+  {
+   "criterion_id": "JF4",
+   "how_judged": "Read title, abstract, introduction and conclusion for importance and readiness language and compare to a retrospective study on public datasets. Check that the abstract gives the main results with their reference values (the image-blind baseline score alongside the model score) and uncertainty (intervals or seeds). Check the conclusion does not say deployable, clinically ready, or system-level validated beyond what was tested.",
+   "fails_when": "FATAL if the stated purpose is to offer a system ready for use and nothing supports it. MAJOR if abstract or conclusion claims importance or readiness the body does not support, or a headline number appears without its comparison value. MINOR for an isolated promotional phrase or a secondary abstract number lacking its reference."
+  }
+ ]
+}

@@ -1,0 +1,1877 @@
+{
+  "sources": [
+    {
+      "id": "SRC-001",
+      "cite_key": "zech2018variable",
+      "title": "Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study",
+      "authors": [
+        "Zech, John R.",
+        "Badgeley, Marcus A.",
+        "Liu, Manway",
+        "Costa, Anthony B.",
+        "Titano, Joseph J.",
+        "Oermann, Eric Karl"
+      ],
+      "year": 2018,
+      "venue": "PLOS Medicine",
+      "doi": "10.1371/journal.pmed.1002683",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "partial",
+      "establishes": [
+        {
+          "statement": "sorting by hospital alone scored AUC 0.861 because prevalence differed",
+          "support_quote": "The prevalence of pneumonia was high enough at MSH (34.2%) relative to NIH and IU (1.2% and 1.0%) that merely sorting by hospital system achieved an AUC of 0.861",
+          "location": "abstract, PMID 30399157; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "unequal prevalence between training sites raised internal but not external scores",
+          "support_quote": "When models were trained on pooled data from sites with different pneumonia prevalence, they performed better on new pooled data from these sites but not on external data.",
+          "location": "abstract, PMID 30399157; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "hospital prevalence alone",
+          "support_quote": "A trivial model that ranked cases based only on the average pneumonia prevalence in each hospital system achieved AUC 0.861",
+          "location": "abstract, PMID 30399157; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-002",
+      "cite_key": "geirhos2020shortcut",
+      "title": "Shortcut learning in deep neural networks",
+      "authors": [
+        "Geirhos, Robert",
+        "Jacobsen, Jörn-Henrik",
+        "Michaelis, Claudio",
+        "Zemel, Richard",
+        "Brendel, Wieland",
+        "Bethge, Matthias",
+        "Wichmann, Felix A."
+      ],
+      "year": 2020,
+      "venue": "Nature Machine Intelligence",
+      "doi": "10.1038/s42256-020-00257-z",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "shortcuts pass benchmarks and fail elsewhere",
+          "support_quote": "Shortcuts are decision rules that perform well on standard benchmarks but fail to transfer to more challenging testing conditions",
+          "location": "abstract (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Shortcut learning in deep neural networks",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-003",
+      "cite_key": "goyal2017making",
+      "title": "Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering",
+      "authors": [
+        "Goyal, Yash",
+        "Khot, Tejas",
+        "Summers-Stay, Douglas",
+        "Batra, Dhruv",
+        "Parikh, Devi"
+      ],
+      "year": 2017,
+      "venue": "2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "doi": "10.1109/cvpr.2017.670",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "not_found",
+            "match_score": null
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "language priors let VQA models ignore the image",
+          "support_quote": "inherent structure in our world and bias in our language tend to be a simpler signal for learning than visual modalities, resulting in models that ignore visual information, leading to an inflated sense of their capability",
+          "location": "abstract, arXiv:1612.00837 (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "the benchmark was rebalanced",
+          "support_quote": "we balance the popular VQA dataset by collecting complementary images",
+          "location": "abstract, arXiv:1612.00837 (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Making the V in VQA matter: Elevating the role of image understanding in visual question answering",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-004",
+      "cite_key": "poliak2018hypothesis",
+      "title": "Hypothesis Only Baselines in Natural Language Inference",
+      "authors": [
+        "Poliak, Adam",
+        "Naradowsky, Jason",
+        "Haldar, Aparajita",
+        "Rudinger, Rachel",
+        "Van Durme, Benjamin"
+      ],
+      "year": 2018,
+      "venue": "Proceedings of the Seventh Joint Conference on Lexical and\n          Computational Semantics",
+      "doi": "10.18653/v1/s18-2023",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "hypothesis-only baseline",
+          "support_quote": "We propose a hypothesis only baseline for diagnosing Natural Language Inference (NLI). [...] assessing entailment relations while ignoring the provided context is a degenerate solution.",
+          "location": "abstract, arXiv:1805.01042 (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Hypothesis only baselines in natural language inference",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-005",
+      "cite_key": "krois2021generalizability",
+      "title": "Generalizability of deep learning models for dental image analysis",
+      "authors": [
+        "Krois, Joachim",
+        "Garcia Cantu, Anselmo",
+        "Chaurasia, Akhilanand",
+        "Patil, Ranjitkumar",
+        "Chaudhari, Prabhat Kumar",
+        "Gaudin, Robert",
+        "Gehrung, Sascha",
+        "Schwendicke, Falk"
+      ],
+      "year": 2021,
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-021-85454-5",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "partial",
+      "establishes": [
+        {
+          "statement": "F1 54.1 to 32.7 at a second centre",
+          "support_quote": "Models trained only on Charité images showed a (mean ± SD) F1-score of 54.1 ± 0.8% on Charité and 32.7 ± 0.8% on KGMU data",
+          "location": "abstract; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "F1 at home and at a second centre",
+          "support_quote": "models trained only on Charité images showed a (mean ± SD) F1-score of 54.1 ± 0.8% if evaluated on Charité test data and 32.7 ± 0.8% on KGMU test data",
+          "location": "abstract; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Generalizability of deep learning models for dental image analysis",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-006",
+      "cite_key": "chang2020deep",
+      "title": "Deep Learning Hybrid Method to Automatically Diagnose Periodontal Bone Loss and Stage Periodontitis",
+      "authors": [
+        "Chang, Hyuk-Joon",
+        "Lee, Sang-Jeong",
+        "Yong, Tae-Hoon",
+        "Shin, Nan-Young",
+        "Jang, Bong-Geun",
+        "Kim, Jo-Eun",
+        "Huh, Kyung-Hoe",
+        "Lee, Sam-Sun",
+        "Heo, Min-Suk",
+        "Choi, Soon-Chul",
+        "Kim, Tae-Il",
+        "Yi, Won-Jin"
+      ],
+      "year": 2020,
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-020-64509-z",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "lookup_verified": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": []
+      },
+      "read_depth": "partial",
+      "establishes": [
+        {
+          "statement": "bone level, CEJ and teeth traced; percentage of loss",
+          "support_quote": "the percentage rate analysis of the radiographic bone loss combined the tooth long-axis with the periodontal bone and CEJ levels",
+          "location": "full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "compared with radiologists' stages",
+          "support_quote": "The Pearson correlation coefficient of the automatic method with the diagnoses by radiologists was 0.73 overall for the whole jaw",
+          "location": "full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "15% and 33% cut-offs of staging",
+          "support_quote": "(2) if the RBL was between 15% and 33% (in the coronal third of the root), it was classified as the stage two",
+          "location": "full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Deep Learning Hybrid Method to Automatically Diagnose Periodontal Bone Loss and Stage Periodontitis",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-007",
+      "cite_key": "krois2019deep",
+      "title": "Deep Learning for the Radiographic Detection of Periodontal Bone Loss",
+      "authors": [
+        "Krois, Joachim",
+        "Ekert, Thomas",
+        "Meinhold, Leonie",
+        "Golla, Tatiana",
+        "Kharbot, Basel",
+        "Wittemeier, Agnes",
+        "Dörfer, Christof",
+        "Schwendicke, Falk"
+      ],
+      "year": 2019,
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-019-44839-3",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "lookup_verified": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": []
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "image segments judged against six dentists",
+          "support_quote": "For comparison, six dentists assessed the image segments for PBL.",
+          "location": "abstract, PMID 31186466 (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Deep Learning for the Radiographic Detection of Periodontal Bone Loss",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-008",
+      "cite_key": "lipton2014optimal",
+      "title": "Optimal Thresholding of Classifiers to Maximize F1 Measure",
+      "authors": [
+        "Lipton, Zachary C.",
+        "Elkan, Charles",
+        "Naryanaswamy, Balakrishnan"
+      ],
+      "year": 2014,
+      "venue": "Lecture Notes in Computer Science",
+      "doi": "10.1007/978-3-662-44851-9_15",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "lookup_verified": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": []
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "F1-optimal threshold is half the optimal F1",
+          "support_quote": "the optimal threshold is half the optimal F1 score",
+          "location": "abstract (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Optimal Thresholding of Classifiers to Maximize F1 Measure",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-009",
+      "cite_key": "hamamci2023dentex",
+      "title": "DENTEX: Dental Enumeration and Tooth Pathosis Detection Benchmark for Panoramic X-ray",
+      "authors": [
+        "Hamamci, Ibrahim Ethem",
+        "Er, Sezgin",
+        "Simsar, Enis",
+        "Sekuboyina, Anjany",
+        "others"
+      ],
+      "year": 2023,
+      "venue": null,
+      "doi": "10.48550/arXiv.2305.19112",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "not_found",
+            "match_score": null
+          },
+          {
+            "index": "arxiv",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [
+          {
+            "field": "first_author",
+            "values": {
+              "openalex": "hamamcı",
+              "arxiv": "hamamci"
+            },
+            "minor": false
+          }
+        ],
+        "lookup_verified": true
+      },
+      "read_depth": "partial",
+      "establishes": [
+        {
+          "statement": "DENTEX dataset",
+          "support_quote": "fully annotated quadrant-enumeration-diagnosis data, inclusive of four different diagnoses",
+          "location": "abstract; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "one X-ray unit, age 12 and over",
+          "support_quote": "All images were captured with a VistaPano S X-ray unit (made by Dürr Dental, Germany) from patients aged 12 years and older.",
+          "location": "abstract; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "three hospitals in Türkiye, ethics approval",
+          "support_quote": "the scans were randomly selected from the database of three hospitals in Türkiye, and full ethics committee approval was obtained for their use",
+          "location": "abstract; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "students marked, one of two experts checked",
+          "support_quote": "Each image was first annotated by final-year dental students. Subsequently, these annotations were independently verified and corrected by one of two expert dentists",
+          "location": "abstract; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "DENTEX: Dental Enumeration and Tooth Pathosis Detection Benchmark for Panoramic X-ray",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "openalex",
+        "observations": [
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": [
+        "metadata_conflict",
+        "preprint"
+      ],
+      "arxiv_id": "2305.19112"
+    },
+    {
+      "id": "SRC-010",
+      "cite_key": "li2024multicenter",
+      "title": "A Multi-center Dental Panoramic Radiography Image Dataset for Impacted Teeth, Periodontitis, and Dental Caries: Benchmarking Segmentation and Classification Tasks",
+      "authors": [
+        "Li, Xiang",
+        "Ma, Xuan",
+        "Zhao, Yibai",
+        "Hu, Jingjing",
+        "Liu, Jie",
+        "Yang, Zhicheng",
+        "Han, Fangkai",
+        "Zhang, Jie",
+        "Liu, Weifan",
+        "Zhou, Zhongwei"
+      ],
+      "year": 2024,
+      "venue": "Journal of Imaging Informatics in Medicine",
+      "doi": "10.1007/s10278-024-00972-8",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "partial",
+      "establishes": [
+        {
+          "statement": "three-hospital dataset",
+          "support_quote": "our dataset comprises three datasets obtained from different hospitals.",
+          "location": "abstract, PMC11031544; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "sites against hospitals",
+          "support_quote": "test2 and the training set are from the same center, and the remaining three are cross-center testing sets from different centers",
+          "location": "abstract, PMC11031544; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "adults only",
+          "support_quote": "Images of patients below the age of 18, images with excessive noise or blurred vision, and images with severe distortion are excluded from the study.",
+          "location": "abstract, PMC11031544; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "two further dentists reviewed",
+          "support_quote": "two additional dentists conducted a review and made necessary modifications to the annotated images",
+          "location": "abstract, PMC11031544; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "ethics approval",
+          "support_quote": "The acquisition process of this dataset is fully ethical and has been approved by the Medical Ethics Review Committee of the General Hospital of Ningxia Medical University",
+          "location": "abstract, PMC11031544; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "two dentists outlined the lesions",
+          "support_quote": "performed the manual annotation by outlining closed curves along the contours of impacted teeth, areas affected by caries, and positions of bone absorption",
+          "location": "abstract, PMC11031544; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "how many",
+          "support_quote": "Two independent dentists, one of them is a university professor with 25 years of clinical experience",
+          "location": "abstract, PMC11031544; added quotes from the full text (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "A Multi-center Dental Panoramic Radiography Image Dataset for Impacted Teeth, Periodontitis, and Dental Caries: Benchmarking Segmentation and Classification Tasks",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-011",
+      "cite_key": "chen2024cariesxrays",
+      "title": "CariesXrays: Enhancing Caries Detection in Hospital-Scale Panoramic Dental X-rays via Feature Pyramid Contrastive Learning",
+      "authors": [
+        "Chen, Bingzhi",
+        "Fu, Sisi",
+        "Liu, Yishu",
+        "Pan, Jiahui",
+        "Lu, Guangming",
+        "Zhang, Zheng"
+      ],
+      "year": 2024,
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "doi": "10.1609/aaai.v38i20.30196",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "partial",
+      "establishes": [
+        {
+          "statement": "6,000 images from 5,380 patients; 4,800 / 1,200 split by image",
+          "support_quote": "the CariesXrays dataset encompasses a total of 6,000 panoramic dental X-ray images obtained from 5,380 distinct patients. [...] a training set containing 4,800 images and a test set comprising 1,200 images",
+          "location": "full text, AAAI proceedings PDF (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "who annotated",
+          "support_quote": "all meticulously annotated by dental professionals",
+          "location": "full text, AAAI proceedings PDF (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "CariesXrays: Enhancing Caries Detection in Hospital-Scale Panoramic Dental X-rays via Feature Pyramid Contrastive Learning",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-012",
+      "cite_key": "xia2025brar",
+      "title": "BRAR-anchored multimodal dataset of panoramic radiographs for periodontal bone resorption grading",
+      "authors": [
+        "Xia, Yiru",
+        "Li, Zhi",
+        "Lin, Zhikai",
+        "Wang, Shuai",
+        "Wang, Yaqi",
+        "Xie, Yufeng"
+      ],
+      "year": 2025,
+      "venue": "Scientific Data",
+      "doi": "10.1038/s41597-025-06400-y",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "lookup_verified": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": []
+      },
+      "read_depth": "partial",
+      "establishes": [
+        {
+          "statement": "1,104 patients, one hospital",
+          "support_quote": "A total of 1104 patients who underwent routine dental examination including panoramic radiography at Shanghai Stomatological Hospital",
+          "location": "full text, PMC12830377 (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "the label: worst-tooth bone loss over root length",
+          "support_quote": "BL denotes radiographic bone loss (the vertical distance from the cemento-enamel junction (CEJ) to the alveolar crest for the tooth with the greatest loss on the panoramic radiograph)",
+          "location": "full text, PMC12830377 (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "examiner agreement on the grade",
+          "support_quote": "inter-rater agreement between the two attending physicians was evaluated using Cohen’s kappa statistic, yielding a value of 0.88",
+          "location": "full text, PMC12830377 (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "ages, ethics approval",
+          "support_quote": "(4) ages ranging from 18 to 75 years. This study received formal approval from the Institutional Ethics Committee of Shanghai Stomatological Hospital",
+          "location": "full text, PMC12830377 (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "what the examiners assessed",
+          "support_quote": "To ensure reliability of radiographic assessments, inter-rater agreement between the two attending physicians was evaluated using Cohen’s kappa statistic, yielding a value of 0.88",
+          "location": "full text, PMC12830377 (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "one X-ray unit",
+          "support_quote": "Panoramic images were acquired using Panoramic radiography machine (Oc 200D, DEXIS, Envista, USA)",
+          "location": "full text, PMC12830377 (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "ratio divided by age",
+          "support_quote": "defined as BRAR = (BL/RL)/Age",
+          "location": "full text, PMC12830377 (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "BRAR-anchored multimodal dataset of panoramic radiographs for periodontal bone resorption grading",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-013",
+      "cite_key": "panetta2022tufts",
+      "title": "Tufts Dental Database: A Multimodal Panoramic X-Ray Dataset for Benchmarking Diagnostic Systems",
+      "authors": [
+        "Panetta, Karen",
+        "Rajendran, Rahul",
+        "Ramesh, Aruna",
+        "Rao, Shishir",
+        "Agaian, Sos"
+      ],
+      "year": 2022,
+      "venue": "IEEE Journal of Biomedical and Health Informatics",
+      "doi": "10.1109/JBHI.2021.3117575",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [
+          {
+            "field": "year",
+            "values": {
+              "crossref": 2022,
+              "openalex": 2021,
+              "semantic_scholar": 2021
+            },
+            "minor": true
+          }
+        ],
+        "lookup_verified": true
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "Tufts dataset",
+          "support_quote": "This dataset consists of 1000 panoramic dental radiography images with expert labeling of abnormalities and teeth.",
+          "location": "abstract (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Tufts Dental Database: A Multimodal Panoramic X-Ray Dataset for Benchmarking Diagnostic Systems",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-014",
+      "cite_key": "budagam2024oralbbnet",
+      "title": "OralBBNet: Spatially Guided Dental Segmentation of Panoramic X-Rays with Bounding Box Priors",
+      "authors": [
+        "Devichand Budagam",
+        "Azamat Zhanatuly Imanbayev",
+        "Iskander Akhmetov",
+        "Aleksandr Sinitca",
+        "Sergey Vladimirovich Antonov",
+        "Dmitrii Kaplun"
+      ],
+      "year": 2024,
+      "venue": "arXiv",
+      "doi": "10.48550/arxiv.2406.03747",
+      "url": null,
+      "publication_status": "PREPRINT",
+      "level": 2,
+      "verification": {
+        "method": "index_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "crossref",
+            "status": "not_found",
+            "match_score": 0.275
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "skipped",
+            "match_score": null,
+            "reason": "rate limited (429)"
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "UFBA-425 dataset",
+          "support_quote": "This study presents UFBA-425, a dental dataset derived from the UFBA-UESC dataset, featuring bounding box and polygon annotations for 425 panoramic dental X-rays.",
+          "location": "abstract (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "OralBBNet: Spatially Guided Dental Segmentation of Panoramic X-Rays with Bounding Box Priors",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "openalex",
+        "observations": [
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": [
+        "post_llm_unconfirmed",
+        "preprint",
+        "single_index"
+      ]
+    },
+    {
+      "id": "SRC-015",
+      "cite_key": "jocher2024yolo11",
+      "title": "Ultralytics YOLO11",
+      "authors": [
+        "Jocher, Glenn",
+        "Qiu, Jing"
+      ],
+      "year": 2024,
+      "venue": "Software, version 11.0.0",
+      "doi": null,
+      "url": null,
+      "publication_status": "DOCUMENTATION",
+      "level": 2,
+      "verification": {
+        "method": "index_lookup",
+        "date": "2026-11-02",
+        "verified_by": "agent",
+        "retraction_checked": false,
+        "code": "NOT_INDEXED",
+        "indexes": [
+          {
+            "index": "crossref",
+            "status": "not_found",
+            "match_score": 0.217
+          },
+          {
+            "index": "openalex",
+            "status": "not_found",
+            "match_score": 0.235
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "skipped",
+            "match_score": null,
+            "reason": "rate limited (429)"
+          },
+          {
+            "index": "arxiv",
+            "status": "not_found",
+            "match_score": 0.146
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": "unresolvable"
+      },
+      "read_depth": "partial",
+      "establishes": [
+        {
+          "statement": "detector software",
+          "support_quote": "Ultralytics YOLO11",
+          "location": "software title; no index record expected (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        },
+        {
+          "statement": "authors, version and year; docs.ultralytics.com/models/yolo11, read 14 Dec 2026",
+          "support_quote": "author = {Glenn Jocher and Jing Qiu}, title = {Ultralytics YOLO11}, version = {11.0.0}, year = {2024}, url = {https://github.com/ultralytics/ultralytics}",
+          "location": "software title; no index record expected (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Ultralytics YOLO11",
+      "title_status": "verified",
+      "retraction": {
+        "status": "unknown",
+        "checked_at": "2026-12-14",
+        "source": "none",
+        "observations": []
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-016",
+      "cite_key": "he2016resnet",
+      "title": "Deep Residual Learning for Image Recognition",
+      "authors": [
+        "He, Kaiming",
+        "Zhang, Xiangyu",
+        "Ren, Shaoqing",
+        "Sun, Jian"
+      ],
+      "year": 2016,
+      "venue": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "doi": "10.1109/CVPR.2016.90",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [
+          {
+            "field": "year",
+            "values": {
+              "crossref": 2016,
+              "openalex": 2016,
+              "semantic_scholar": 2015
+            },
+            "minor": true
+          }
+        ],
+        "lookup_verified": true
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "ResNet architecture",
+          "support_quote": "We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously.",
+          "location": "abstract (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Deep Residual Learning for Image Recognition",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-017",
+      "cite_key": "kuhn1955hungarian",
+      "title": "The Hungarian method for the assignment problem",
+      "authors": [
+        "Kuhn, H. W."
+      ],
+      "year": 1955,
+      "venue": "Naval Research Logistics Quarterly",
+      "doi": "10.1002/nav.3800020109",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "not_found",
+            "match_score": null
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "assignment method",
+          "support_quote": "the “assignment problem” is the quest for an assignment of persons to jobs so that the sum of the n scores so obtained is as large as possible",
+          "location": "abstract (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "The Hungarian method for the assignment problem",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-018",
+      "cite_key": "field2007bootstrapping",
+      "title": "Bootstrapping Clustered Data",
+      "authors": [
+        "Field, C. A.",
+        "Welsh, A. H."
+      ],
+      "year": 2007,
+      "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+      "doi": "10.1111/j.1467-9868.2007.00593.x",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "cluster bootstrap",
+          "support_quote": "the cluster bootstrap gives consistent estimates under both the transformation and the random-effect model",
+          "location": "abstract (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Bootstrapping clustered data",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-019",
+      "cite_key": "dersimonian1986meta",
+      "title": "Meta-analysis in clinical trials",
+      "authors": [
+        "DerSimonian, Rebecca",
+        "Laird, Nan"
+      ],
+      "year": 1986,
+      "venue": "Controlled Clinical Trials",
+      "doi": "10.1016/0197-2456(86)90046-2",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "random-effects pooling",
+          "support_quote": "We discuss a random effects approach to combining evidence from a series of experiments comparing two treatments.",
+          "location": "abstract, PMID 3802833 (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Meta-analysis in clinical trials",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-020",
+      "cite_key": "inthout2014hartung",
+      "title": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method",
+      "authors": [
+        "IntHout, Joanna",
+        "Ioannidis, John PA",
+        "Borm, George F"
+      ],
+      "year": 2014,
+      "venue": "BMC Medical Research Methodology",
+      "doi": "10.1186/1471-2288-14-25",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "HKSJ interval",
+          "support_quote": "the HKSJ method consistently resulted in more adequate error rates than the DL method",
+          "location": "abstract (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-021",
+      "cite_key": "riley2011interpretation",
+      "title": "Interpretation of random effects meta-analyses",
+      "authors": [
+        "Riley, R. D.",
+        "Higgins, J. P. T.",
+        "Deeks, J. J."
+      ],
+      "year": 2011,
+      "venue": "BMJ",
+      "doi": "10.1136/bmj.d549",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "crossref",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "prediction interval for a new setting",
+          "support_quote": "Inclusion of prediction intervals, which estimate the likely effect in an individual setting",
+          "location": "abstract (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Interpretation of random effects meta-analyses",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "crossref+openalex",
+        "observations": [
+          {
+            "source": "crossref",
+            "retracted": false
+          },
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": "SRC-022",
+      "cite_key": "bai2025qwen25vl",
+      "title": "Qwen2.5-VL Technical Report",
+      "authors": [
+        "Shuai Bai",
+        "Keqin Chen",
+        "Xuejing Liu",
+        "Jialin Wang",
+        "Wenbin Ge",
+        "Sibo Song",
+        "Kai Dang",
+        "Peng Wang",
+        "Shijie Wang",
+        "Jun Tang",
+        "Humen Zhong",
+        "Yuanzhi Zhu",
+        "Mingkun Yang",
+        "Zhaohai Li",
+        "Jianqiang Wan",
+        "Pengfei Wang",
+        "Wei Ding",
+        "Zheren Fu",
+        "Yiheng Xu",
+        "Jiabo Ye",
+        "X.-C. Zhang",
+        "Tianbao Xie",
+        "Zesen Cheng",
+        "Zhang Hang",
+        "Zhibo Yang",
+        "Haiyang Xu",
+        "Junyang Lin"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2502.13923",
+      "url": null,
+      "publication_status": "PEER-REVIEWED",
+      "level": 2,
+      "verification": {
+        "method": "doi_lookup",
+        "date": "2026-12-14",
+        "verified_by": "agent",
+        "retraction_checked": true,
+        "code": null,
+        "indexes": [
+          {
+            "index": "doi.org",
+            "status": "found",
+            "match_score": null
+          },
+          {
+            "index": "openalex",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "semantic_scholar",
+            "status": "found",
+            "match_score": 1.0
+          },
+          {
+            "index": "arxiv",
+            "status": "found",
+            "match_score": 1.0
+          }
+        ],
+        "conflicts": [],
+        "lookup_verified": true
+      },
+      "read_depth": "abstract",
+      "establishes": [
+        {
+          "statement": "vision-language model under test",
+          "support_quote": "We introduce Qwen2.5-VL, the latest flagship model of Qwen vision-language series",
+          "location": "abstract (research_paper/literature/quotes_conecct_2026-12-14.json)"
+        }
+      ],
+      "permitted_use": [
+        "content_citation"
+      ],
+      "as_cited": "Qwen2.5-VL Technical Report",
+      "title_status": "verified",
+      "retraction": {
+        "status": "not_retracted",
+        "checked_at": "2026-12-14",
+        "source": "openalex",
+        "observations": [
+          {
+            "source": "openalex",
+            "retracted": false
+          }
+        ]
+      },
+      "flags": [
+        "preprint"
+      ],
+      "arxiv_id": "2502.13923"
+    }
+  ]
+}

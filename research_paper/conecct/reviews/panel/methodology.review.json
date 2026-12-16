@@ -1,0 +1,254 @@
+{
+ "seat": "methodology",
+ "phase": "review",
+ "packet_id": "pkt-aa8097f2",
+ "commitment_sha256": "c2268ab2592cf8b3c1324082ef58a8dabd036f5c3932906603ecf4bdda1f6525",
+ "criteria": [
+  {
+   "criterion_id": "ME1",
+   "judgement": "partly",
+   "location": {
+    "section": "III-C Lesion Agreement",
+    "paragraph": 1,
+    "quote": "so systems are compared only on the same images with the same tooth detector"
+   },
+   "note": "Evidence for: the constant can be rebuilt from III-B (rule, 78 fit images, eight codes, rejected next code); it is frozen before scoring; on DENTEX a refit on the scored images gains only one point of F1 (0.330 against 0.320); images, matching rule and tooth detector are shared; flag counts stand beside every agreement figure in Table 3; Table 2 adds a detected-molar and an equal-volume comparator. For bone loss the priors are fitted on training patients and scored on the same 197. Recomputed and consistent: all F1 values from P and R, all differences, the 29%, 46% and 39% flag ratios, and the pooled Ningxia figures from the four sites (0.600, 0.591, 0.684). Evidence against: in the external comparison only the constant pays for numbering errors, and the size of that is unknown (ME-1); 'best' is shown for another measure and one cohort (ME-2); the summaries quote one agreement gap without its flags (ME-3)."
+  },
+  {
+   "criterion_id": "ME2",
+   "judgement": "partly",
+   "location": {
+    "section": "II Data",
+    "paragraph": 2,
+    "quote": "its caries images had been scored in 14 full passes before the current tooth detector was chosen"
+   },
+   "note": "Evidence for: roles and split unit are stated for every caries cohort, upstream training sources are named, the 86 duplicates are removed, the possible patient overlap in CariesXrays is stated, and the reuse of Ningxia is disclosed in the abstract, II, V and VI. BRAR is split by patient with one image each. Evidence against: the same reuse is missing from the places that state the detector's result most plainly, and Table 1 calls that result held-out (ME-4); duplicate checks are stated for DENTEX only (ME-5); several secondary evaluation sets are not named (ME-6)."
+  },
+  {
+   "criterion_id": "ME3",
+   "judgement": "partly",
+   "location": {
+    "section": "III-D Statistics",
+    "paragraph": 1,
+    "quote": "we resample radiographs, not teeth"
+   },
+   "note": "Evidence for: the radiograph or patient is the unit throughout, differences are paired and recomputed per resample, resample counts and interval type are given, 'nothing is corrected' is stated, per-site results are tabulated and drawn, and fixed-site pooling is kept apart from the new-site question. I reproduced the detector's random-effects results from Table 3: mean +9.61, [-0.54, +19.76], Hartung-Knapp [-5.02, +24.24], I-squared 81%, prediction interval [-36.08, +55.29]. No main conclusion disappears at the correct unit, because the paper already uses it. Close to 'meets'; held back by the pooled classifier null (ME-7), unnamed single runs (ME-8) and secondary comparisons without intervals (ME-9)."
+  },
+  {
+   "criterion_id": "ME4",
+   "judgement": "partly",
+   "location": {
+    "section": "V Discussion",
+    "paragraph": 2,
+    "quote": "That is a conjecture: the task and the training data changed together"
+   },
+   "note": "Evidence for: no main claim credits the detector's lead to one factor; contribution 3, IV-C and V all say that task and training data changed together, and V labels the box explanation a conjecture. The statement that the classifier's mistakes follow the prior is supported by scores on negative teeth by type and is balanced by 'It is not blind'. Evidence against: other differences that could matter are not listed (ME-10), and the one ablation is read without flag counts (ME-11)."
+  },
+  {
+   "criterion_id": "ME5",
+   "judgement": "partly",
+   "location": {
+    "section": "III-E Bone Loss From the Whole Radiograph",
+    "paragraph": 2,
+    "quote": "Three runs were trained once each, seed 42 was fixed in advance as the one to report"
+   },
+   "note": "Evidence for: outcome, three comparators, success rule, split, reported run and single test pass are all stated as fixed beforehand; the result is given under that rule with all three upper bounds below zero (-0.047, -0.017, -0.017); the reported seed is the weakest of the three, so there is no sign of run picking; the change of placement is declared; the AUC and band analysis is called exploratory where it is reported. The paper says how the registration is dated (commits in the authors' own repository), which my commitment accepts in principle. Evidence against: nothing lets a reader find that repository or the dates (ME-12); an exploratory result loses its label in V (ME-13); a second pre-registration is invoked without its rule (ME-14)."
+  }
+ ],
+ "findings": [
+  {
+   "id": "ME-1",
+   "criterion_id": "ME1",
+   "severity": "major",
+   "location": {
+    "section": "IV-C RQ2: The Lesion Detector Against the Constant",
+    "paragraph": 2,
+    "quote": "Three things limit this lead. First, it is separable at three of the four sites but not at test1"
+   },
+   "problem": "The comparison behind the RQ2 answer is not symmetric, and the asymmetry favours the detector. Section III-C says a numbering error 'can cost the constant but not the two systems', because the systems are matched by place and the constant needs correct molar codes. How often molars are misnumbered on Ningxia is not reported or bounded. Elsewhere the same stages find and number 63.5% of teeth (Tufts) and 44.5%, or 77.2% widened, on UFBA-425. The lead is +9.28 points with a lower bound of +4.72, so a moderate loss of molar lesions through wrong codes could account for much of it. This limit is absent from the 'three things' in IV-C and from V, VI and VII. The lead is of similar size with the earlier tooth detector (0.500 against 0.399), which is some reassurance about missed teeth but does not isolate numbering.",
+   "why_it_matters": "The lead is read as the image adding something beyond the prior. Part of it may instead measure the pipeline's own numbering errors, charged to the baseline only. For RQ1 the same bias runs the other way and would strengthen the paper's answer.",
+   "repair_goal": "Show how much of the +9.28 points survives when the prior is not penalised for wrong tooth codes on the Ningxia sites, for instance through a checked sample of molar codes, a worst-case bound, or an image-blind comparator that needs no numbers; and make the asymmetry and its direction visible where the lead is claimed. If it cannot be bounded, the RQ2 answer must be sized to that."
+  },
+  {
+   "id": "ME-2",
+   "criterion_id": "ME1",
+   "severity": "minor",
+   "location": {
+    "section": "Abstract",
+    "paragraph": 1,
+    "quote": "We derive the best image-blind constant, one list of tooth codes given for every radiograph"
+   },
+   "problem": "'Best' is established for micro-averaged F1 and fitted on 78 DENTEX images. The headline comparisons use lesion agreement, which has no false-alarm penalty, on Ningxia and CariesXrays. For that measure the eight molars are not optimal in any stated sense, no equal-flag comparison is given, and the refit check done for DENTEX (0.330 against 0.320) is not repeated for the external cohorts. The lesion detector also learned from 4,800 CariesXrays images, so whatever prior it carries comes from other and larger data than the constant's. No reason is given for leaving these comparators out.",
+   "why_it_matters": "A reader takes +9.28 and +15.38 as leads over the strongest answer without an image, which is not shown for these cohorts. I rate it minor because the DENTEX refit gained only one point and the constant already flags more teeth than the detector.",
+   "repair_goal": "Make clear for which measure and cohort the constant is best, and bound how much a prior fitted on the detector's own training corpus, or on the scored cohort itself, would change the external differences."
+  },
+  {
+   "id": "ME-3",
+   "criterion_id": "ME1",
+   "severity": "minor",
+   "location": {
+    "section": "V Discussion",
+    "paragraph": 1,
+    "quote": "where it flagged more teeth and the matching rule differs, to -22.42 on CariesXrays"
+   },
+   "problem": "The flag imbalance is named where it helps the classifier (DENTEX) but not where it hurts it: on CariesXrays the constant flags 46% more teeth (7.05 against 4.84), as IV-B says. The abstract also gives the 22.42-point deficit with no mention of flags, and does not mention DENTEX, where on this same measure the classifier leads by 17.12 points and the detector does not lead (-3.55 [-10.11, +2.64]).",
+   "why_it_matters": "The measure can only rise with flags, so a bare gap in a summary overstates what it says about reading the image, and the reversal on DENTEX is the main sign that the ranking depends on flags and cohort.",
+   "repair_goal": "Wherever an agreement gap is quoted in a summary, the reader should learn which side flagged more, in both directions, and that the ordering of the two systems reverses on the development cohort."
+  },
+  {
+   "id": "ME-4",
+   "criterion_id": "ME2",
+   "severity": "major",
+   "location": {
+    "section": "VII Conclusion",
+    "paragraph": 1,
+    "quote": "A lesion detector could, with fewer flags, though its lead is not shown for a new site."
+   },
+   "problem": "Section II says the lesion detector was adopted by a rule with three deciding cohorts: Ningxia, its own validation split (CariesXrays) and DENTEX. Those are all the caries cohorts on which it is scored, so no cohort in the paper is untouched by its selection, and the paper never says this plainly. The abstract, V and VI do say that Ningxia results entered the choice. But Table 1 lists 'Ningxia +9.28 points over the constant' under 'Held-out evidence' with a caption that warns about DENTEX and Tufts only; IV-C lists 'three things' that limit the lead and leaves this out; contribution 3 and the conclusion present the lead on 'external sites' without it.",
+   "why_it_matters": "A lead measured on cohorts that helped to pick the model is likely to be optimistic, and no clean cohort is available to check it. A reader of the table, the results section or the conclusion alone would take it for an untouched external test.",
+   "repair_goal": "Every place that states the lead as a result must be consistent with the disclosure in the abstract and VI; no result from a selection cohort should be labelled held-out; and the absence of any caries cohort untouched by the detector's adoption should be stated once, plainly."
+  },
+  {
+   "id": "ME-5",
+   "criterion_id": "ME2",
+   "severity": "minor",
+   "location": {
+    "section": "II Data",
+    "paragraph": 1,
+    "quote": "we removed 86 that were byte-identical to images our models trained on"
+   },
+   "problem": "The duplicate check is described for DENTEX only and by byte identity only. It removed 86 of 250 images (34%), so overlap between public releases and the training pool is a real risk in this project. Nothing is said about a check of Ningxia, CariesXrays or UFBA-425 against the training corpora, one of which is a Kaggle set of unstated origin, or about re-encoded or resized copies.",
+   "why_it_matters": "'External' and 'no part of the pipeline trained' rest on source labels rather than on a check. I rate it minor because the paper states that nothing was trained on Ningxia and gives no sign of overlap.",
+   "repair_goal": "State for each scored cohort whether it was checked against all training corpora, by what method, whether that method would catch re-encoded copies, and what was found."
+  },
+  {
+   "id": "ME-6",
+   "criterion_id": "ME2",
+   "severity": "minor",
+   "location": {
+    "section": "IV-B RQ1: The Crop Classifier Against the Constant",
+    "paragraph": 3,
+    "quote": "were tested against a same-day control on average precision, the metric named in their plan"
+   },
+   "problem": "Several evaluation sets are not identified. The repair tests give no dataset, number of images or role ('this small test'). The 863 crops from 34 radiographs (IV-B) and the 395 crops from 98 radiographs (IV-E) are given without their source dataset or split unit. 'Per-type thresholds ... had not helped' does not say on which images they were tried, next to the statement in III-A that no threshold was tuned on an evaluation cohort.",
+   "why_it_matters": "Without the source and role, a reader cannot tell whether repairs were tried on images that later carry a claim, or whether crops were kept apart by radiograph.",
+   "repair_goal": "For each secondary evaluation, the dataset, number of radiographs, split unit and role should be recoverable from the text."
+  },
+  {
+   "id": "ME-7",
+   "criterion_id": "ME3",
+   "severity": "minor",
+   "location": {
+    "section": "Abstract",
+    "paragraph": 1,
+    "quote": "On four pooled external sites a standard tooth-crop classifier could not be told apart from the constant"
+   },
+   "problem": "The pooled null (+0.89 [-3.86, +5.57]) is a cancellation, not four similar nulls. In Table 3 the classifier is separably behind at test1 (-18.99 [-26.32, -11.84]) and separably ahead at test2 (+12.32 [+5.01, +19.20]). IV-B mentions a 31-point swing but not that two sites are separable in opposite directions, and the heterogeneity and random-effects results are given for the detector only. From Table 3 I obtain for the classifier I-squared of about 93% and a random-effects mean of about +1.7 [-15, +18]. The abstract, contribution 2 and the conclusion carry only the pooled reading.",
+   "why_it_matters": "'Cannot be told apart' suggests the classifier behaves like the prior outside development data. The data say its standing depends on the site, which supports 'not reliably' in V but is a different finding. Minor because per-site results are shown and no claim of equality is made.",
+   "repair_goal": "The summary statements should let a reader see that the pooled result averages opposite site-level differences, and the classifier should get the same heterogeneity treatment as the detector."
+  },
+  {
+   "id": "ME-8",
+   "criterion_id": "ME3",
+   "severity": "minor",
+   "location": {
+    "section": "VI Limitations",
+    "paragraph": 3,
+    "quote": "Most models are single runs."
+   },
+   "problem": "The paper does not say which models. The crop classifier and the lesion detector, which carry RQ1 and RQ2, have no repeated runs reported, and their intervals cover the sampling of images only. The paper's own repeated runs vary widely (27.5%, 16.5% and 11.0% sensitivity for Stage 4a). Meanwhile the abstract and conclusion speak of 'a standard' crop classifier.",
+   "why_it_matters": "A reader may take the intervals in Tables 2 and 3 as covering the method, when they cover one trained copy of each model.",
+   "repair_goal": "Say where RQ1 and RQ2 are answered, or beside Tables 2 and 3, that each caries model is one training run and that the intervals exclude run-to-run variation."
+  },
+  {
+   "id": "ME-9",
+   "criterion_id": "ME3",
+   "severity": "minor",
+   "location": {
+    "section": "IV-D RQ3: Bone Loss",
+    "paragraph": 1,
+    "quote": "average precision 0.35 against 0.25 on the 48 radiographs with a marked abnormality"
+   },
+   "problem": "Several secondary comparisons are read as differences with no interval: this one (on a 'default run' not identified among three runs of very different sensitivity), flag hit rates of 0.200 against 0.188 (IV-B), Spearman correlation given age of 0.60 against 0.06 (IV-D), and macro-F1 0.772 against 0.483 (IV-E, interval on the system only). III-D also does not say whether the pooled Ningxia bootstrap resamples within sites.",
+   "why_it_matters": "The paper's own rule is to call a difference separable only when its interval excludes zero, and these comparisons escape it. The 0.200 against 0.188 comparison carries an argument, that volume is not the whole reason.",
+   "repair_goal": "Give a paired interval for each comparison that supports a statement, or word it as descriptive; identify the default run and the resampling scheme for the pooled sites."
+  },
+  {
+   "id": "ME-10",
+   "criterion_id": "ME4",
+   "severity": "minor",
+   "location": {
+    "section": "IV-C RQ2: The Lesion Detector Against the Constant",
+    "paragraph": 2,
+    "quote": "The training mixture therefore matters, and we cannot say how much of the lead comes from the task."
+   },
+   "problem": "Task and training data are named as having changed, but other differences between the classifier and the detector are not listed as such: network family and size (ResNet18 against YOLOv11l), whole-image context against a single crop, and the operating threshold. The caries thresholds of both systems, and how they were set, are not given anywhere.",
+   "why_it_matters": "Lesion agreement rises with the number of flags, so the operating point alone can move every row of Table 3. A reader of RQ2 would consider only two candidate reasons when there are at least five.",
+   "repair_goal": "List every substantive difference between the two systems where they are compared, and give the operating thresholds and how they were chosen."
+  },
+  {
+   "id": "ME-11",
+   "criterion_id": "ME4",
+   "severity": "minor",
+   "location": {
+    "section": "IV-C RQ2: The Lesion Detector Against the Constant",
+    "paragraph": 2,
+    "quote": "a version trained on CariesXrays alone reached an agreement of 0.694 there but only 0.086 on DENTEX"
+   },
+   "problem": "The only ablation is reported in lesion agreement with no flag counts and no intervals, although III-C says the measure is reported beside the number of flags. A model that flags more teeth would show the same pattern.",
+   "why_it_matters": "The conclusion that the training mixture matters cannot be separated from a change in the number of flags.",
+   "repair_goal": "Let the reader judge the ablation at known flag volumes, as Table 3 allows for the main systems, and with its uncertainty."
+  },
+  {
+   "id": "ME-12",
+   "criterion_id": "ME5",
+   "severity": "major",
+   "location": {
+    "section": "Data and Code Availability",
+    "paragraph": 1,
+    "quote": "evaluation scripts, number checks and dated pre-registrations are in the authors' repository"
+   },
+   "problem": "No address, commit identifier or date is given for the repository or for any registration. VI says only that pre-registrations are 'dated commits in our own repository', and III-E that the protocol 'was committed before training'. A reader therefore has the authors' word for the order of events and no means of dating the registration. The same gap leaves training details unrecoverable: III-A gives no input sizes, epochs or caries thresholds for Stages 1 to 3a, and III-E does not name the strata of the split or the form of the age regression.",
+   "why_it_matters": "'Pre-registered' is in the abstract and a contribution, and its value lies in being checkable. Registration in the authors' own repository is acceptable here, but only if it can be found and dated. A rerun from the paper and its stated materials is not possible while the materials cannot be located.",
+   "repair_goal": "A reader must be able to locate the registration, see its date relative to training and to the single test pass, learn that such dates are set by the authors, and find the missing training and threshold settings. If the address is withheld for anonymous review, the paper should say so and still give dates and identifiers."
+  },
+  {
+   "id": "ME-13",
+   "criterion_id": "ME5",
+   "severity": "minor",
+   "location": {
+    "section": "V Discussion",
+    "paragraph": 3,
+    "quote": "The whole-radiograph estimate had less error than every prior without the image, mainly in patients with advanced loss."
+   },
+   "problem": "The registered result and a post-hoc subgroup result are joined in one sentence without the 'exploratory' label used in IV-D. The band analysis also selects patients by their true label, which favours a prior whose estimates stay near the middle in the middle band and penalises it at the extremes, so part of the pattern is expected from shrinkage. In the 15-33% band the model's error is about 25% higher than the prior's (0.084 against 0.067), which 'no lower' and 'did no better' understate; no interval is given.",
+   "why_it_matters": "The answer to RQ3 reads as if the registered test had located the gain in advanced loss.",
+   "repair_goal": "Keep the registered result and the later subgroup reading apart wherever they appear, state the direction in the middle band, and note that grouping by the true label shapes the pattern."
+  },
+  {
+   "id": "ME-14",
+   "criterion_id": "ME5",
+   "severity": "minor",
+   "location": {
+    "section": "IV-E The Caries Grade",
+    "paragraph": 1,
+    "quote": "Stage 3b was retrained and scored once under a pre-registration."
+   },
+   "problem": "A second pre-registration is invoked without its outcome, comparator, success rule, reported run or whether the rule was met. 'Retrained' implies an earlier version whose result is not mentioned.",
+   "why_it_matters": "The word lends confirmatory weight to a result that the reader cannot test against any rule.",
+   "repair_goal": "Give the rule and the outcome under it, and say what the retraining replaced, or report the result without appeal to the registration."
+  }
+ ],
+ "departures": [
+  {
+   "criterion_id": "ME2",
+   "reason": "I committed 'partly' to gaps on cohorts that carry no main claim, and 'fails' (major) to reuse disclosed in one place while the results or conclusion call the cohort held-out or external. The paper lies between: reuse is disclosed in four places including the abstract, but Table 1, IV-C, contribution 3 and the conclusion are not consistent with it. I judge 'partly' and keep the committed major severity for the finding (ME-4)."
+  },
+  {
+   "criterion_id": "ME5",
+   "reason": "My committed major condition was that nothing lets a reader date the registration. The paper does state the form of dating and the order of events, so I judge 'partly' rather than 'fails', but the dates and the repository cannot be found from the paper, so I keep the finding (ME-12) at major."
+  }
+ ],
+ "injection_suspected": [],
+ "notes_private": "Blinding caveat, as recorded in phase 1: this seat's starting context held project instructions, file names and commit subjects that appear to concern this project. None was used; every judgment rests on the packet, the card and the commitment. The packet manifest also shows a source path. Paragraph numbers count prose paragraphs only, not tables, figures or captions. Recalculation script: work/recompute.py in the seat folder; random-effects figures use standard errors taken from the published intervals."
+}

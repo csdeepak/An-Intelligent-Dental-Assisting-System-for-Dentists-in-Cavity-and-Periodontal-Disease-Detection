@@ -1,0 +1,154 @@
+{
+ "draft_sha256": "d46fa400542f28c53ab848fb21b641df59f1179ad129012b6b79bdaa53554d15",
+ "round": 2,
+ "isolation": "isolated",
+ "modes": {
+  "M1": {
+   "status": "CLEAR",
+   "evidence": [
+    "Round 1 recomputation of Tables 2 to 4 stands; those cells did not change in v005",
+    "outputs/lever_b_eval/ningxia_{constant,lesion_b_single,lesion_b_pooled}/ningxia_external.json, own code, 20,000 resamples: -15.89 raw, +15.18 [12.58, 17.93] at equal volume, 1.28, 3.85 and 5.79 flags per image, 0.240, 0.500 and 0.399",
+    "All 6,000 files of the local CariesXrays release hashed again (MD5 only): 5,992 unique, 8 pairs, 4 across the split, same four validation images and same pairs as cariesxrays_repeats_2026-12-14.json",
+    "Without the four repeats (1,196 images): classifier -22.35, detector +15.37; equal volume -3.47 and +57.17, as in derived_2026-12-14.json"
+   ],
+   "detail": "No implementation error found. Methods now say the equal-volume figure is an expectation."
+  },
+  "M2": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "evidence": [
+    "bundle M2 signal UNRESOLVABLE_SOURCE SRC-015; registry lookup_verified 'unresolvable'; checkpoint Q-005 unanswered",
+    "Installed package metadata, ultralytics 8.4.127: authors Glenn Jocher and Jing Qiu, source github.com/ultralytics/ultralytics",
+    "quotes_conecct_2026-12-14.json: new quotes for the two Ningxia annotators, the DEXIS unit, the ratio over age and the staging cut-offs (Chang); absence_checks lists the search terms per article",
+    "bundle rows A001 to A017: 16 supported, 1 not_checkable (A012)"
+   ],
+   "detail": "One item is open: the YOLO11 software reference. Its authors and repository are confirmed by the installed package, but the cited version (11.0.0) and year are not, and a person has to answer Q-005. A source marked unresolvable is not_checkable under the rules, and A012 is a high-impact row; round 1 called this row supported, which was too lenient. Everything else open in round 1 is closed by a saved quote or a recorded search. One qualifier is still dropped, outside the rows: the kappa of 0.88 comes from 50 images (outputs/brar_bone_loss/AUDIT_PLAN.md section 0)."
+  },
+  "M3": {
+   "status": "CLEAR",
+   "evidence": [
+    "New figures traced and recomputed: 0.086 = 41/479; 80 and 92 of 939 (stage1_switch_results.json row O: 40 + 27 + 10 + 3, and 92); gains 19.25, 19.35, 18.46; 50, 30, 20 of 182; 479 marks on 148 images; 0.320, 0.358, 0.362",
+    "Average precision 0.35 against 0.25 now names its 48 radiographs (models/18 run_summary.txt)",
+    "203 and 350 are now given 'by tooth code'; the per-type threshold interval with no artefact is gone"
+   ],
+   "detail": "Every number traces. One phrase goes past its figures: 'and behind at every site'. The points are -23.47, -8.34, -3.38 and -12.36, but at test3 the interval is [-14.73, +6.55], so by the paper's own rule that site is not separable. Write 'behind at every site, separably at three'."
+  },
+  "M4": {
+   "status": "CLEAR",
+   "evidence": [
+    "Four validation images identical to training images are now disclosed (Section II) and verified by my own hashing; removing them moves no difference by more than 0.1 point",
+    "CariesXrays is called the detector's validation split in the text, Table 1 note, Sections IV-B, V and VI; Ningxia's role in the choice is stated each time the lead is claimed",
+    "C023 and C063 (bundle signals): same images for both arms, flag counts and equal volume printed"
+   ],
+   "detail": "Selection, overlap and in-domain evaluation are disclosed. The equal-volume lead of the CariesXrays-only version (+15.18) comes from cutting the constant at random from 5.79 to 1.28 flags per image, the harshest cut in the paper. Section IV-A gives this caveat for CariesXrays; Section IV-B should give it here."
+  },
+  "M5": {
+   "status": "SUSPECTED",
+   "evidence": [
+    "Draft Section V, RQ2: 'Trained on lesion boxes alone it found the most lesions per flag, so locating lesions may be what helps'",
+    "outputs/lever_b_eval/dentex_lesion_b_single/lesion_localization.json: 41 lesions on 108 flags, 0.38; dentex_lesion_b_pooled: 218 on 527, 0.41",
+    "Same DENTEX files, equal volume against the constant: +2.42 points [-0.03, +5.09], not separable",
+    "RESULTS_LOG 2026-09-04f, h: registered reading of the same runs, 'decisive out-of-domain collapse' on DENTEX and a loss on Ningxia"
+   ],
+   "detail": "A registered loss is re-read, post hoc, as support for a mechanism, and the sentence that carries it does not hold on one of the three cohorts. On Ningxia and CariesXrays the version trained on lesion boxes alone does find the most lesions per flag (0.56 and 0.86, against 0.39 and 0.82 for the adopted one, previous tooth detector). On DENTEX it does not, and its equal-volume lead there is not separable; neither DENTEX figure is in the draft. Fix: 'On Ningxia ... it found the most lesions per flag (0.56 against 0.39), but not on DENTEX (0.38 against 0.41)', and keep the mechanism open or drop it. The raw losses (0.240 and 0.086) are reported, which is right."
+  },
+  "M6": {
+   "status": "SUSPECTED",
+   "evidence": [
+    "models/10_fdi_head_dentex_tufts_v2/run_summary.txt: 'lr 1e-3, backbone lr x0.1'; scripts/dentex/train_enumeration_head.py lines 294 to 344",
+    "models/16 and models/14 args.yaml, models/15 run_summary.txt: AdamW, lr0 0.001; scripts/dentex/train_caries_cascade.py p1-lr 1e-3",
+    "All five round 1 points checked against v005: fixed, and right"
+   ],
+   "detail": "One new statement is wrong. 'the ResNet18s of Stages 2 and 3a trained for 15, all from a learning rate of 10^-3': the pretrained ResNet18 of Stage 2 trained from 10^-4; only its new layers used 10^-3. The two detectors and Stage 3a are right. Fix: 'from a learning rate of 10^-3 (10^-4 for the pretrained layers of Stage 2)'. Round 1 points: the numbering passages now match the matcher and the Tufts counts; the post hoc label is in the abstract and conclusion; 5,000 resamples are stated and no other interval departs from 10,000; the list in Section VI is complete; the tooth detector's rule has its primary test and both margins. Small: 'as an earlier candidate had' joins two different bars, since the earlier one failed a fixed floor of 0.75 (outputs/detector_multicorpus/PRE_REGISTRATION.md), not a margin to a control."
+  },
+  "M7": {
+   "status": "SUSPECTED",
+   "evidence": [
+    "Draft v005 RQ1: 'a fixed answer that never looks for decay'; v004 RQ1: 'the best answer that ignores the image'; story/rq_check.md RQ1: 'the best image-blind list'",
+    ".rcs/state.json story_changes: five entries, none for the revisions after the review panel; the last says 'no result, figure or limitation changed'",
+    "story/alternatives.md: no row for miscoded molars as an explanation of the detector's lead"
+   ],
+   "detail": "RQ1's comparator has now been changed in wording and meaning, from the best answer without the image to a fixed answer placed on found teeth, and nothing records it. The change is sound, because the placed constant does use the image to find teeth. The record is what is missing, and the last entry is no longer true: since it was written the figure was replaced, results were added (equal volume, random effects for the classifier, the CariesXrays-only version), L017 to L020 were added and the main contribution was restated. Round 1 noted this lag and it was not acted on. Fix: one story_changes entry with the reason, RQ1 updated in rq_check.md, one row in alternatives.md."
+  }
+ },
+ "alignment": [
+  {
+   "row": "A001",
+   "verdict": "supported"
+  },
+  {
+   "row": "A002",
+   "verdict": "supported"
+  },
+  {
+   "row": "A003",
+   "verdict": "supported"
+  },
+  {
+   "row": "A004",
+   "verdict": "supported",
+   "note": "Scope is now 'in dental imaging'; figures quoted."
+  },
+  {
+   "row": "A005",
+   "verdict": "supported"
+  },
+  {
+   "row": "A006",
+   "verdict": "supported",
+   "note": "The citation covers the threshold result only, as the sentence says."
+  },
+  {
+   "row": "A007",
+   "verdict": "supported"
+  },
+  {
+   "row": "A008",
+   "verdict": "supported",
+   "note": "The sentence after it, two dentists and two reviewers, now has quotes."
+  },
+  {
+   "row": "A009",
+   "verdict": "supported",
+   "note": "The absence of a number and a hospital now rests on a recorded search of the article."
+  },
+  {
+   "row": "A010",
+   "verdict": "supported",
+   "note": "The X-ray unit is now quoted."
+  },
+  {
+   "row": "A011",
+   "verdict": "supported",
+   "note": "'trained or validated our models' matches the split."
+  },
+  {
+   "row": "A012",
+   "verdict": "not_checkable",
+   "note": "He and Kuhn are supported. SRC-015 is marked unresolvable and waits on Q-005; the installed package confirms authors and repository, not version 11.0.0 or the year. High-impact row."
+  },
+  {
+   "row": "A013",
+   "verdict": "supported",
+   "note": "Algebra checked in round 1; unchanged."
+  },
+  {
+   "row": "A014",
+   "verdict": "supported",
+   "note": "The exceptions to 10,000 resamples are now stated where they occur."
+  },
+  {
+   "row": "A015",
+   "verdict": "supported"
+  },
+  {
+   "row": "A016",
+   "verdict": "supported"
+  },
+  {
+   "row": "A017",
+   "verdict": "supported",
+   "note": "Chang et al. quote stage two as 15% to 33%, which fixes both cut-offs."
+  }
+ ],
+ "notes_private": "Same VERIFIER context as round 1, not a fresh one; separate from the AUTHOR, but told by the coordinator which points had been acted on. integrity.md section 6 asks for a fresh context on re-verification. Stage-pre report and review diagnostics not opened. No model run, no radiograph opened or copied; the CariesXrays files were read as bytes for hashing. paper/paper.md equals v005 with tags removed, citation keys in place of names, and a References heading. Not fixed from round 1 and minor: the widened UFBA figure rests on an aspect ratio nobody verified (RESULTS_LOG 2026-10-12b). Stale summaries: E092 says external agreement was 'not to fall' (the margin was 2 points) and E096 says 'three position priors' (two are majority-class)."
+}

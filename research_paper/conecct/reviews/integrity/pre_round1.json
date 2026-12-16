@@ -1,0 +1,183 @@
+{
+ "draft_sha256": "28e72daadb9152110767755cb3a679745d94d7518df612aae22ef5575f66d8ed",
+ "round": 1,
+ "isolation": "isolated",
+ "modes": {
+  "M1": {
+   "status": "SUSPECTED",
+   "evidence": [
+    "research_paper/tools/build_rcs_conecct.py:55 divides the DENTEX flag counts by 164; scripts/eval/lesion_localization.py skips images without a caries lesion before counting flags",
+    "outputs/stage1_switch/C_dentex_*_arm3c/lesion_localization.json: per_image has 148 rows; flags 1439 / 988 / 603",
+    "Recomputed from per-image counts: all agreement values, differences and intervals of Table 3, the random-effects and HKSJ pooling, and every MAE and paired difference of Table 4",
+    "outputs/brar_bone_loss/score_stdout.log: the only warnings concern a constant input (median arm)"
+   ],
+   "detail": "One confirmed code error reaches the draft. The DENTEX flags-per-image cell of Table 3 (8.77 / 6.02 / 3.68) divides counts from 148 images by 164; on those 148 images it is 9.72 / 6.68 / 4.07. The other cohorts are right. Model outputs were not regenerated."
+  },
+  "M2": {
+   "status": "SUSPECTED",
+   "evidence": [
+    "bundle M2 signal: UNRESOLVABLE_SOURCE SRC-018 (software, NOT_INDEXED in corpus/source_registry.json)",
+    "research_paper/literature/quotes_conecct_2026-12-14.json: every support quote in the rows is present verbatim in this file; the zech2018variable and goyal2017making entries hold less than the sentences citing them",
+    "alignment rows A003, A005, A006, A020 and A013"
+   ],
+   "detail": "No invented source was found. Four sentences go beyond the quote on file: the cause given for the hospital AUC (A003, A020), the rebalanced benchmark (A005) and 'without such a check' (A006). They may be true of the papers; the record does not show it. SRC-018 needs a person's check. Ten further rows cite abstract-only sources for a method or result and are not_checkable until the papers are read; their quotes raise no objection."
+  },
+  "M3": {
+   "status": "SUSPECTED",
+   "evidence": [
+    "Table 3 DENTEX flags per image: see M1",
+    "outputs/caries_arms/arms_comparison.json deltas_vs_control: precision +0.0558 [0.0106, 0.1008] for clahe and +0.0549 [0.0114, 0.0977] for exp125, both significant: true",
+    "outputs/stage1_switch/stage1_switch_results.log Row D, m11 189/593/288 (this machine) against outputs/caries_intervals/caries_intervals.json 2.61 (other machine)",
+    "models/19_bone_severity_overlap/run_summary.txt: seeds 43 and 44 scored 0.3279 and 0.3817; not in the draft, though claim_evidence_map.json marks E034 reported_main",
+    "Matched to saved files: Abstract, Tables 1, 2 and 4, the rest of Table 3, and the other figures of Sections II to IV and VI that were checked"
+   ],
+   "detail": "Nearly every number traces and recomputes. The exceptions are the DENTEX flag cell; 'None gave a separable gain', which two of five repairs contradict on precision under the draft's own definition of separable; and the 2.61-point figure, whose same-machine value is 1.95."
+  },
+  "M4": {
+   "status": "SUSPECTED",
+   "evidence": [
+    "models/15_detector_multicorpus_leverA/run_summary.txt and models/10_fdi_head_dentex_tufts_v2/run_summary.txt: Stages 1 and 2 both trained on Tufts; docs/results/RESULTS_LOG.md:8060 calls both numbering cohorts in-domain",
+    "research_paper/paper.md:56: the 936 DENTEX teeth are about six per image and 'not comparable' with the Tufts and UFBA rows",
+    "outputs/lever_b_eval/acceptance_rule_B-single.json: 0.694 / 0.086 / 0.240 were scored under the previous tooth detector",
+    "models/16_lever_b_pooled/run_summary.txt, ADOPTION section, and paper/main.tex:604-605: Ningxia was one of the cohorts that decided adoption",
+    "outputs/review_round1/constant_stability_and_curve.json matched_volume: Qwen 32B +0.39 [-4.9, 5.63], Qwen 7B +1.39 [-2.06, 4.85]",
+    "bundle signal UNMATCHED_COMPARISON C023: both arms share images, tooth detector and matcher, so this comparison is matched; only the license label is missing"
+   ],
+   "detail": "Conditions differ in several comparisons and the draft does not say so. Tufts is a training corpus of Stages 1 and 2 but is contrasted with DENTEX as if it were not. The DENTEX numbering rows score about six labelled teeth per image, not the full dentition. The single-corpus lesion detector was scored with another tooth detector, against the draft's own rule in Section III-C. Ningxia helped decide the adoption of the lesion detector, which is stronger than having informed the choice of models."
+  },
+  "M5": {
+   "status": "SUSPECTED",
+   "evidence": [
+    "outputs/caries_arms/run_summary.txt: CLAHE missed the average-precision bar by 0.0031 and the experiment is recorded as underpowered (34 images)",
+    "docs/results/PAPER_MATERIAL.md:3336-3337: MAE 0.084 against 0.067 in the 15-33% band; recomputed from outputs/brar_bone_loss/test_rows.json on 81 patients as 0.0835 against 0.0672",
+    "outputs/review_round1/constant_stability_and_curve.json matched_volume: the two vision-language rows that Table 2 prints as dashes",
+    "E011, E016, E017, E023, E034 and E035 read; none is presented as a positive result"
+   ],
+   "detail": "No negative result is turned into a positive one. Three results that bear on the reading are left out: the bone-loss estimate erred more than age and sex in the middle band, the vision-language models are level with a constant at equal volume, and the repairs test was underpowered, which weakens the step to changing the task rather than the model."
+  },
+  "M6": {
+   "status": "SUSPECTED",
+   "evidence": [
+    "outputs/caries_arms/PRE_REGISTRATION.md:14-17 lists per-type thresholds and the larger positive set as already tried before the rule; only three arms had the same-day control",
+    "git history: that rule and its results were first committed together, in b799f8c",
+    "scripts/eval/validate_fdi_assignment.py:126-152: one-to-one matching at IoU 0.30 with a centroid-containment fallback",
+    "outputs/caries_position_bias/caries_position_bias_test.json ci_method: 5000 resamples; scripts/eval/c4_coverage_accuracy.py:70: n_boot=1000, seed=0",
+    "scripts/dentex/build_dentex_caries_boxes.py and models/16_lever_b_pooled/run_summary.txt:36: the DENTEX training boxes are whole-tooth boxes",
+    "Matched to code: BRAR split, recipe, priors and rule in scripts/brar/train_brar_bone_loss.py, committed in c816524 before the weights and the test pass, with only section 11 added since; Hungarian assignment and the 0.30 flag in src/fdi_head_inference.py; box-to-tooth mapping in src/classifiers.py:267; lesion-detector rule in ef3f453"
+   ],
+   "detail": "Two method statements are wrong: that all five repairs had a same-day control and a rule fixed in advance, and that the bootstrap always uses 10,000 resamples with seed 42. The DENTEX matching rule is incomplete. Half of each lesion-detector epoch carried whole-tooth boxes, which the draft does not say and which bears directly on RQ2."
+  },
+  "M7": {
+   "status": "CLEAR",
+   "evidence": [
+    "state.json story_changes: five dated entries, consistent with story/rq_check.md and with git for the 7 December placement amendment",
+    "story/spine.md items 1 to 7 compared with the Abstract, Introduction and Conclusion: same questions, claims and main limits",
+    "story/alternatives.md: an alternative is listed for each central finding, and Sections IV-C, V and VI carry those marked not excluded"
+   ],
+   "detail": "No unrecorded change of question or spine. One gap: alternatives.md leaves visible tooth loss or restorations open as an explanation of the bone-loss gain, while Section IV-D says tooth counts do not account for it. Only one linear regression on counts was tested."
+  }
+ },
+ "alignment": [
+  {
+   "row": "A001",
+   "verdict": "not_checkable",
+   "note": "Read only as an abstract and cited for a method or result, so not_checkable under integrity_agent.md. The stored quote agrees with the sentence. The 2021 corrigendum is unread."
+  },
+  {
+   "row": "A003",
+   "verdict": "overstated",
+   "note": "The AUC is in the quote. The stated cause, differing prevalence between hospitals, is not in the quote on file."
+  },
+  {
+   "row": "A006",
+   "verdict": "overstated",
+   "note": "Both figures and the low study quality are in the quotes. The absence of an image-blind check cannot be read from two abstracts."
+  },
+  {
+   "row": "A007",
+   "verdict": "not_checkable",
+   "note": "Read only as an abstract and cited for a method or result, so not_checkable under integrity_agent.md. The stored quote agrees with the sentence. The survey is from 2019, so the present tense is dated."
+  },
+  {
+   "row": "A008",
+   "verdict": "not_checkable",
+   "note": "Read only as an abstract and cited for a method or result, so not_checkable under integrity_agent.md. The stored quote agrees with the sentence. 'In closed form' is the draft's wording: the rule is implicit in the optimum, and the list in use came from a greedy search."
+  },
+  {
+   "row": "A010",
+   "verdict": "supported",
+   "note": "Hospitals and image counts match. The 1,200 images are the authors' own seed-42 split, which the draft does not say."
+  },
+  {
+   "row": "A011",
+   "verdict": "supported",
+   "note": "Both datasets are identified. The clause on training is the authors' own claim and is not true of the Tufts corpus; see M4."
+  },
+  {
+   "row": "A013",
+   "verdict": "not_checkable",
+   "note": "SRC-018 is unresolvable in the registry and its quote is only the software title."
+  },
+  {
+   "row": "A014",
+   "verdict": "not_checkable",
+   "note": "Read only as an abstract and cited for a method or result, so not_checkable under integrity_agent.md. The stored quote agrees with the sentence."
+  },
+  {
+   "row": "A015",
+   "verdict": "not_checkable",
+   "note": "Read only as an abstract and cited for a method or result, so not_checkable under integrity_agent.md. The stored quote agrees with the sentence. The set form follows by algebra."
+  },
+  {
+   "row": "A016",
+   "verdict": "not_checkable",
+   "note": "Read only as an abstract and cited for a method or result, so not_checkable under integrity_agent.md. The stored quote agrees with the sentence. The resample count is wrong for two sets of intervals; see M6."
+  },
+  {
+   "row": "A019",
+   "verdict": "supported",
+   "note": "Cited for the model's identity. The result is the authors' own and does not hold at equal volume; see M5."
+  },
+  {
+   "row": "A020",
+   "verdict": "overstated",
+   "note": "The quote shows that hospital alone scored well. It does not say the cue tracked prevalence."
+  },
+  {
+   "row": "A012",
+   "verdict": "supported",
+   "note": "The label and the hospital match the quote."
+  },
+  {
+   "row": "A009",
+   "verdict": "supported",
+   "note": "The dataset is identified; 'development cohort' is the authors' label."
+  },
+  {
+   "row": "A017",
+   "verdict": "not_checkable",
+   "note": "Read only as an abstract and cited for a method or result, so not_checkable under integrity_agent.md. The stored quote agrees with the sentence."
+  },
+  {
+   "row": "A002",
+   "verdict": "not_checkable",
+   "note": "Read only as an abstract and cited for a method or result, so not_checkable under integrity_agent.md. The stored quote agrees with the sentence."
+  },
+  {
+   "row": "A004",
+   "verdict": "not_checkable",
+   "note": "Read only as an abstract and cited for a method or result, so not_checkable under integrity_agent.md. The stored quote agrees with the sentence."
+  },
+  {
+   "row": "A005",
+   "verdict": "overstated",
+   "note": "Models ignoring the image and the hypothesis-only baseline are in the quotes. The rebalanced benchmark is not in the quote on file."
+  },
+  {
+   "row": "A018",
+   "verdict": "not_checkable",
+   "note": "Read only as an abstract and cited for a method or result, so not_checkable under integrity_agent.md. The stored quote agrees with the sentence."
+  }
+ ],
+ "notes_private": "Ten rows are not_checkable only because the source was read as an abstract (integrity_agent.md, verdict table). The table in integrity.md omits that clause; under it they would be supported. Where a clause is missing from the quote I kept overstated, because that defect stands whatever the reading depth. Rows that only identify a dataset or model stay supported. Not done: no model was run, no radiograph or label file was opened, the cited papers were not read, Table 1 and Table 2 intervals were compared with saved results rather than re-derived, and the authors' 117-paper review was not re-read."
+}

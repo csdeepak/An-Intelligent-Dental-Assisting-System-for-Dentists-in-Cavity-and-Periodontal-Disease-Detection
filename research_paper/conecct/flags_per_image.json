@@ -1,0 +1,131 @@
+{
+ "source": "outputs/stage1_switch/stage1_switch_results.json, arm3c",
+ "rows": {
+  "DENTEX": {
+   "images": 148,
+   "classifier": {
+    "teeth_flagged": 1439,
+    "per_image": 9.72
+   },
+   "constant": {
+    "teeth_flagged": 988,
+    "per_image": 6.68
+   },
+   "detector": {
+    "teeth_flagged": 603,
+    "per_image": 4.07
+   },
+   "classifier_over_constant_percent": 46,
+   "detector_under_constant_percent": 39,
+   "constant_over_classifier_percent": -31
+  },
+  "CariesXrays": {
+   "images": 1200,
+   "classifier": {
+    "teeth_flagged": 5808,
+    "per_image": 4.84
+   },
+   "constant": {
+    "teeth_flagged": 8457,
+    "per_image": 7.05
+   },
+   "detector": {
+    "teeth_flagged": 2596,
+    "per_image": 2.16
+   },
+   "classifier_over_constant_percent": -31,
+   "detector_under_constant_percent": 69,
+   "constant_over_classifier_percent": 46
+  },
+  "Ningxia": {
+   "images": 337,
+   "classifier": {
+    "teeth_flagged": 3104,
+    "per_image": 9.21
+   },
+   "constant": {
+    "teeth_flagged": 2410,
+    "per_image": 7.15
+   },
+   "detector": {
+    "teeth_flagged": 1465,
+    "per_image": 4.35
+   },
+   "classifier_over_constant_percent": 29,
+   "detector_under_constant_percent": 39,
+   "constant_over_classifier_percent": -22
+  },
+  "test1": {
+   "images": 134,
+   "classifier": {
+    "teeth_flagged": 1064,
+    "per_image": 7.94
+   },
+   "constant": {
+    "teeth_flagged": 972,
+    "per_image": 7.25
+   },
+   "detector": {
+    "teeth_flagged": 492,
+    "per_image": 3.67
+   },
+   "classifier_over_constant_percent": 9,
+   "detector_under_constant_percent": 49,
+   "constant_over_classifier_percent": -9
+  },
+  "test2": {
+   "images": 110,
+   "classifier": {
+    "teeth_flagged": 1094,
+    "per_image": 9.95
+   },
+   "constant": {
+    "teeth_flagged": 772,
+    "per_image": 7.02
+   },
+   "detector": {
+    "teeth_flagged": 529,
+    "per_image": 4.81
+   },
+   "classifier_over_constant_percent": 42,
+   "detector_under_constant_percent": 31,
+   "constant_over_classifier_percent": -29
+  },
+  "test3": {
+   "images": 40,
+   "classifier": {
+    "teeth_flagged": 323,
+    "per_image": 8.08
+   },
+   "constant": {
+    "teeth_flagged": 290,
+    "per_image": 7.25
+   },
+   "detector": {
+    "teeth_flagged": 200,
+    "per_image": 5.0
+   },
+   "classifier_over_constant_percent": 11,
+   "detector_under_constant_percent": 31,
+   "constant_over_classifier_percent": -10
+  },
+  "test4": {
+   "images": 53,
+   "classifier": {
+    "teeth_flagged": 623,
+    "per_image": 11.75
+   },
+   "constant": {
+    "teeth_flagged": 376,
+    "per_image": 7.09
+   },
+   "detector": {
+    "teeth_flagged": 244,
+    "per_image": 4.6
+   },
+   "classifier_over_constant_percent": 66,
+   "detector_under_constant_percent": 35,
+   "constant_over_classifier_percent": -40
+  }
+ }
+}

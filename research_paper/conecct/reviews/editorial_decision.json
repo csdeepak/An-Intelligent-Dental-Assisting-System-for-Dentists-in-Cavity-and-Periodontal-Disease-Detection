@@ -1,0 +1,709 @@
+{
+ "kind": "full",
+ "decision": "major",
+ "basis": "Major revision. No seat reported a fatal finding, so reject does not apply. 14 major findings stand (methodology ME-1, ME-4, ME-12; domain DO-1, DO-2, DO-10, DO-14; perspective PE-1, PE-3, PE-5; devil's advocate DA-1, DA-2, DA-3, DA-4; journal fit none), and by rule one is enough for major. After merging they are ten blocking problems (R-1 to R-10). The other 37 findings are minor: four share a problem with a major finding and are merged into its blocking item (ME-2, ME-3, JF-1, DO-4), and 33 are covered by the optional items R-11 to R-33. No finding was downgraded: no passage of the paper refutes one. Criteria: 3 meets (JF1, JF2, JF4), 15 partly, 4 fails (DA1 to DA4), none unassessed. Consensus: (a) the comparison with the constant as scored needs repair before the caries results can be read: four seats reported this, two on its name (PE-1, DO-2), three on the numbering loss that only it can suffer (ME-1, DO-2, DA-3), two at major on unequal flag volume (DO-1, DA-2); (b) the pooled external tie of the classifier hides opposite site results (ME-7, DA-5); (c) the registration and code cannot be located (ME-12, JF-1); (d) the cohorts and their labels are under-described (DO-10, PE-3, DO-4). In the paper's favour: domain reworked the derivation and found it correct; methodology, domain and devil's advocate each reproduced the detector's random-effects results; devil's advocate calls the disclosure unusually full; and no seat rated any problem as beyond repair.",
+ "merged": [
+  {
+   "finding_ids": [
+    "PE-1",
+    "DO-2"
+   ],
+   "note": "The baseline scored in Table 3 and in the detected-molar column of Table 2 uses the tooth detector's output, while the title, abstract, III-B and conclusion describe a list that needs no image. DO-2 reports two problems: this one and the one in the next entry."
+  },
+  {
+   "finding_ids": [
+    "ME-1",
+    "DA-3",
+    "DO-2"
+   ],
+   "note": "Numbering and detection errors can lower the constant but not the two systems; the size on Ningxia is neither reported nor bounded, and the limit is missing where the +9.28-point lead is claimed."
+  },
+  {
+   "finding_ids": [
+    "DO-1",
+    "DA-2",
+    "ME-2",
+    "ME-3"
+   ],
+   "note": "The constant is optimal for F1 only, but the external cohorts are scored by lesion agreement at unequal flag volumes, with no volume-matched constant there and no flag counts beside the classifier's figures in the abstract. Highest severity kept: major (see dissent). ME-2 adds one point of its own: a prior fitted on the detector's training corpus or on the scored cohort."
+  },
+  {
+   "finding_ids": [
+    "ME-12",
+    "JF-1"
+   ],
+   "note": "The repository and the dated registrations cannot be located from the paper. Highest severity kept: major (see dissent). ME-12 also covers missing training settings and thresholds."
+  },
+  {
+   "finding_ids": [
+    "PE-3",
+    "DO-10",
+    "DO-4"
+   ],
+   "note": "Cohorts are under-described. PE-3 spans the other two: DO-10 is who made the labels and how, DO-4 is how four Ningxia test sets relate to three hospitals. One compact description per cohort answers all three. Highest severity kept: major."
+  },
+  {
+   "finding_ids": [
+    "ME-7",
+    "DA-5"
+   ],
+   "note": "The classifier's pooled tie on Ningxia averages separable differences in opposite directions, and heterogeneity is reported for the detector only. Both seats computed an I-squared of about 93% for the classifier."
+  },
+  {
+   "finding_ids": [
+    "DA-8",
+    "ME-13",
+    "JF-4",
+    "DA-7"
+   ],
+   "note": "Qualifications of the bone-loss gain: mainly advanced loss and exploratory (all but DA-7), middle band worse rather than 'no lower' (DA-8, ME-13), one image format (JF-4, DA-7)."
+  },
+  {
+   "finding_ids": [
+    "ME-8",
+    "DA-9"
+   ],
+   "note": "The two caries models are not said to be single runs where RQ1 and RQ2 are answered, and the intervals leave out training variation."
+  },
+  {
+   "finding_ids": [
+    "ME-5",
+    "DA-10"
+   ],
+   "note": "The duplicate check is described for DENTEX and for byte-identical copies only."
+  },
+  {
+   "finding_ids": [
+    "DO-6",
+    "PE-2"
+   ],
+   "note": "The 'position prior' is never defined. DO-6 adds the within-type AUC and the grade classes; PE-2 adds other unexplained terms and the density of IV-B and IV-C."
+  },
+  {
+   "finding_ids": [
+    "PE-4",
+    "JF-5"
+   ],
+   "note": "The evidence behind the reporting recommendation is not stated beside it."
+  },
+  {
+   "finding_ids": [
+    "DO-13",
+    "JF-2"
+   ],
+   "note": "The authors' review of 117 papers is cited without its scope or basis. JF-2's main point, the vision-language rows, is separate (R-29)."
+  }
+ ],
+ "downgrades": [],
+ "dissent": [
+  {
+   "finding_ids": [
+    "DO-1",
+    "DA-2",
+    "ME-2",
+    "ME-3"
+   ],
+   "seats": [
+    "domain",
+    "devils_advocate",
+    "methodology"
+   ],
+   "note": "Severity of the flag-volume problem. Domain and devil's advocate: major. Methodology: minor, because the DENTEX refit gained one point and the constant already flags more teeth than the detector. Settled at major by the highest-severity rule; no passage refutes it. Methodology's reasons concern F1 and the detector, whereas the major findings rest mainly on the classifier's two external figures. Domain and devil's advocate add that volume does not explain the detector's lead, which comes with fewer flags."
+  },
+  {
+   "finding_ids": [
+    "ME-12",
+    "JF-1"
+   ],
+   "seats": [
+    "methodology",
+    "journal_fit"
+   ],
+   "note": "Severity of the unlocatable registration. Methodology: major; journal fit: minor. Settled at major: the paper says the registrations are 'dated commits in our own repository' but gives no address, identifier or date, so nothing in it refutes the major reading."
+  },
+  {
+   "finding_ids": [
+    "PE-3",
+    "DO-4"
+   ],
+   "seats": [
+    "perspective",
+    "domain"
+   ],
+   "note": "Severity of the unexplained Ningxia site structure. Perspective: major, as part of a wider gap in cohort description. Domain: minor, because the conclusion that the lead is not shown for a new site would not change. Settled at major for the merged item."
+  },
+  {
+   "finding_ids": [
+    "ME-4",
+    "DA-6"
+   ],
+   "seats": [
+    "methodology",
+    "devils_advocate",
+    "journal_fit"
+   ],
+   "note": "Selection on Ningxia. Methodology alone rates it major, because Table 1, IV-C, contribution 3 and the conclusion do not carry the disclosure. Devil's advocate calls the disclosure well handled and asks only that its effect be sized (minor); journal fit judged the abstract's wording to meet its criterion. Checked against the paper: the disclosure is in the abstract, II, V and VI and is absent from the four places methodology names. ME-4 stays major and DA-6 stays a separate minor item."
+  },
+  {
+   "finding_ids": [
+    "ME-1",
+    "DA-3",
+    "DO-2"
+   ],
+   "seats": [
+    "methodology",
+    "devils_advocate",
+    "domain"
+   ],
+   "note": "Size of the numbering effect. Methodology: it could account for much of the 9.28 points. Devil's advocate: unlikely to erase the advantage at equal volume. Domain: there is evidence in the paper against a large effect, a similar lead with the previous tooth detector (0.500 against 0.399), which methodology accepts only for missed teeth. Not settled here. All three rate it major and ask for a bound or an explicit limit."
+  },
+  {
+   "finding_ids": [
+    "DO-3",
+    "ME-1",
+    "DA-3"
+   ],
+   "seats": [
+    "domain",
+    "methodology",
+    "devils_advocate"
+   ],
+   "note": "Direction of the matching error. Methodology and devil's advocate follow III-C: a numbering error can only cost the constant. Domain shows from the DENTEX figures (0.600 and 0.581 by tooth code, 0.630 by place) that matching by place can also credit it. Not settled here; R-2 and R-16 should be repaired together."
+  },
+  {
+   "finding_ids": [
+    "DA-1"
+   ],
+   "seats": [
+    "devils_advocate",
+    "methodology",
+    "journal_fit"
+   ],
+   "note": "What RQ1 shows. Devil's advocate alone holds that failure to transfer is an unnamed rival to 'the score is the prior' (major). Methodology found the statement that mistakes follow the prior supported and balanced by 'It is not blind'; journal fit judged the negative result well presented. Neither addresses the rival, and the paper does not name it as a competing explanation, so DA-1 stands at major as a single-seat finding."
+  },
+  {
+   "finding_ids": [
+    "DA-4",
+    "JF-4"
+   ],
+   "seats": [
+    "devils_advocate",
+    "journal_fit"
+   ],
+   "note": "The conclusion's bone-loss sentence. Devil's advocate: major, because an in-domain win is accepted for RQ3 and discounted for caries without saying so. Journal fit faults the same sentence at minor for other missing qualifications and judged claims proportionate overall. The problems differ, so they are kept apart (R-6 and R-12) at their own severities. The paper says 'one hospital' but not that this is in-domain evidence of the weaker kind, so DA-4 is not refuted."
+  },
+  {
+   "finding_ids": [
+    "PE-1",
+    "DO-2"
+   ],
+   "seats": [
+    "perspective",
+    "domain",
+    "methodology"
+   ],
+   "note": "The constant limited to detected molars. Methodology counts it in the paper's favour as a matched comparator; perspective and domain fault its name, not its use. Domain adds that III-C does define it as used. These views are compatible: the comparator stays and its name and description change."
+  },
+  {
+   "finding_ids": [
+    "PE-5"
+   ],
+   "seats": [
+    "perspective"
+   ],
+   "note": "Single-seat major finding: no intended use and no reading of the error figures for a patient. Other seats note that the paper claims no readiness or clinical benefit and did not raise this. Kept at major: silence of the other seats is not a ground for lowering it, and the line that a dentist must confirm each flag does not speak to missed findings."
+  },
+  {
+   "finding_ids": [
+    "DO-14"
+   ],
+   "seats": [
+    "domain"
+   ],
+   "note": "Single-seat major finding: no earlier work on bone-loss estimation from images is described. No other seat had a criterion on prior work. Kept at major; the paper's one sentence on the BRAR article's task does not refute it."
+  },
+  {
+   "finding_ids": [
+    "PE-6"
+   ],
+   "seats": [
+    "perspective"
+   ],
+   "note": "The perspective card lists passed-over terms of use for a dataset behind a main claim as major, but the seat rated PE-6 minor. The seat's own severity is kept; it is recorded so that the difference is visible."
+  },
+  {
+   "finding_ids": [
+    "JF-5",
+    "PE-4",
+    "DA-1"
+   ],
+   "seats": [
+    "journal_fit",
+    "perspective",
+    "devils_advocate"
+   ],
+   "note": "The reporting recommendation. Journal fit wants it listed as a contribution; perspective wants it marked as a proposal with its conditions; devil's advocate wants the inference behind it reduced. Compatible if it is listed as a proposal with its evidence, after R-4 is settled."
+  },
+  {
+   "seats": [
+    "methodology",
+    "domain",
+    "journal_fit",
+    "perspective",
+    "devils_advocate"
+   ],
+   "note": "Overall view. Journal fit judged three of four criteria met and found nothing above minor; devil's advocate judged four of five failed, but rated nothing fatal, because a narrower version of each claim stands; the other three seats judged every criterion partly met. The decision follows the standing findings and is not an average."
+  }
+ ],
+ "roadmap": [
+  {
+   "id": "R-1",
+   "from_findings": [
+    "PE-1",
+    "DO-2"
+   ],
+   "priority": "blocking",
+   "location": {
+    "section": "III-C Lesion Agreement",
+    "paragraph": 1,
+    "quote": "The constant flags whichever of the eight molars our tooth detector finds."
+   },
+   "goal": "Give one name to one object. The fixed list that needs no image and the list limited to teeth the pipeline detects and numbers must be told apart by name, and the abstract, Tables 2 and 3, Figure 1, the RQ1 answer and the conclusion must each say which is meant and what image information the second one uses."
+  },
+  {
+   "id": "R-2",
+   "from_findings": [
+    "ME-1",
+    "DA-3",
+    "DO-2"
+   ],
+   "priority": "blocking",
+   "location": {
+    "section": "IV-C. RQ2",
+    "paragraph": 1,
+    "quote": "On the four external sites pooled it leads by 9.28 points [+4.72, +13.73]"
+   },
+   "goal": "Show how much of the +9.28-point lead on Ningxia survives when the constant is not penalised for undetected or misnumbered molars: a checked sample of tooth codes, a worst-case bound, or a comparator that needs no predicted numbers. State the asymmetry and its direction in IV-C, the RQ2 answer and the limitations, and say why numbering accuracy is missing for this cohort. If no bound is possible, say that the lead may be inflated by an unknown amount and size the RQ2 answer to that."
+  },
+  {
+   "id": "R-3",
+   "from_findings": [
+    "DO-1",
+    "DA-2",
+    "ME-2",
+    "ME-3"
+   ],
+   "priority": "blocking",
+   "location": {
+    "section": "IV-B. RQ1",
+    "paragraph": 2,
+    "quote": "On CariesXrays the classifier is 22.42 points behind."
+   },
+   "goal": "Limit 'best' to F1 and to the cohort it was fitted on wherever the constant is introduced. Make the external comparison readable at matched flag volume, with intervals, for both systems on Ningxia and CariesXrays; or explain why it cannot be had and give the headline differences only with both sides' flag counts, including in the abstract, Table 1 and the RQ1 answer. Any claim that volume does not explain a deficit must meet the paper's own separability rule. Say how much a prior fitted on the detector's training corpus or on the scored cohort would change the differences, and let summaries show that the order of the two systems reverses on DENTEX."
+  },
+  {
+   "id": "R-4",
+   "from_findings": [
+    "DA-1"
+   ],
+   "priority": "blocking",
+   "location": {
+    "section": "V. Discussion",
+    "paragraph": 1,
+    "quote": "A good tooth-level score on development data is therefore weak evidence that a model reads the image."
+   },
+   "goal": "Name failure to transfer from a single training source as a competing explanation beside the RQ1 result and in the discussion, and size the RQ1 inference, in the abstract too, to what the in-domain comparisons support without it. If existing outputs allow, separate the two on an external cohort (overlap of the classifier's flags with the eight molars, or ranking within a tooth type); otherwise say that it is open."
+  },
+  {
+   "id": "R-5",
+   "from_findings": [
+    "ME-4"
+   ],
+   "priority": "blocking",
+   "location": {
+    "section": "VII Conclusion",
+    "paragraph": 1,
+    "quote": "A lesion detector could, with fewer flags, though its lead is not shown for a new site."
+   },
+   "goal": "Make every statement of the detector's lead consistent with the disclosure already in the abstract, II, V and VI: Table 1, IV-C, contribution 3 and the conclusion. Label no result from a selection cohort as held-out, and state once, plainly, that no caries cohort in the paper is untouched by the detector's adoption."
+  },
+  {
+   "id": "R-6",
+   "from_findings": [
+    "DA-4"
+   ],
+   "priority": "blocking",
+   "location": {
+    "section": "VII. Conclusion",
+    "paragraph": 1,
+    "quote": "A whole-radiograph estimate of bone loss passed the same kind of test at one hospital."
+   },
+   "goal": "Apply one standard of evidence to all three questions. Identify the bone-loss result as in-domain evidence where RQ3 is answered and in the conclusion, say which caries comparison it corresponds to, and remove the suggestion that it passed the test that the classifier failed."
+  },
+  {
+   "id": "R-7",
+   "from_findings": [
+    "ME-12",
+    "JF-1"
+   ],
+   "priority": "blocking",
+   "location": {
+    "section": "Data and Code Availability",
+    "paragraph": 1,
+    "quote": "evaluation scripts, number checks and dated pre-registrations are in the authors' repository"
+   },
+   "goal": "A reader must be able to locate the registration and the code, see the registration's date relative to training and to the single test pass, know that such dates are set by the authors, and find the missing training settings and caries thresholds. If the address is withheld for anonymous review, say so and still give dates and identifiers. The registered rule must be applicable from III-E alone."
+  },
+  {
+   "id": "R-8",
+   "from_findings": [
+    "PE-3",
+    "DO-10",
+    "DO-4"
+   ],
+   "priority": "blocking",
+   "location": {
+    "section": "II. Data",
+    "paragraph": 1,
+    "quote": "Ningxia is the public release of a three-hospital dataset (Li et al., 2024); we treat its four test sets as four external sites"
+   },
+   "goal": "For each cohort behind RQ1 to RQ3, state as far as the release reports it, or say that it does not: origin, hospitals, devices, patient age and sex, case selection, what was marked or measured, by whom and with what agreement. For BRAR add the landmarks and whether the fraction is a released column or was derived. Say what the four Ningxia test sets are, how they map to three hospitals, and keep the abstract and the description of the pooling consistent with that. State that the prior's transfer between cohorts is an assumption these data only partly test. One compact table could do this."
+  },
+  {
+   "id": "R-9",
+   "from_findings": [
+    "DO-14"
+   ],
+   "priority": "blocking",
+   "location": {
+    "section": "IV-D. RQ3: Bone Loss",
+    "quote": "RQ3 needs a model trained on bone loss.",
+    "paragraph": 2
+   },
+   "goal": "Engage earlier work on bone loss estimated from dental images, even in two or three sentences: what such systems estimate, at what unit and against what comparator, and how the BRAR article's own task and result relate to RQ3, without setting unlike measures side by side."
+  },
+  {
+   "id": "R-10",
+   "from_findings": [
+    "PE-5"
+   ],
+   "priority": "blocking",
+   "location": {
+    "section": "VI. Limitations",
+    "paragraph": 1,
+    "quote": "The default pipeline also left 203 of 477 annotated carious teeth (42.6%) unflagged on the development images."
+   },
+   "goal": "State who would use the output and for what, give miss and false-flag rates for the default pipeline on the cohorts that allow them, say what each kind of error would mean for a patient, including findings the system misses, and say that no benefit has been shown."
+  },
+  {
+   "id": "R-11",
+   "from_findings": [
+    "ME-7",
+    "DA-5"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "Abstract",
+    "paragraph": 1,
+    "quote": "On four pooled external sites a standard tooth-crop classifier could not be told apart from the constant"
+   },
+   "goal": "Let readers of the abstract, contribution 2 and the conclusion see that the classifier's tie holds for the pooled mean and not site by site, and report the same heterogeneity statistics for both systems, labelled by system in Figure 1(b)."
+  },
+  {
+   "id": "R-12",
+   "from_findings": [
+    "DA-8",
+    "ME-13",
+    "JF-4",
+    "DA-7"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "IV-D. RQ3",
+    "paragraph": 3,
+    "quote": "between 15% and 33% the estimate's error was no lower (MAE 0.084 against 0.067)"
+   },
+   "goal": "Keep the registered bone-loss result apart from the exploratory subgroup reading wherever both appear. Give the middle band in its actual direction with an interval, and note that grouping by the true label shapes the pattern. Carry the advanced-loss qualification, marked exploratory, and the one-format qualification into the abstract or conclusion, and place the format result with RQ3 with a statement of which way it bears."
+  },
+  {
+   "id": "R-13",
+   "from_findings": [
+    "ME-8",
+    "DA-9"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "VI Limitations",
+    "paragraph": 3,
+    "quote": "Most models are single runs."
+   },
+   "goal": "Say where RQ1 and RQ2 are answered, or beside Tables 2 and 3, whether each caries model is one training run and that the intervals exclude run-to-run variation; add repeat runs if they exist."
+  },
+  {
+   "id": "R-14",
+   "from_findings": [
+    "DA-6"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "II. Data",
+    "paragraph": 2,
+    "quote": "its caries images had been scored in 14 full passes before the current tooth detector was chosen"
+   },
+   "goal": "Size the effect of selection on Ningxia: give the paired differences for both systems under the tooth detector that the registered rule would have kept, and the number of lesion-detector versions scored on Ningxia before one was adopted."
+  },
+  {
+   "id": "R-15",
+   "from_findings": [
+    "ME-5",
+    "DA-10"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "II Data",
+    "paragraph": 1,
+    "quote": "we removed 86 that were byte-identical to images our models trained on"
+   },
+   "goal": "For each scored cohort, state whether it was checked for copies against all training corpora, by what method, whether that method would catch resized or re-saved copies, and what was found."
+  },
+  {
+   "id": "R-16",
+   "from_findings": [
+    "DO-3"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "III-C. Lesion Agreement",
+    "quote": "Its agreement is thus the share of lesions on those molars, and runs from 0.494 to 0.709 between Ningxia sites.",
+    "paragraph": 1
+   },
+   "goal": "Make the definition of lesion agreement agree with the reported numbers: explain the difference between 0.600, 0.581 and 0.630 on DENTEX, and state that matching by place can credit a flag on a neighbouring tooth."
+  },
+  {
+   "id": "R-17",
+   "from_findings": [
+    "DO-9"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "III-C. Lesion Agreement",
+    "quote": "is the share of expert-marked lesions that fall in a flagged tooth",
+    "paragraph": 1
+   },
+   "goal": "Relate lesion agreement to the established lesion-level sensitivity of free-response analysis, and avoid a name that suggests concordance between readers or a score that accounts for false alarms."
+  },
+  {
+   "id": "R-18",
+   "from_findings": [
+    "ME-10"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "IV-C RQ2: The Lesion Detector Against the Constant",
+    "paragraph": 2,
+    "quote": "The training mixture therefore matters, and we cannot say how much of the lead comes from the task."
+   },
+   "goal": "List every substantive difference between the crop classifier and the lesion detector where they are compared, and give both operating thresholds and how they were chosen."
+  },
+  {
+   "id": "R-19",
+   "from_findings": [
+    "ME-11"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "IV-C RQ2: The Lesion Detector Against the Constant",
+    "paragraph": 2,
+    "quote": "a version trained on CariesXrays alone reached an agreement of 0.694 there but only 0.086 on DENTEX"
+   },
+   "goal": "Let the reader judge the training-mixture ablation at known flag volumes and with its uncertainty."
+  },
+  {
+   "id": "R-20",
+   "from_findings": [
+    "DA-11"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "IV-C. RQ2",
+    "paragraph": 1,
+    "quote": "The lesion detector has to place a box, so a guess by position costs it precision."
+   },
+   "goal": "Present the box-placing mechanism in the results at the same strength as in the discussion, where it is called a conjecture."
+  },
+  {
+   "id": "R-21",
+   "from_findings": [
+    "DO-6",
+    "PE-2"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "IV-B. RQ1: The Crop Classifier Against the Constant",
+    "quote": "within one of four tooth types, where position helps less, its AUC is 0.745 [0.660, 0.842]",
+    "paragraph": 3
+   },
+   "goal": "Define the position priors (what they predict and on which data they are fitted), the within-type AUC and the classes behind each macro-F1 well enough to recompute. Explain 'deep caries', 'abnormality' and 'flag' once in plain language, and let each results paragraph in IV-B and IV-C open with its point."
+  },
+  {
+   "id": "R-22",
+   "from_findings": [
+    "ME-6"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "IV-B RQ1: The Crop Classifier Against the Constant",
+    "paragraph": 3,
+    "quote": "were tested against a same-day control on average precision, the metric named in their plan"
+   },
+   "goal": "Make the dataset, number of radiographs, split unit and role of each secondary evaluation recoverable from the text: the repair tests, the 863 crops, the 395 crops and the per-type thresholds."
+  },
+  {
+   "id": "R-23",
+   "from_findings": [
+    "ME-9"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "IV-D RQ3: Bone Loss",
+    "paragraph": 1,
+    "quote": "average precision 0.35 against 0.25 on the 48 radiographs with a marked abnormality"
+   },
+   "goal": "Give a paired interval for each secondary comparison that supports a statement, or word it as descriptive; identify the default Stage 4 run and the resampling scheme for the pooled sites."
+  },
+  {
+   "id": "R-24",
+   "from_findings": [
+    "ME-14"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "IV-E The Caries Grade",
+    "paragraph": 1,
+    "quote": "Stage 3b was retrained and scored once under a pre-registration."
+   },
+   "goal": "For the Stage 3b registration, give the rule and the outcome under it and say what the retraining replaced, or report the result without appeal to a registration."
+  },
+  {
+   "id": "R-25",
+   "from_findings": [
+    "JF-3",
+    "DO-7"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "Abstract",
+    "paragraph": 1,
+    "quote": "On another cohort it was 22.42 points behind."
+   },
+   "goal": "Let every figure in the abstract stand alone: name its cohort and comparator, give the body's 95% interval, and give the unit of the bone-loss error."
+  },
+  {
+   "id": "R-26",
+   "from_findings": [
+    "DO-5",
+    "DO-11"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "II. Data",
+    "quote": "No caries cohort includes healthy controls, so specificity for caries cannot be estimated.",
+    "paragraph": 3
+   },
+   "goal": "Limit the statement on specificity to the level at which it is true and keep it consistent with the false-positive figure for molars already reported. State how unmarked teeth are scored and that their status is unknown rather than sound."
+  },
+  {
+   "id": "R-27",
+   "from_findings": [
+    "DO-8"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "I. Introduction",
+    "quote": "in closed form, from F1-optimal thresholding (Lipton et al., 2014) (Section III-B)",
+    "paragraph": 5
+   },
+   "goal": "Describe the derivation as an optimality condition rather than a closed form, and say in a few words how the set is found from the prevalences."
+  },
+  {
+   "id": "R-28",
+   "from_findings": [
+    "PE-4",
+    "JF-5"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "V. Discussion",
+    "paragraph": 1,
+    "quote": "A good tooth-level score on development data is therefore weak evidence that a model reads the image."
+   },
+   "goal": "List the reporting recommendation as a contribution, marked as a proposal, with a pointer to its evidence and the scope of that evidence (two systems, three caries cohorts). State what data the blind row needs, how to build one for a task that is not tooth-level, and when it would not be informative."
+  },
+  {
+   "id": "R-29",
+   "from_findings": [
+    "JF-2"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "IV-B / Table 2",
+    "paragraph": 2,
+    "quote": "Two general vision-language models, Qwen2.5-VL with no task training (Bai et al., 2025), saw the radiograph and scored below the constant."
+   },
+   "goal": "Define in Methods how the vision-language models were queried and scored, or remove their rows; fix the caption label of Table 2; give the basis of the previous-detector numbers or mark them as secondary."
+  },
+  {
+   "id": "R-30",
+   "from_findings": [
+    "DO-13",
+    "JF-2"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "I. Introduction",
+    "quote": "though the review did not record baselines as a field",
+    "paragraph": 3
+   },
+   "goal": "State the scope of the authors' review (sources, period, selection), and either check its 49 dental papers for an image-blind baseline or keep the gap explicitly at the level of an incidental observation."
+  },
+  {
+   "id": "R-31",
+   "from_findings": [
+    "DO-15"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "I. Introduction",
+    "quote": "Caries sits mostly on the first and second molars, so a system can earn part of its score",
+    "paragraph": 2
+   },
+   "goal": "Support the premise that caries sits mostly on first and second molars with a source or the paper's own counts, worded to fit the variation between sites that the paper reports."
+  },
+  {
+   "id": "R-32",
+   "from_findings": [
+    "DO-12"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "IV-D. RQ3: Bone Loss",
+    "quote": "in the right band (below 15%, 15–33%, above 33%)",
+    "paragraph": 3
+   },
+   "goal": "Give the origin of the 15% and 33% cut-offs and say that here they divide a radiographic measure and do not assign a stage."
+  },
+  {
+   "id": "R-33",
+   "from_findings": [
+    "PE-6"
+   ],
+   "priority": "optional",
+   "location": {
+    "section": "Data and Code Availability",
+    "paragraph": 1,
+    "quote": "All cohorts are public releases: DENTEX, CariesXrays, Ningxia, UFBA-425, BRAR (CC BY 4.0) and Tufts (under its own licence"
+   },
+   "goal": "For each dataset behind a main claim, state its licence or terms and the consent or ethics basis the release gives, or say that this was not verified."
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+{
+ "items": [
+  {
+   "id": "R-1",
+   "verdict": "partly",
+   "quote": "outside its development data the classifier could not be told apart from the constant on one and was behind it on the other (Section IV-A)",
+   "missing": "The two objects now have two names, and the abstract, III-D, Tables 2 and 3, Figure 1 and IV-B use them. The fixed list's name is still used for the placed constant in the introduction's main contribution, in Table 1 (both Stage 3a rows), in the lesion-detector contribution ('led the same constant') and in the RQ1 answer in V ('led the constant on its development data only')."
+  },
+  {
+   "id": "R-2",
+   "verdict": "partly",
+   "quote": "If every absent molar code were a miss, and the missed teeth held lesions at the average rate, the constant would reach 0.66 and the lead would shrink to 2.3 points.",
+   "missing": "The asymmetry is stated in III-D, IV-B, V and VI, the RQ2 answer is sized to it, and the absence of Ningxia numbering accuracy is explained. But the sizing is not a bound: it credits only the constant for undetected teeth, which cost all three methods, and does not count codes put on the wrong tooth (see N-1)."
+  },
+  {
+   "id": "R-3",
+   "verdict": "partly",
+   "quote": "At equal volume it is still behind, by 3.51 points [1.61, 5.38], although the harsh cut falls on the constant.",
+   "missing": "Done: equal-volume figures with intervals for the classifier on all three cohorts, flag counts in the abstract and Table 1, DENTEX reversal in the abstract, 'best for F1, not for this measure' in III-D. Missing: no equal-volume figure for the lesion detector (from Table 3 it would be about +32 points on Ningxia and +57 on CariesXrays); 'the best answer that ignores the image' (RQ1) and 'the best answer available without the image' stay unqualified in the introduction; the RQ1 answer in V gives no flag volume; the effect of fitting the prior elsewhere is called an assumption, not sized."
+  },
+  {
+   "id": "R-4",
+   "verdict": "addressed",
+   "quote": "It may score by position, or it may read images but fail to carry that beyond its training source.",
+   "missing": "Named in V and sized in the abstract, and the external split is said to be impossible from saved counts. One clause beside the result in IV-A would complete it."
+  },
+  {
+   "id": "R-5",
+   "verdict": "addressed",
+   "quote": "No caries cohort is untouched.",
+   "missing": "Table 1, contribution, IV-B, V, VI and VII now all carry the disclosure. See N-3 for what is still weaker about CariesXrays."
+  },
+  {
+   "id": "R-6",
+   "verdict": "addressed",
+   "quote": "This is in-domain evidence: its counterpart is Table 2, where the crop classifier also led the constant, and not Table 3.",
+   "missing": "Done for bone loss in V, with 'within one hospital' in VII. The same standard is not applied to the detector's lead on CariesXrays, its own validation split (N-3)."
+  },
+  {
+   "id": "R-7",
+   "verdict": "partly",
+   "quote": "Code, number checks and registrations are in the authors' repository: lesion detector, commit ef3f453 (4 September 2026); caries grade, cf3090a, and bone loss, c816524 (both 24 November 2026).",
+   "missing": "Dates, commit identifiers, order of events, author-set dates, thresholds, input sizes, epochs, strata and the regression form are now given, and the registered rule can be applied from III-F. Missing: the repository address (known open point), without which the identifiers cannot be used; optimiser and learning rate for Stages 1 to 3; any training setting for Stages 3b and 4."
+  },
+  {
+   "id": "R-8",
+   "verdict": "partly",
+   "quote": "Its article places one at the hospital of its training images and the other three at different ones, so at least two of our sites must share a hospital.",
+   "missing": "Origin, annotators, agreement, BRAR landmarks and released column, the site-to-hospital mapping and the transfer assumption are all stated. Still neither given nor declared unreported: X-ray units for Ningxia and CariesXrays, country and patient age for CariesXrays, sex for every cohort, case selection. The random-effects passage does not say that two of its four units share a hospital."
+  },
+  {
+   "id": "R-9",
+   "verdict": "partly",
+   "quote": "One system traced the bone level, the enamel edge and the teeth, and its percentage loss per tooth was compared with radiologists' stages (Chang et al., 2020); another judged image segments beside six dentists (Krois et al., 2019).",
+   "missing": "Earlier work, its unit and its comparator are there. The BRAR article's own task and result are not, and the old sentence that it classifies an age-adjusted version of the ratio was deleted."
+  },
+  {
+   "id": "R-10",
+   "verdict": "addressed",
+   "quote": "On DENTEX the default pipeline left 203 of 477 annotated carious teeth (42.6%) unflagged, and 350 of its 624 flags (56.1%) fell on teeth without a caries mark.",
+   "missing": ""
+  },
+  {
+   "id": "R-11",
+   "verdict": "partly",
+   "quote": "That mean hides opposite results, 18.99 points behind at test1 and 12.32 ahead at test2 (Figure 1).",
+   "missing": "Abstract, IV-A and Figure 1 (I-squared 93% and 81%, labelled by system) are repaired. The contribution and the conclusion still carry only the pooled reading, and V says the classifier led 'on its development data only', which test2 contradicts (N-5)."
+  },
+  {
+   "id": "R-12",
+   "verdict": "partly",
+   "quote": "Between the two its error was higher, though not separably, at 0.084 against 0.067 (+0.016 [-0.001, +0.034]).",
+   "missing": "IV-C separates registered from exploratory, gives the middle band in its true direction with an interval, and places and interprets the format result. Missing: the abstract and the conclusion attach 'mainly through advanced cases' to the registered result without the word exploratory (N-6), and the effect of grouping by the true label is not mentioned."
+  },
+  {
+   "id": "R-13",
+   "verdict": "addressed",
+   "quote": "Each caries system is one training run, whose variation the intervals leave out.",
+   "missing": "It stands in III-E only; a clause beside Tables 2 and 3 would put it where the answers are read."
+  },
+  {
+   "id": "R-14",
+   "verdict": "partly",
+   "quote": "The later change of tooth detector does not explain the lead on Ningxia, which was +10.07 points [+6.10, +14.00] before it.",
+   "missing": "Given for the detector, and the number of lesion-detector versions (two) is given. The classifier's paired Ningxia difference under the previous tooth detector is missing."
+  },
+  {
+   "id": "R-15",
+   "verdict": "partly",
+   "quote": "Ningxia and CariesXrays share no byte-identical image with the Tufts and DENTEX images we trained on.",
+   "missing": "The Kaggle training set is not covered and that is not said; UFBA-425 is not mentioned; no statement that the check for Ningxia and CariesXrays would miss re-saved copies; the method of the DENTEX search for re-saved copies is not named."
+  },
+  {
+   "id": "R-16",
+   "verdict": "partly",
+   "quote": "On DENTEX no such cost shows: 60.0% of the carious teeth are on its list and it scores 0.630, since matching by place can also credit it for a misnumbered neighbour.",
+   "missing": "0.600 against 0.630 is explained and the neighbour credit is stated. 0.581 (Table 2), which is the cost by tooth code, is left out, so 'no such cost shows' holds only for the net result. The two shares also have different denominators (N-8)."
+  },
+  {
+   "id": "R-17",
+   "verdict": "addressed",
+   "quote": "It is a lesion-level sensitivity, not agreement between readers.",
+   "missing": "The name is kept; the disclaimer does the work. Free-response analysis is not named."
+  },
+  {
+   "id": "R-18",
+   "verdict": "addressed",
+   "quote": "The detector also differs from the classifier in network, size, view of the whole image and threshold, and we cannot say where its lead comes from.",
+   "missing": ""
+  },
+  {
+   "id": "R-19",
+   "verdict": "partly",
+   "quote": "Under the previous tooth detector it reached 0.694 on that cohort but only 0.240 on Ningxia, 15.89 points *behind* the placed constant [12.12, 19.63], with 1.28 flags per image.",
+   "missing": "Interval and one flag count added. Flags of the placed constant and of the adopted version under that tooth detector are missing, so the comparison cannot be read at equal volume, and the conclusion drawn from it got stronger (N-2)."
+  },
+  {
+   "id": "R-20",
+   "verdict": "addressed",
+   "quote": "Having to place a box was not enough.",
+   "missing": "The mechanism stated as fact is gone; its replacement has its own problem (N-2)."
+  },
+  {
+   "id": "R-21",
+   "verdict": "partly",
+   "quote": "A position prior predicts from the tooth code alone.",
+   "missing": "Position prior, within-type AUC and 'flags' are explained, and paragraphs open with their point. Missing: the data the position priors are fitted on, the classes behind the Stage 4b macro-F1, and a plain explanation of 'deep caries' and 'apical lesion'."
+  },
+  {
+   "id": "R-22",
+   "verdict": "addressed",
+   "quote": "On its 863 held-out DENTEX crops, from 34 radiographs",
+   "missing": ""
+  },
+  {
+   "id": "R-23",
+   "verdict": "partly",
+   "quote": "Its average precision was 0.35, against 0.25 for a position prior; the head that grades the abnormality did not beat such a prior.",
+   "missing": "The default Stage 4 run is identified and the flag hit-rate argument was replaced by an interval. Missing: an interval for this comparison and a paired one for Stage 3b (0.772 against 0.483, called 'separably above'); whether the pooled-site bootstrap resamples within sites."
+  },
+  {
+   "id": "R-24",
+   "verdict": "partly",
+   "quote": "Stage 3b was retrained under a registered rule: a macro-F1 separably above every position prior on 395 annotated carious teeth from 98 held-out DENTEX radiographs.",
+   "missing": "Rule and outcome are given. What the retraining replaced is not."
+  },
+  {
+   "id": "R-25",
+   "verdict": "partly",
+   "quote": "On CariesXrays it was 22.42 points behind [20.18, 24.62], and 3.51 at equal flag volume.",
+   "missing": "Cohorts, comparators and the unit of error are named. No interval for 3.51 or for the bone-loss comparison."
+  },
+  {
+   "id": "R-26",
+   "verdict": "addressed",
+   "quote": "An unmarked tooth is scored as not carious, although its state is unknown.",
+   "missing": ""
+  },
+  {
+   "id": "R-27",
+   "verdict": "addressed",
+   "quote": "The best set is therefore found by adding codes from the most prevalent down until one fails this test.",
+   "missing": ""
+  },
+  {
+   "id": "R-28",
+   "verdict": "addressed",
+   "quote": "It says little where a finding has no preferred place, and our case for it rests on two systems and three cohorts.",
+   "missing": "Listed as a proposal in I and scoped in V. The reason given for it does not follow as worded (N-4)."
+  },
+  {
+   "id": "R-29",
+   "verdict": "partly",
+   "quote": "Two general vision-language models (Bai et al., 2025), told the FDI codes and asked to list the carious teeth, scored below the constant and cannot be told apart from one that names as many teeth.",
+   "missing": "The query is described in one clause, in Results. The captions still read 'Table 2*.' and 'Table 3*.' in my copy (possibly a layout marker; not verifiable here). The 'previous tooth detector' is used in three places and never described."
+  },
+  {
+   "id": "R-30",
+   "verdict": "partly",
+   "quote": "In our own non-systematic review of 117 papers in 2026, 49 of them on tooth detection, caries or bone loss, we noticed no baseline that withholds the image, though we had not recorded baselines as a field.",
+   "missing": "The gap is kept as an incidental observation. Sources and selection are not given, and 'in 2026' can mean the date of the review or of the papers."
+  },
+  {
+   "id": "R-31",
+   "verdict": "addressed",
+   "quote": "On the development images used here, 60.0% of the carious teeth are first or second molars, so a system can earn part of its score by knowing where decay usually is.",
+   "missing": ""
+  },
+  {
+   "id": "R-32",
+   "verdict": "addressed",
+   "quote": "These cut-offs come from staging (Tonetti et al., 2018) but assign no stage here.",
+   "missing": ""
+  },
+  {
+   "id": "R-33",
+   "verdict": "partly",
+   "quote": "We found no licence for CariesXrays or the Kaggle set.",
+   "missing": "Licences are complete. The ethics sentence covers DENTEX, Ningxia and BRAR; CariesXrays, which carries a main claim, is neither covered nor said to be unverified."
+  }
+ ],
+ "new_problems": [
+  {
+   "id": "N-1",
+   "severity": "major",
+   "location": "III-D Numbering; IV-B Numbering; VI Caries",
+   "quote": "Only the placed constant needs tooth numbers, so a missed or misnumbered molar can cost it a lesion but not the two systems.",
+   "problem": "True for a misnumbered molar, false for a missed one. By the paper's own definitions a lesion counts only if it lies in a flagged tooth, the classifier judges tooth crops, and a detector box flags 'the tooth that contains most of it'. A tooth that Stage 1 does not find can be flagged by none of the three. The paper's numbers show it: when only the tooth detector changed, the lesion detector rose on Ningxia from 0.500 to 0.684 (+18.4 points), as much as the placed constant (0.399 to 0.591, +19.2), and the lead hardly moved (+10.07 to +9.28). The 2.3-point scenario (0.591 x 8/7.15 = 0.661) inherits the error: it credits the constant for every absent molar and the detector for none, counts extracted molars as missed, and does not count codes put on the wrong tooth, the one cost that really is one-sided. It is neither an upper nor a lower bound, and has no interval.",
+   "why_it_matters": "This passage is the repair of blocking item R-2 and the only sizing of the main caveat on the main positive caries result. It overstates the handicap from missed teeth and does not size the handicap from wrong codes.",
+   "repair_goal": "Say that a missed tooth costs all three methods and that only a wrong code is charged to the constant alone; use the +10.07 to +9.28 stability as evidence on missed teeth; then either drop the 2.3 figure, or label it a one-sided scenario that is not a bound and leaves wrong codes out. Keep 'unknown size' for wrong codes."
+  },
+  {
+   "id": "N-2",
+   "severity": "major",
+   "location": "IV-B paragraph 2; V RQ2",
+   "quote": "Locating the lesion did not suffice, and numbering errors leave the size of the lead on Ningxia uncertain.",
+   "problem": "The claim rests on the version trained on CariesXrays alone being 15.89 points behind the placed constant on Ningxia. That version flags 1.28 teeth per image. III-D says the measure can only rise with flags and promises an equal-volume comparison, which is applied to the classifier and not here. From the paper's figures it finds 0.240 x 1,013/337/1.28 = 0.56 lesions per flag, above the adopted detector's 0.47 and over twice the constant's 0.25. The constant's flags under that tooth detector are not given, but the order at equal volume reverses for any value above about 2.1 per image; at its usual 0.25 lesions per flag (about 4.8 flags) the box-only version would be about 13 points ahead. 'So the training mixture matters' has the same gap: the adopted version's flags under that tooth detector are not given, so the gain from 0.240 to 0.500 may be a change of operating point. The wording is also stronger than in the previous version.",
+   "why_it_matters": "It is part of the answer to RQ2, and the paper's own control would probably reverse it. A deficit at low flag volume is discounted for the classifier on CariesXrays and accepted here.",
+   "repair_goal": "Give the flags of the constant and of the adopted version under the previous tooth detector and the equal-volume difference, or say only that this version found fewer lesions with far fewer flags and that the cause is open. Remove 'not enough' and 'did not suffice' unless the equal-volume figure supports them."
+  },
+  {
+   "id": "N-3",
+   "severity": "minor",
+   "location": "I contribution; IV-B; Table 3 caption; V RQ2; VII",
+   "quote": "A lesion detector did, with fewer flags, on two cohorts that had helped to choose it; a lead at a new site is not shown.",
+   "problem": "CariesXrays did more than help to choose the detector: 4,800 of its images trained it, the 1,200 scored are its validation split, and patients may sit on both sides. That is in-domain evidence by the standard the paper now applies to RQ3 and to the classifier on DENTEX. II and III-B say so, but the previous limitation 'Only Ningxia is external to the lesion detector' and the Table 3 note 'CariesXrays is the detector's validation split' were deleted, and the contribution, RQ2 answer and conclusion now count two cohorts where the previous version claimed Ningxia only. The conclusion sets the classifier 'outside its development data' against a detector lead that is half inside its own.",
+   "why_it_matters": "The claim became broader while its evidence did not, and the two systems are held to different standards in adjacent sentences.",
+   "repair_goal": "In the contribution, Table 3, V and VII, name CariesXrays as the detector's own validation split, and restore the statement that Ningxia is its only external cohort."
+  },
+  {
+   "id": "N-4",
+   "severity": "minor",
+   "location": "Abstract, last sentence; V What to report",
+   "quote": "The classifier's development score did not foretell its external results, so we propose reporting such scores beside an image-blind row.",
+   "problem": "The 'so' does not follow. The paper's own image-blind row did not warn either: on development data the classifier beat it separably, by 4.27 points and by 5.50 at equal volume. What removed the lead was the placed constant, which uses the image, and the external cohorts. V recommends only the image-blind constant and never mentions the placed one.",
+   "why_it_matters": "This is the take-home message and one of the paper's two objectives. A reader who follows it would have passed this classifier.",
+   "repair_goal": "Say what the blind row shows (0.320 of the 0.362 is available without the image), recommend the placed constant beside it, and do not imply that the blind row would have foretold the external result."
+  },
+  {
+   "id": "N-5",
+   "severity": "minor",
+   "location": "V RQ1",
+   "quote": "The crop classifier led the constant on its development data only.",
+   "problem": "At Ningxia test2 it led the placed constant separably, +12.32 [+5.01, +19.20], with more flags. The sentence also does not say which constant is meant; on development F1 the lead over the placed one is +0.41 and not separable.",
+   "why_it_matters": "It contradicts Table 3, the abstract ('single sites went both ways') and IV-A.",
+   "repair_goal": "State the pooled result, the split between sites, the flag volumes and the comparator."
+  },
+  {
+   "id": "N-6",
+   "severity": "minor",
+   "location": "Abstract; VII",
+   "quote": "against 0.136 for age and sex, mainly through advanced cases.",
+   "problem": "A subgroup reading chosen after the test is attached to a sentence that opens 'In a pre-registered test', without the label exploratory; the conclusion does the same. IV-C keeps the two apart.",
+   "why_it_matters": "A reader of the abstract will think the registered test located the gain.",
+   "repair_goal": "Separate the two or add 'in an exploratory analysis'."
+  },
+  {
+   "id": "N-7",
+   "severity": "minor",
+   "location": "III-B",
+   "quote": "The second of two versions met it on Ningxia and on CariesXrays, its own validation split, and tied on DENTEX.",
+   "problem": "The rule, as now written, asks for a lead over both the constant and the classifier. On DENTEX the detector ties only with the placed constant; IV-B has it 20.67 points [15.06, 26.39] behind the classifier.",
+   "why_it_matters": "An unfavourable result under a registered rule reads as a tie.",
+   "repair_goal": "Say that on DENTEX it tied with the constant and trailed the classifier, or give the figures under the tooth detector used at adoption."
+  },
+  {
+   "id": "N-8",
+   "severity": "minor",
+   "location": "II; III-D; Table 3 DENTEX row",
+   "quote": "60.0% of the carious teeth are on its list and it scores 0.630",
+   "problem": "The DENTEX row of Table 3 cannot come from the 477 carious teeth. The only denominator below 700 that gives 0.802, 0.630, 0.595, +17.12 and -3.55 together is 479 (384, 302, 285), which also explains the 0.31 lesions per flag (477 gives at most 0.304). The text says 477 everywhere. The sentence also skips the 0.581 of Table 2, which is the cost by tooth code (286 to 277 teeth).",
+   "why_it_matters": "The argument compares two shares with different denominators, and anyone who recomputes the table will not match it.",
+   "repair_goal": "State the denominator of the DENTEX row and why it differs, and give 0.600, 0.581 and 0.630 together."
+  },
+  {
+   "id": "N-9",
+   "severity": "minor",
+   "location": "IV-D; Table 1; II",
+   "quote": "The pipeline found and numbered 92.8% of teeth on DENTEX, 63.5% on Tufts and 44.5% on UFBA-425",
+   "problem": "Three qualifiers of the previous version were cut. (a) The DENTEX set marks only about six teeth per image, so 92.8% covers the marked teeth only (63 wrong codes at 0.932 accuracy means about 926 teeth in 164 images). (b) The Stage 4 average precision of 0.35 against 0.25 was measured on the 48 radiographs with a marked abnormality; it now follows directly after the 182-tooth result. (c) The BRAR article classifies an age-adjusted version of the ratio.",
+   "why_it_matters": "(a) and (b) now read as results on all teeth and on the whole test set.",
+   "repair_goal": "Restore each in a few words."
+  },
+  {
+   "id": "N-10",
+   "severity": "minor",
+   "location": "Figure 1 caption",
+   "quote": "dotted: prediction interval for a new site (the classifier's, -78 to +81, is cut)",
+   "problem": "The detector's prediction interval [-36.08, +55.29] is cut as well: the axis ends at 45. The caption also does not say that the thick bars around the diamonds are the DerSimonian-Laird intervals, not the wider Hartung-Knapp ones.",
+   "why_it_matters": "The figure understates the uncertainty of the main positive result and the caption implies that it is complete.",
+   "repair_goal": "Widen the axis or say that both are cut, and name the interval."
+  },
+  {
+   "id": "N-11",
+   "severity": "minor",
+   "location": "III-D Flag volume; IV-A; Abstract",
+   "quote": "We therefore give flag counts, and also compare at equal volume: the system with more flags loses flags at random until the counts match.",
+   "problem": "It is not said whether counts are matched per image or over the cohort, or that the detector is left out because it already has fewer flags. The site reversal is read without the volume control: from Table 3, thinning would put the classifier behind at all four sites (about -23, -8, -4 and -12 points), so 'single sites went both ways' largely follows flag volume (9.95 and 11.75 flags at the sites where it led most). The abstract gives the equal-volume figure for CariesXrays only.",
+   "why_it_matters": "The control is the main repair for R-3, and readers cannot rerun it or see that it removes the opposite directions between sites.",
+   "repair_goal": "State the matching unit and the reason for the omission, and add a clause that the classifier's clear leads are at the sites where it flagged many more teeth."
+  },
+  {
+   "id": "N-12",
+   "severity": "minor",
+   "location": "IV-D Stage 4",
+   "quote": "the head that grades the abnormality did not beat such a prior",
+   "problem": "Table 1 gives 0.294, 0.328 and 0.382 against 0.334: one of three runs was above the prior.",
+   "why_it_matters": "Text and table disagree on a withheld stage.",
+   "repair_goal": "Say 'did not reliably beat' or 'two of three runs fell below'."
+  },
+  {
+   "id": "N-13",
+   "severity": "minor",
+   "location": "III-D; IV-A; IV-B; Table 1",
+   "quote": "With the previous tooth detector the classifier was 1.95 points behind the constant [-5.31, +1.25].",
+   "problem": "'Previous tooth detector' carries three arguments and is never described (training data, or whether it is the Tufts-only control of III-B). 'Widened' appears twice in Table 1 and is explained only in IV-D. How a constant is 'grown' to 1,537 codes over 164 images, which is not a whole number per image, is not said.",
+   "why_it_matters": "These comparisons cannot be judged or repeated from the paper.",
+   "repair_goal": "One clause for each at first use."
+  },
+  {
+   "id": "N-14",
+   "severity": "minor",
+   "location": "Whole paper",
+   "quote": "We ask whether panoramic findings come from the image or from this prior.",
+   "problem": "The text before the references grew by about 330 words (5,040 to 5,373, tables included), and the abstract from 225 to 255 words by simple count. I could not check the six-page limit; many IEEE templates cap the abstract at 250 words.",
+   "why_it_matters": "An overrun would force late cuts, and this revision has already lost qualifiers that way (N-9).",
+   "repair_goal": "Check the typeset length and the abstract limit before the last wording pass."
+  }
+ ],
+ "read_twice": [
+  {
+   "quote": "Its article places one at the hospital of its training images and the other three at different ones, so at least two of our sites must share a hospital.",
+   "why": "'Different ones' first reads as three different hospitals, which would make four."
+  },
+  {
+   "quote": "That is harsh on it, because a system would drop its weakest flags first.",
+   "why": "'It' changes meaning between systems, and the reader must work out which side is being favoured."
+  },
+  {
+   "quote": "On DENTEX no such cost shows: 60.0% of the carious teeth are on its list and it scores 0.630, since matching by place can also credit it for a misnumbered neighbour.",
+   "why": "Two shares, two matching rules and a cause in one sentence."
+  },
+  {
+   "quote": "Its lead does hold against a constant grown to its 1,537 codes.",
+   "why": "'Grown' is explained only in the table caption, and 1,537 is a total over 164 images."
+  },
+  {
+   "quote": "That overstates its deficit: on DENTEX the same cut puts it 8.01 points behind [3.61, 12.33], yet there it led a grown constant on F1 (Table 2).",
+   "why": "A calibration argument across two measures, two cohorts and two comparators, with the conclusion put first."
+  },
+  {
+   "quote": "It is not blind: among teeth of one type (incisor, canine, premolar or molar, averaged by size) its AUC is 0.745 [0.660, 0.842], against 0.855 over all teeth.",
+   "why": "'Averaged by size' means weighted by group size, not tooth size."
+  },
+  {
+   "quote": "On DENTEX it is 17.80 points above the constant on F1, but not separable from the placed constant on lesion agreement.",
+   "why": "Measure and comparator change together; on F1 it also leads the placed constant, by 13.94."
+  },
+  {
+   "quote": "With DENTEX images added, the adopted version reached 0.684 and 0.500, so the training mixture matters.",
+   "why": "The order is CariesXrays, Ningxia, but Table 3 has 0.684 as the Ningxia figure under another tooth detector."
+  },
+  {
+   "quote": "If every absent molar code were a miss, and the missed teeth held lesions at the average rate, the constant would reach 0.66 and the lead would shrink to 2.3 points.",
+   "why": "'Average rate' of what is not said, and the sum (0.591 x 8/7.15) is not shown."
+  },
+  {
+   "quote": "The protocol had reserved this result for a longer paper; we moved it here after seeing it, so its presence here is not independent of its success.",
+   "why": "Clear on the second reading; the double negative slows it."
+  },
+  {
+   "quote": "The gain sits almost entirely in one image format (1316 pixels high; 159 of 197 patients; MAE 0.107 against 0.146), so it does not come from telling formats apart, but is shown for that one only.",
+   "why": "The inference takes two readings."
+  },
+  {
+   "quote": "This is in-domain evidence: its counterpart is Table 2, where the crop classifier also led the constant, and not Table 3.",
+   "why": "Table 3 has a DENTEX row too, so the pointer is not clean."
+  },
+  {
+   "quote": "One image format holds 64 of the 77 advanced cases, and another carries a printed footer.",
+   "why": "What the footer implies is left to the reader."
+  },
+  {
+   "dense_paragraph": "III-A, Stage 3a to 6 paragraph (about 190 words, 21 numbers)"
+  },
+  {
+   "dense_paragraph": "III-B, both paragraphs (two adoption rules, two outcomes)"
+  },
+  {
+   "dense_paragraph": "III-D, Numbering paragraph"
+  },
+  {
+   "dense_paragraph": "III-F, protocol paragraph (about 170 words)"
+  },
+  {
+   "dense_paragraph": "IV-A, 'Ningxia and CariesXrays' (about 125 words, 23 numbers)"
+  },
+  {
+   "dense_paragraph": "IV-B, 'Three more things limit the lead' (about 140 words, 13 numbers)"
+  },
+  {
+   "dense_paragraph": "IV-C, Exploratory (about 150 words, 27 numbers)"
+  },
+  {
+   "dense_paragraph": "Table 3 (12 columns)"
+  }
+ ],
+ "recommendation": "minor",
+ "reason": "All ten blocking items were acted on: R-4, R-5, R-6 and R-10 are addressed, the other six are partly repaired with small remainders, and none is worse. Almost every table and text figure I could recompute agrees; the exceptions are N-8 and N-12. Two new problems (N-1, N-2) are major in kind because they concern how RQ2 is answered, but neither carries the abstract or the conclusion, and both are repaired by rewording or one recomputation from saved counts. No new experiment is needed. I therefore recommend minor revision on condition that N-1 to N-4, the naming remainder of R-1 and the repository address are checked before acceptance. The panel's own rule (one major finding means major revision), applied mechanically, would give major."
+}

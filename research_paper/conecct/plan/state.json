@@ -1,0 +1,47 @@
+{
+ "step": 14,
+ "mode": "restructure",
+ "guardrail": "v0.3",
+ "length_limit_words": 4300,
+ "gates": {},
+ "story_changes": [
+  {
+   "date": "2026-10-11",
+   "change": "front end switched to the multi-corpus detector; manuscript rebuilt on it",
+   "reason": "owner decision against two registered verdicts",
+   "record": "RESULTS_LOG 2026-10-11f/g/i/k"
+  },
+  {
+   "date": "2026-10-28",
+   "change": "derivation of the constant written after the measurements",
+   "reason": "mentor-draft rewrite",
+   "record": "RESULTS_LOG 2026-10-28b"
+  },
+  {
+   "date": "2026-11-23",
+   "change": "constant restricted to detected molars added; development lead restated against it",
+   "reason": "review round 1",
+   "record": "RESULTS_LOG 2026-11-23"
+  },
+  {
+   "date": "2026-12-07",
+   "change": "bone-loss result placed in the six pages; it becomes RQ3",
+   "reason": "owner decision after the 6 Dec publication council, made knowing the result",
+   "record": "outputs/brar_bone_loss/PRE_REGISTRATION.md section 11"
+  },
+  {
+   "date": "2026-12-14",
+   "change": "six pages reordered around one question, with caries the main case and bone loss the second",
+   "reason": "readability restructure; no result, figure or limitation changed",
+   "record": "research_paper/conecct/plan/paper_architecture.md"
+  },
+  {
+   "date": "2026-12-14",
+   "change": "after the review panel and the final integrity check: RQ1 asks about a fixed answer that never looks for decay, no longer 'the best' one; the constant is split into the constant and the placed constant; Figure 1 shows the four sites only; equal-volume, per-flag and repeat-image results added; caveats L017 to L020 added; RQ2 answered for this detector on a cohort that helped to choose it; RQ3 called in-domain",
+   "reason": "the list is best for F1 only, not for lesion agreement; flag volume and miscoded teeth had to be told apart from reading the image; no model was run",
+   "record": "research_paper/conecct/reviews/ and RESULTS_LOG 2026-12-14"
+  }
+ ],
+ "accepted_risks": [],
+ "length_note": "The real limit is six IEEE pages. The lint counts table cells and captions; 4300 on its count is the outline's 3,700 words of prose plus tables. The first value, 3900, was set on a prose-only count by mistake (the old text scores 4,070 on the lint)."
+}
