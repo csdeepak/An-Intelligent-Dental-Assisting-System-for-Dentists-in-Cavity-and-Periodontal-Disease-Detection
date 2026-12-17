@@ -64,3 +64,19 @@
 
 **Limit of the review:** the agents ran inside this repository's session, so they received the project's
 `CLAUDE.md`. They were told not to use it. The panel is packet-only by instruction, not technically blind.
+
+## Later in the same session (17 Dec 2026)
+
+- Merged `origin/main` into the branch (`f4cde4c`) to clear the conflicts on pull request #11, and pushed it
+  at the owner's request. `RESULTS_LOG.md` kept both new entries in date order; the `transfer.md` venue table
+  took the 14 Dec CONECCT dates and kept main's IC3ECSBHI row; six lines from main that still gave the 15 Dec
+  deadline were marked superseded.
+- At the owner's request, the author block was taken out of the 14-page Turnitin copy
+  (`research_paper/turnitin/paper_no_citations.*`; PDF 12 pages, its text and metadata checked for names).
+  `research_paper/tools/build_no_citations.py` now strips it, and asserts that its patches of
+  `md_to_ieee_rp.py` apply: since 7 Dec they had silently stopped matching, so the builder re-read the old
+  `.tex` instead of regenerating it.
+- Some turns were rewound by the owner. Edits those turns made through the shell had survived the rewind and
+  were undone at the owner's request: the six-page paper's built files are back in step with
+  `conecct/paper_tagged.md` (it still gives commit ids, not registration dates), and the six-page Turnitin copy
+  from those turns is not in the repository.

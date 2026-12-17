@@ -1,7 +1,5 @@
 # Reading the Radiograph or the Prior? A Tooth-Level Panoramic Analysis System Evaluated Against Image-Blind Baselines and External Cohorts
 
-<!-- authors: paper/authors.tex -->
-
 ## Abstract
 
 What does a dentist see on an X-ray, and what does a computer see? The panoramic radiograph, or orthopantomogram (OPG), is the most widely taken extraoral dental X-ray: one low-dose exposure shows every tooth and both jaws, and the dentist reads it by eye, tooth by tooth. That reading is hard. Early caries is a faint shadow that radiographs miss more often than they reveal, overlapping teeth and artefacts mimic lesions, and up to 32 teeth must be charted on every image. Artificial intelligence promises a second reader, but it inherits a trap first exposed in chest radiography, where a pneumonia model could profit from knowing which hospital an image came from. In teeth the trap is anatomical: caries clusters on the molars, so a model can score well by knowing where decay usually is without reading the image. Existing systems number teeth almost perfectly and report panoramic caries accuracies of 86–96%, but in studies of low quality, rarely tested at a second clinic and, in the papers we reviewed, never against a baseline that ignores the image. We built a six-stage assistant that detects, numbers and screens every tooth and writes a per-tooth report, and scored it beside such a baseline. Its crop classifier did not beat it; its whole-image lesion detector led it at four external sites by 9.28 points of lesion agreement, though not demonstrably at an unseen site. Its abnormality flag supports no periodontal claim.
@@ -301,3 +299,4 @@ A tooth-level caries score mixes what a system sees with where caries usually is
 ## Ethics Statement
 
 This study used only public, de-identified radiograph datasets released for research and collected no new patient data. [ASK AUTHOR: confirm whether the institution requires an exemption statement.]
+
