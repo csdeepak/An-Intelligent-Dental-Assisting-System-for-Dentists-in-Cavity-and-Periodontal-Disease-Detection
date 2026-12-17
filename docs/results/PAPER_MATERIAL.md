@@ -15,7 +15,7 @@ not in a saved notebook output or a summary file, mark it `[UNVERIFIED]`. Never 
 limitation to make the work look better — Section 8 exists precisely so reviewers'
 questions are answered before they are asked.
 
-**Last updated:** each section carries its own date; the latest is the 9 Dec 2026 note in §9. This line read 2026-08-22 until 16 Nov 2026: it was not maintained.
+**Last updated:** each section carries its own date; the latest is §8.50, 14 Dec 2026. This line read 2026-08-22 until 16 Nov 2026: it was not maintained.
 
 ---
 
@@ -3346,6 +3346,30 @@ its place.*
 - **Correction (6 Dec).** The age prior's "partial Spearman given age" is undefined, because
   that prior is a function of age. The 0.02 printed in §7.9 was floating-point noise, and the
   table now reads "—". The age + sex prior's 0.06 is real.
+
+---
+
+### 8.50 What the six-page review found: flag volume, miscoded molars, four repeated images
+
+*14 Dec 2026. `RESULTS_LOG` 2026-12-14. Post hoc, from saved counts; no model ran.*
+
+- **Lesion agreement rewards flags.** The crop classifier's 22.42-point deficit on CariesXrays is 3.51
+  points at equal volume, and its tie on Ningxia becomes a 12.53-point deficit. Quote flag counts
+  or the equal-volume figure beside any agreement difference. The lesion detector needs no such
+  correction, because it has the fewest flags.
+- **The constant used on the external cohorts is not image-blind.** It is placed on the molars that the
+  pipeline finds and numbers. Call it the *placed constant*; keep "image-blind" for the fixed list.
+- **Only a miscoded tooth is charged to the constant alone**; a missed tooth costs every arm. The size on
+  Ningxia and CariesXrays is unknown. Do not write that numbering errors cannot touch the systems
+  without this distinction.
+- **The lesion detector's CariesXrays split holds four repeats** of training images, beside the known
+  patient overlap. The effect on its lead is 0.01 points.
+- **"Locating the lesion helps" is not shown, and neither is "it does not suffice".** The arm trained
+  on lesion boxes alone trails the constant on Ningxia as scored and leads it at equal volume.
+- **RQ3's result is in-domain**: a random split within one hospital. Its counterpart is the DENTEX
+  comparison, not the external ones.
+- **RQ1's comparison under the current tooth detector was chosen after the matrix had been read**
+  (`RESULTS_LOG` 2026-10-11i). Say so wherever it is the headline.
 
 ---
 

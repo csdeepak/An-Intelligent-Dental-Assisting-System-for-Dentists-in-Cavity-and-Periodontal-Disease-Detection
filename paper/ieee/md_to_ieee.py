@@ -217,7 +217,7 @@ while i < len(lines):
         body.append("\\begin{enumerate}\n" + "\n".join(items) + "\n\\end{enumerate}"); continue
     if ln.strip() == "":
         i += 1; continue
-    if ln.startswith("[ASK AUTHOR: author names"):
+    if ln.startswith("<!-- authors:"):
         i += 1; continue
     body.append(inline(ln)); i += 1
 
@@ -238,9 +238,7 @@ tex = r"""\documentclass[conference]{IEEEtran}
 \begin{document}
 \bstctlcite{IEEEexample:BSTcontrol}
 \title{""" + esc(title).replace(": ", ":\\\\ ", 1) + r"""}
-\author{\IEEEauthorblockN{[ASK AUTHOR: author names]}
-\IEEEauthorblockA{[ASK AUTHOR: affiliations and e-mail addresses]}}
-\maketitle
+""" + Path("paper/authors.tex").read_text(encoding="utf-8").split("\n", 1)[1] + r"""\maketitle
 \begin{abstract}
 """ + abstract + r"""
 \end{abstract}

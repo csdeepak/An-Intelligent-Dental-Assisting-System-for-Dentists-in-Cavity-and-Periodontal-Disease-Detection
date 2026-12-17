@@ -1,0 +1,766 @@
+{
+ "pattern": "question_led",
+ "nodes": [
+  {
+   "id": "N01",
+   "type": "PROBLEM",
+   "text": "A system can report decay tooth by tooth and score well without reading the radiograph, because caries sits mostly on the molars.",
+   "claims": [
+    "C001"
+   ]
+  },
+  {
+   "id": "N02",
+   "type": "SIGNIFICANCE",
+   "text": "Radiographs are hard to read for early caries, so dentists could use help, but only if the findings come from the image.",
+   "claims": [],
+   "sources": [
+    "SRC-001"
+   ]
+  },
+  {
+   "id": "N03",
+   "type": "KNOWN",
+   "text": "Models in other fields have scored well on cues that had nothing to do with the task.",
+   "claims": [
+    "C053",
+    "C055"
+   ],
+   "sources": [
+    "SRC-003",
+    "SRC-004",
+    "SRC-009",
+    "SRC-010"
+   ]
+  },
+  {
+   "id": "N04",
+   "type": "KNOWN",
+   "text": "Panoramic caries systems report high accuracy, and few medical-imaging studies test on outside data.",
+   "claims": [
+    "C054"
+   ],
+   "sources": [
+    "SRC-005",
+    "SRC-006",
+    "SRC-007",
+    "SRC-008"
+   ]
+  },
+  {
+   "id": "N05",
+   "type": "GAP",
+   "text": "In the 49 task-relevant papers we reviewed we noticed no baseline that withholds the image.",
+   "claims": [
+    "C051"
+   ]
+  },
+  {
+   "id": "N06",
+   "type": "RQ",
+   "text": "RQ1: does tooth-level caries agreement separate the pipeline from the best image-blind list?",
+   "claims": [
+    "C003"
+   ]
+  },
+  {
+   "id": "N07",
+   "type": "RQ",
+   "text": "RQ2: does recasting caries as lesion detection separate them?",
+   "claims": [
+    "C004"
+   ]
+  },
+  {
+   "id": "N08",
+   "type": "RQ",
+   "text": "RQ3: does a whole-radiograph model estimate bone loss better than image-blind priors on age and sex?",
+   "claims": [
+    "C045"
+   ]
+  },
+  {
+   "id": "N09",
+   "type": "BACKGROUND_CONCEPT",
+   "text": "An FDI tooth code has two digits: the quadrant, then the position counted from the midline."
+  },
+  {
+   "id": "N10",
+   "type": "BACKGROUND_CONCEPT",
+   "text": "An image-blind list is one fixed set of tooth codes given as the answer for every radiograph."
+  },
+  {
+   "id": "N11",
+   "type": "BACKGROUND_CONCEPT",
+   "text": "Lesion agreement is the share of expert-marked lesions that fall in a flagged tooth."
+  },
+  {
+   "id": "N12",
+   "type": "APPROACH",
+   "text": "Work out the best answer that never sees the image and score every output beside it on the same radiographs.",
+   "claims": [
+    "C002",
+    "C003"
+   ]
+  },
+  {
+   "id": "N13",
+   "type": "OBJECTIVE",
+   "text": "Measure each output's difference from its image-blind answer, with intervals over radiographs.",
+   "claims": [
+    "C003"
+   ]
+  },
+  {
+   "id": "N14",
+   "type": "DESIGN",
+   "text": "Tooth-level F1 and lesion agreement on development data and two outside cohorts with four sites.",
+   "claims": [
+    "C003",
+    "C015"
+   ]
+  },
+  {
+   "id": "N15",
+   "type": "DESIGN",
+   "text": "A lesion detector replaces the crop classifier under a rule written before its final training run.",
+   "claims": [
+    "C016",
+    "C034"
+   ]
+  },
+  {
+   "id": "N16",
+   "type": "DESIGN",
+   "text": "Bone-loss protocol fixed before training: one split, three runs, one test pass, three priors.",
+   "claims": [
+    "C050"
+   ]
+  },
+  {
+   "id": "N17",
+   "type": "RESULT",
+   "text": "The best list is the eight first and second molars; frozen, it scores F1 0.320 on the 164 scored images.",
+   "claims": [
+    "C011",
+    "C012"
+   ],
+   "evidence": [
+    "E003",
+    "E007",
+    "E020"
+   ]
+  },
+  {
+   "id": "N18",
+   "type": "RESULT",
+   "text": "The crop classifier's development lead vanishes against the list restricted to detected molars.",
+   "claims": [
+    "C020",
+    "C044"
+   ],
+   "evidence": [
+    "E003",
+    "E004",
+    "E041"
+   ]
+  },
+  {
+   "id": "N19",
+   "type": "RESULT",
+   "text": "The classifier's score on healthy-labelled teeth follows how often each tooth type is carious; five repairs did not help.",
+   "claims": [
+    "C014",
+    "C024"
+   ],
+   "evidence": [
+    "E009",
+    "E016",
+    "E017",
+    "E036"
+   ]
+  },
+  {
+   "id": "N20",
+   "type": "RESULT",
+   "text": "Outside the development data the classifier is level with the list on Ningxia and 22.42 points below it on CariesXrays.",
+   "claims": [
+    "C022",
+    "C023"
+   ],
+   "evidence": [
+    "E003"
+   ]
+  },
+  {
+   "id": "N21",
+   "type": "RESULT",
+   "text": "The lesion detector leads the list by 9.28 points on the pooled external sites and flags fewer teeth.",
+   "claims": [
+    "C004",
+    "C026"
+   ],
+   "evidence": [
+    "E003",
+    "E004",
+    "E018"
+   ]
+  },
+  {
+   "id": "N22",
+   "type": "RESULT",
+   "text": "The lead holds at three of four sites, and the interval for a new site includes zero.",
+   "claims": [
+    "C028"
+   ],
+   "evidence": [
+    "E003",
+    "E005",
+    "E006",
+    "E038"
+   ]
+  },
+  {
+   "id": "N23",
+   "type": "RESULT",
+   "text": "The bone-loss estimate errs less than every registered prior: 0.104 against 0.136 for age and sex.",
+   "claims": [
+    "C045",
+    "C046"
+   ],
+   "evidence": [
+    "E055",
+    "E058"
+   ]
+  },
+  {
+   "id": "N24",
+   "type": "RESULT",
+   "text": "After the fact, the gain lies in advanced loss; there is none at the 15% threshold.",
+   "claims": [
+    "C048"
+   ],
+   "evidence": [
+    "E056"
+   ]
+  },
+  {
+   "id": "N25",
+   "type": "RESULT",
+   "text": "The abnormality flag finds few teeth and its grade is no better than a position prior.",
+   "claims": [
+    "C038"
+   ],
+   "evidence": [
+    "E003",
+    "E022",
+    "E033",
+    "E037"
+   ]
+  },
+  {
+   "id": "N26",
+   "type": "RESULT",
+   "text": "The pipeline finds and numbers 63.5% of teeth on Tufts and 44.5% on UFBA-425.",
+   "claims": [
+    "C010",
+    "C029"
+   ],
+   "evidence": [
+    "E003",
+    "E004",
+    "E014",
+    "E030"
+   ]
+  },
+  {
+   "id": "N27",
+   "type": "RESULT",
+   "text": "The caries grade scores macro-F1 0.772 on annotated carious teeth against 0.483 for a position prior.",
+   "claims": [
+    "C049"
+   ],
+   "evidence": [
+    "E061"
+   ]
+  },
+  {
+   "id": "N28",
+   "type": "INTERPRETATION",
+   "text": "A good tooth-level score on development data is weak evidence that a model reads the image.",
+   "claims": [
+    "C001",
+    "C007"
+   ]
+  },
+  {
+   "id": "N29",
+   "type": "INTERPRETATION",
+   "text": "Having to place a box appears to help, but the task and the training data changed together.",
+   "claims": [
+    "C008"
+   ]
+  },
+  {
+   "id": "N30",
+   "type": "INTERPRETATION",
+   "text": "At one hospital the estimate carries information that age and sex do not; what it reads is not shown.",
+   "claims": [
+    "C045",
+    "C047"
+   ]
+  },
+  {
+   "id": "N31",
+   "type": "CONTRIBUTION",
+   "text": "The best image-blind list in closed form, for any tooth-level caries score.",
+   "claims": [
+    "C002",
+    "C011"
+   ]
+  },
+  {
+   "id": "N32",
+   "type": "CONTRIBUTION",
+   "text": "A paired test of a full pipeline against that list on three cohorts and four outside sites.",
+   "claims": [
+    "C003"
+   ]
+  },
+  {
+   "id": "N33",
+   "type": "CONTRIBUTION",
+   "text": "A lesion-detection stage that led the list on pooled external sites with fewer flags.",
+   "claims": [
+    "C004"
+   ]
+  },
+  {
+   "id": "N34",
+   "type": "CONTRIBUTION",
+   "text": "A pre-registered, single-pass test of a bone-loss estimate against image-blind priors.",
+   "claims": [
+    "C045",
+    "C050"
+   ]
+  },
+  {
+   "id": "N35",
+   "type": "LIMITATION",
+   "text": "The external cohort informed the adoption, and the lead is not shown for a new site.",
+   "limitations": [
+    "L003"
+   ]
+  },
+  {
+   "id": "N36",
+   "type": "LIMITATION",
+   "text": "Development data is in-domain; the tooth detector was adopted against two failed registered guards.",
+   "limitations": [
+    "L001",
+    "L002"
+   ]
+  },
+  {
+   "id": "N37",
+   "type": "LIMITATION",
+   "text": "Labels come from panoramic readings, so part of the molar prior may be a labelling habit.",
+   "limitations": [
+    "L006",
+    "L007",
+    "L008"
+   ]
+  },
+  {
+   "id": "N38",
+   "type": "LIMITATION",
+   "text": "Bone loss: one hospital, one device, one test; the gain sits in one export format.",
+   "limitations": [
+    "L011",
+    "L012",
+    "L013",
+    "L014"
+   ]
+  },
+  {
+   "id": "N39",
+   "type": "LIMITATION",
+   "text": "The abnormality label is not bone loss, and the caries grade was not tested on flagged teeth.",
+   "limitations": [
+    "L004",
+    "L005",
+    "L016"
+   ]
+  },
+  {
+   "id": "N40",
+   "type": "IMPLICATION",
+   "text": "Report an image-blind row and per-site results beside every tooth-level score.",
+   "claims": [
+    "C007",
+    "C032"
+   ]
+  },
+  {
+   "id": "N41",
+   "type": "FUTURE",
+   "text": "Tooth-level bone labels from several sites, and a reader study."
+  }
+ ],
+ "edges": [
+  {
+   "from": "N01",
+   "to": "N06",
+   "type": "motivates"
+  },
+  {
+   "from": "N02",
+   "to": "N06",
+   "type": "motivates"
+  },
+  {
+   "from": "N03",
+   "to": "N05",
+   "type": "establishes"
+  },
+  {
+   "from": "N04",
+   "to": "N05",
+   "type": "establishes"
+  },
+  {
+   "from": "N06",
+   "to": "N05",
+   "type": "addresses"
+  },
+  {
+   "from": "N07",
+   "to": "N05",
+   "type": "addresses"
+  },
+  {
+   "from": "N08",
+   "to": "N05",
+   "type": "addresses"
+  },
+  {
+   "from": "N13",
+   "to": "N06",
+   "type": "operationalizes"
+  },
+  {
+   "from": "N13",
+   "to": "N07",
+   "type": "operationalizes"
+  },
+  {
+   "from": "N13",
+   "to": "N08",
+   "type": "operationalizes"
+  },
+  {
+   "from": "N12",
+   "to": "N13",
+   "type": "implements"
+  },
+  {
+   "from": "N14",
+   "to": "N17",
+   "type": "produces"
+  },
+  {
+   "from": "N14",
+   "to": "N18",
+   "type": "produces"
+  },
+  {
+   "from": "N14",
+   "to": "N19",
+   "type": "produces"
+  },
+  {
+   "from": "N14",
+   "to": "N20",
+   "type": "produces"
+  },
+  {
+   "from": "N14",
+   "to": "N26",
+   "type": "produces"
+  },
+  {
+   "from": "N15",
+   "to": "N21",
+   "type": "produces"
+  },
+  {
+   "from": "N15",
+   "to": "N22",
+   "type": "produces"
+  },
+  {
+   "from": "N16",
+   "to": "N23",
+   "type": "produces"
+  },
+  {
+   "from": "N16",
+   "to": "N24",
+   "type": "produces"
+  },
+  {
+   "from": "N14",
+   "to": "N25",
+   "type": "produces"
+  },
+  {
+   "from": "N14",
+   "to": "N27",
+   "type": "produces"
+  },
+  {
+   "from": "N18",
+   "to": "N28",
+   "type": "supports"
+  },
+  {
+   "from": "N19",
+   "to": "N28",
+   "type": "supports"
+  },
+  {
+   "from": "N20",
+   "to": "N28",
+   "type": "supports"
+  },
+  {
+   "from": "N21",
+   "to": "N29",
+   "type": "supports"
+  },
+  {
+   "from": "N22",
+   "to": "N29",
+   "type": "supports"
+  },
+  {
+   "from": "N23",
+   "to": "N30",
+   "type": "supports"
+  },
+  {
+   "from": "N24",
+   "to": "N30",
+   "type": "supports"
+  },
+  {
+   "from": "N28",
+   "to": "N06",
+   "type": "answers"
+  },
+  {
+   "from": "N29",
+   "to": "N07",
+   "type": "answers"
+  },
+  {
+   "from": "N30",
+   "to": "N08",
+   "type": "answers"
+  },
+  {
+   "from": "N17",
+   "to": "N31",
+   "type": "grounds"
+  },
+  {
+   "from": "N20",
+   "to": "N32",
+   "type": "grounds"
+  },
+  {
+   "from": "N18",
+   "to": "N32",
+   "type": "grounds"
+  },
+  {
+   "from": "N21",
+   "to": "N33",
+   "type": "grounds"
+  },
+  {
+   "from": "N23",
+   "to": "N34",
+   "type": "grounds"
+  },
+  {
+   "from": "N05",
+   "to": "N31",
+   "type": "grounds"
+  },
+  {
+   "from": "N05",
+   "to": "N32",
+   "type": "grounds"
+  },
+  {
+   "from": "N05",
+   "to": "N33",
+   "type": "grounds"
+  },
+  {
+   "from": "N05",
+   "to": "N34",
+   "type": "grounds"
+  },
+  {
+   "from": "N35",
+   "to": "N21",
+   "type": "limits"
+  },
+  {
+   "from": "N35",
+   "to": "N29",
+   "type": "limits"
+  },
+  {
+   "from": "N36",
+   "to": "N18",
+   "type": "limits"
+  },
+  {
+   "from": "N36",
+   "to": "N26",
+   "type": "limits"
+  },
+  {
+   "from": "N37",
+   "to": "N17",
+   "type": "limits"
+  },
+  {
+   "from": "N37",
+   "to": "N19",
+   "type": "limits"
+  },
+  {
+   "from": "N38",
+   "to": "N23",
+   "type": "limits"
+  },
+  {
+   "from": "N38",
+   "to": "N30",
+   "type": "limits"
+  },
+  {
+   "from": "N39",
+   "to": "N25",
+   "type": "limits"
+  },
+  {
+   "from": "N39",
+   "to": "N27",
+   "type": "limits"
+  },
+  {
+   "from": "N28",
+   "to": "N40",
+   "type": "implies"
+  },
+  {
+   "from": "N29",
+   "to": "N40",
+   "type": "implies"
+  },
+  {
+   "from": "N38",
+   "to": "N41",
+   "type": "opens"
+  },
+  {
+   "from": "N35",
+   "to": "N41",
+   "type": "opens"
+  },
+  {
+   "from": "N06",
+   "to": "N09",
+   "type": "requires"
+  },
+  {
+   "from": "N06",
+   "to": "N10",
+   "type": "requires"
+  },
+  {
+   "from": "N06",
+   "to": "N11",
+   "type": "requires"
+  },
+  {
+   "from": "N01",
+   "to": "N07",
+   "type": "motivates"
+  },
+  {
+   "from": "N01",
+   "to": "N08",
+   "type": "motivates"
+  }
+ ],
+ "experiment_chains": [
+  {
+   "experiment": "tooth-level caries",
+   "rq": "N06",
+   "hypothesis": "The pipeline leads the list on every cohort.",
+   "falsifier": "An interval that includes zero, or a negative difference.",
+   "design_rationale": "A list that never sees the image shows what the score is worth with no reading at all.",
+   "claims": [
+    "C020",
+    "C044",
+    "C022",
+    "C023"
+   ],
+   "limitations": [
+    "L001",
+    "L006"
+   ],
+   "next": "If the classifier leans on position, does a task that needs a location do better?"
+  },
+  {
+   "experiment": "lesion detection",
+   "rq": "N07",
+   "hypothesis": "The detector leads the list on at least two of three cohorts.",
+   "falsifier": "No lead on the outside sites.",
+   "design_rationale": "A detector has to place a box, so guessing by position costs it precision.",
+   "claims": [
+    "C021",
+    "C004",
+    "C028"
+   ],
+   "limitations": [
+    "L003"
+   ],
+   "next": "Does the same test work on a second disease?"
+  },
+  {
+   "experiment": "bone loss",
+   "rq": "N08",
+   "hypothesis": "The estimate errs less than the median, age, and age-and-sex priors.",
+   "falsifier": "An upper bound at or above zero against any of them.",
+   "design_rationale": "Age alone predicts bone loss, so age is the prior to beat.",
+   "claims": [
+    "C045",
+    "C046",
+    "C048"
+   ],
+   "limitations": [
+    "L011",
+    "L012",
+    "L013"
+   ],
+   "next": "Discussion: what the three answers mean together."
+  }
+ ]
+}

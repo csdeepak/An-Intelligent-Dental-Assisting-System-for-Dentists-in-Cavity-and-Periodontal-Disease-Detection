@@ -253,7 +253,7 @@ Still open:
 **24 Nov – 7 Dec** — the Stage-3b default changed, BRAR was tested, a publication council ran
 and the six-page CONECCT cut was built: all in §1. **8 Dec** — the Windows clone was
 fast-forwarded to `origin/main`, and the CONECCT deadline was confirmed on the official site as
-**15 Dec 2026**. A 24 Nov local edit that gave 15 Feb 2027 was not applied (§5;
+**15 Dec 2026** (moved to 30 Apr 2027 by 14 Dec, §5). A 24 Nov local edit that gave 15 Feb 2027 was not applied (§5;
 `docs/session-memory/2026-12-08-repo-revisit-and-venue-reconcile.md`).
 
 > **Windows clone, 6 Sep 2026 — the Tufts crop corpus was cut from the wrong frame, and is now
@@ -367,7 +367,7 @@ cohorts. Both threads are in the manuscript.
 ## 1. Where we are
 
 **9 Dec 2026: a merged survey and research journal manuscript is drafted, on branch
-`paper/journal-merge`, in `journal_paper/`. Nothing is committed yet.**
+`paper/journal-merge`, in `journal_paper/`. Committed in `fe6f709` and merged to `main` (PR #5).**
 - It targets IEEE Access and runs to 21 pages.
 - It carries the 70-study review, the research paper and the BRAR result, plus a gap-closure
   section.
@@ -447,18 +447,32 @@ arrived (§5):
 **The council recommends:**
 - one six-page paper to **IEEE CONECCT 2027**:
   - 13th edition, so S under the grade table;
-  - deadline **15 Dec 2026**, notification 15 Feb 2027, held 29–31 Jul 2027;
+  - dates as the council had them: deadline 15 Dec 2026, notification 15 Feb 2027, held 29–31 Jul 2027.
+    **Superseded 14 Dec:** the official site now says deadline **30 Apr 2027**, notification
+    **15 Jun 2027**, held 24–26 Aug 2027. Notification falls after the April results (§5);
 - the journal as its extended version afterwards;
 - no new experiment before submitting.
 
-**7 Dec: the decision owner chose to carry the BRAR result, and the six-page cut exists.**
-- Files: `research_paper/paper_conecct.md` → `.tex` → `.pdf`. It builds to 6 A4 pages under
-  tectonic, with about 0.85 of page 6 free (`RESULTS_LOG` 2026-12-07).
+**14 Dec: the six-page paper was restructured and reviewed; authors added.** (`RESULTS_LOG`
+2026-12-14, `docs/session-memory/2026-12-14-six-page-restructure-and-review.md`.)
+- **Edit `research_paper/conecct/paper_tagged.md`**; `research_paper/tools/build_conecct.py` makes
+  `paper_conecct.md`, `.tex` and `.bib` from it. Do not edit those by hand.
+- Built with the RCE skill: integrity checks, a blind reader and a five-seat panel of isolated
+  agents (major revision, then no major problem at two rechecks). Reports:
+  `research_paper/conecct/reviews/`. No model was run.
+- **What changed in the claims:** external agreement is also given at equal flag volume (the
+  classifier is behind the placed constant everywhere); RQ2 is answered for this detector only, on
+  a cohort that helped to choose it; RQ3 is called in-domain.
+- **Found:** four of the 1,200 CariesXrays validation images repeat a training image (effect on the
+  lead 0.01 points). Two sentences in the longer papers are wrong and not yet changed there
+  (`research_paper/open_issues.md`, last section).
+
+**7 Dec: the decision owner chose to carry the BRAR result, and the six-page cut was built.**
 - The placement amendment is `PRE_REGISTRATION.md` §11; the cut discloses it.
 
 **Open:**
-- **For the authors:** the `[ASK AUTHOR]` blanks:
-  - names, and the CPU model;
+- **For the authors:** five questions, Q-001 to Q-005 in `research_paper/conecct/open_issues.md`:
+  - the CPU model, and the YOLO11 reference to confirm;
   - the release decision and a public anchor;
   - ethics, and the AI-use wording.
   Before upload: one pdfLaTeX build and an IEEE PDF eXpress check (`research_paper/open_issues.md`,
@@ -468,10 +482,10 @@ arrived (§5):
   - whether acceptance without presentation before April satisfies the rule;
   - the fallback if CONECCT rejects.
 
-Sources: `RESULTS_LOG` 2026-12-06 and 2026-12-07; `docs/session-memory/2026-12-06-publication-council.md`
+Sources: `RESULTS_LOG` 2026-12-06, 2026-12-07 and 2026-12-14; `docs/session-memory/2026-12-06-publication-council.md`
 and `docs/session-memory/2026-12-07-conecct-six-page-cut.md`.
 
-**8 Dec: the 15 Dec 2026 deadline is confirmed on CONECCT's official home page.** Its
+**8 Dec: the 15 Dec 2026 deadline is confirmed on CONECCT's official home page** *(superseded 14 Dec: the site now gives 30 Apr 2027, above)*. Its
 call-for-papers, tracks and registration pages still return 404. The 2027 page limit, fee, review
 model and indexing are therefore unconfirmed. The 2026 edition's rules were 6–8 pages and
 double-blind review. If 2027 keeps double-blind review, the cut's author block must be
@@ -731,7 +745,7 @@ undefined refs.
 **9 Dec 2026, the journal track.**
 - The merged manuscript (`journal_paper/`, branch `paper/journal-merge`) waits on the author
   decisions in `journal_paper/OPEN_ISSUES.md` §1–§5.
-- It does not change the CONECCT deadline of 15 Dec. Under Route A, CONECCT goes first, and the
+- It does not change the CONECCT deadline (15 Dec when written; 30 Apr 2027 since 14 Dec, §5). Under Route A, CONECCT goes first, and the
   journal follows as its extended version.
 
 **Track A (manuscript + compliance) is the critical path and wins any time conflict.** Nothing
@@ -752,8 +766,8 @@ compliance breaches (§4). Nothing has been committed to this repository since 7
 
 | # | Item | Owner | Status |
 |---|---|---|---|
-| 1 | Venue commit. Recommendation as of 10 Oct, after the department guidelines (§5): **a conference in India first** — IEEE CONECCT 2027 (15 Dec), or NCC 2027 (16 Oct) only if everyone commits by 12 Oct — **then the journal as its extended version**; ISBI 2027 dropped | You / mentor | **Council 6 Dec (`RESULTS_LOG` 2026-12-06): IEEE CONECCT 2027, deadline 15 Dec 2026, six pages; the journal afterwards.** **7 Dec: BRAR goes in (`PRE_REGISTRATION.md` §11); six-page cut built, `research_paper/paper_conecct.pdf`** (`RESULTS_LOG` 2026-12-07). Not committed: it needs the mentor's sign-off and the author blanks filled |
-| 2 | Authors and affiliations, still `Unknown` in `main.tex` | You | **Open** |
+| 1 | Venue commit. Recommendation as of 10 Oct, after the department guidelines (§5): **a conference in India first** — IEEE CONECCT 2027 (15 Dec), or NCC 2027 (16 Oct) only if everyone commits by 12 Oct — **then the journal as its extended version**; ISBI 2027 dropped | You / mentor | **Council 6 Dec (`RESULTS_LOG` 2026-12-06): IEEE CONECCT 2027, six pages; the journal afterwards.** **14 Dec: CONECCT's dates moved — deadline 30 Apr 2027, notification 15 Jun 2027 — so it no longer decides before the April results; venue open again (§5).** **7 Dec: BRAR goes in (`PRE_REGISTRATION.md` §11); six-page cut built, `research_paper/paper_conecct.pdf`** (`RESULTS_LOG` 2026-12-07). Not committed: it needs the mentor's sign-off and the author blanks filled |
+| 2 | Authors and affiliations, still `Unknown` in `main.tex` | You | **14 Dec: five authors, PES University, in the four draft manuscripts (`paper/authors.tex`, `a691880`).** `main.tex` is not changed |
 | 3 | Title / thesis / whether the abstract's "four things a constant cannot do" becomes five | You | **Open, deliberately untouched** — Lever B's localisation result arguably earns a fifth axis, but that's a thesis-scope call, not an engineering one |
 | 4 | Four compliance blockers (§4) | Account owner | **Open**, two are live breaches |
 | 5 | Bone-loss branch: cut it from the manuscript, or keep it re-described (§2.5, `PAPER_MATERIAL.md` §8.28) | You / mentor | **Decided 12 Oct by the decision owner: keep, re-described** (`RESULTS_LOG` 2026-10-12c). The mentor has not been asked. The CI gap this row used to track is moot: that validation set shares every radiograph with training |
@@ -1153,7 +1167,7 @@ depends on this.
 
 | Decision | Why it needs a human |
 |---|---|
-| **Journal route, decided by nobody yet (9 Dec 2026).** Route A: CONECCT 15 Dec, then the merged manuscript (`journal_paper/`) as its extended version, 16 Feb 2027 at the earliest; it must cite the cut and stay under 35% similarity with it. Route B: skip CONECCT and submit the journal around 5 Jan. Never both in parallel. The APC is $2,160 plus taxes. | Venue, money and authorship are the authors' and the mentor's call (`journal_paper/OPEN_ISSUES.md`) |
+| **Journal route, decided by nobody yet (9 Dec 2026).** Route A: CONECCT 15 Dec, then the merged manuscript (`journal_paper/`) as its extended version, 16 Feb 2027 at the earliest *(14 Dec: CONECCT moved to deadline 30 Apr, notification 15 Jun 2027, so these dates no longer hold)*; it must cite the cut and stay under 35% similarity with it. Route B: skip CONECCT and submit the journal around 5 Jan. Never both in parallel. The APC is $2,160 plus taxes. | Venue, money and authorship are the authors' and the mentor's call (`journal_paper/OPEN_ISSUES.md`) |
 | **⚠️ Tufts licence breach, live — re-checked 10 Oct 2026: the folder still opens without signing in.** A Drive folder holding the raw release was found browsable without signing in (first recorded 26 Aug); the licence forbids exactly this. Restrict it — do not delete it; keep Tufts local-only; share the release *form*, not the files. Anything still needed from it should be fetched by a signed-in, named account after it is restricted. | Account owner's action; real submission risk |
 | **⚠️ SDH clinic data de-identification is void, live, and confirmed present on two copies.** `metadata/index.csv` sits beside `images/` on both the shared Drive tree *and* the local `D:\SDH dataset\dataset\` copy on this machine (re-checked directly 4 Sep). No clinic-derived number appears anywhere in this project, and none should until this is fixed. | Drive/account owner — this is clinical data governance, not a file-move I should do unilaterally |
 | **IRB paperwork** | Not started. Longest lead time of anything open. Needed only if clinic data is ever used in a result. |
@@ -1209,7 +1223,8 @@ withdrawn.
 
 | Venue | What was found | Still to verify |
 |---|---|---|
-| IEEE CONECCT 2027 (13th edition, IEEE Bangalore Section) | Deadline 15 Dec 2026; notification 15 Feb 2027; held 29–31 Jul 2027, Bangalore. From a conference-series listing and a list of 21 Nov 2026; matches 10 Oct. **Confirmed 8 Dec 2026 on the official home page, `ieee-conecct.org`:** "15 DEC 2026 — Paper submission deadline", "15 FEB 2027 — Acceptance notification", CFP opens "DEC 2026". Its call-for-papers, tracks, registration and venue pages return 404, and the home page states no page limit, fee, review model, AI-use policy or indexing (its IEEE Xplore link is a placeholder). **Read 24 Nov:** a past edition is in Web of Science's Conference Proceedings Citation Index; the 2027 theme has 18 tracks under 7 focus areas, none named for health or medical imaging | Fee, Scopus for this edition, any extension, and whether the 2027 rules match the CFP page read 7 Dec (it shows the 2023 edition): A4 IEEE two-column, 4–6 pages including references, abstract ≤ 250 words, authors on the first page, CMT upload, TPC review. **The 2026 edition's instructions page, read 24 Nov, differs:** a regular track of 6–8 pages, double-blind review, and desk rejection of papers already posted to arXiv-like sites. If 2027 is double-blind, the cut's author block and its references to the authors' repository must be anonymised. Which track takes a dental-AI paper. Accepted before April, presented after it |
+| IEEE CONECCT 2027 (13th edition, IEEE Bangalore Section) | **Dates changed; re-read on ieee-conecct.org 14 Dec 2026:** call opens 1 Feb 2027; deadline **30 Apr 2027**; notification **15 Jun 2027**; camera-ready 15 Jul; held 24–26 Aug 2027, Bangalore. **It now decides after the April results**, so it fails guideline 4 unless the mentor waives it. **Superseded readings:** 15 Dec 2026 / 15 Feb 2027 / 29–31 Jul 2027, from third-party listings (21 Nov, 6 Dec) and from the official home page on 8 Dec, when its call-for-papers, tracks, registration and venue pages returned 404 and it stated no page limit, fee, review model, AI-use policy or indexing. **Read 24 Nov:** a past edition is in Web of Science's Conference Proceedings Citation Index; the 2027 theme has 18 tracks under 7 focus areas, none named for health or medical imaging | Fee, Scopus for this edition, any extension, and whether the 2027 rules match the CFP page read 7 Dec (it shows the 2023 edition): A4 IEEE two-column, 4–6 pages including references, abstract ≤ 250 words, authors on the first page, CMT upload, TPC review. **The 2026 edition's instructions page, read 24 Nov, differs:** a regular track of 6–8 pages, double-blind review, and desk rejection of papers already posted to arXiv-like sites. If 2027 is double-blind, the cut's author block and its references to the authors' repository must be anonymised. Which track takes a dental-AI paper |
+| ICICI 2027 (SEA College of Engineering and Technology; `icinci.com`, read 14 Dec) | Full paper **11 Jan 2027**; acceptance **8 Feb 2027**; registration 6 Mar; held 8–10 Apr 2027. Theme: intelligent computing for biomedical engineering and healthcare, medical image analysis included. The site shows an IEEE EMB logo and links the 2024–2026 proceedings on IEEE Xplore. One of two venues found that decide before April; the other is IC3ECSBHI, below | **5th edition: A or B in the grade table, not S.** Fee, page limit, review model, Scopus for this edition, and whether IEEE sponsorship is confirmed |
 | IC3ECSBHI 2027 (3rd edition; Gautam Buddha University, Greater Noida; IEEE UP Section co-sponsor) | Read 24 Nov on `ic3ecsbhi.com`: deadline 31 Dec 2026, notification 15 Jan 2027, held 9–11 Apr 2027; 6 pages, 8 for a fee. A named track for medical imaging. Its CFP says "AI-generated or AI-assisted content is strictly prohibited" | A 3rd edition is grade B, not S. Indexing of earlier editions. **Its AI-content ban rules out both drafts as written** (`research_paper/` and `paper/` were drafted with AI tools). Never alongside CONECCT (one venue at a time) |
 | INDIACom-2027 (BVICAM, New Delhi) | Deadline 7 Dec 2026; held 7–9 Apr 2027; IEEE Xplore, conference ID 74162 | Edition, page limit, fee, notification date. Deadline is 7 Dec, the day the six-page cut was built, with its author blanks unfilled. Feasible only with an extension, and never alongside CONECCT |
 | ICCECE 2027 (Kolkata) | Deadline 15 Dec 2026; held 5–6 Feb 2027 | Edition (likely low), indexing |
@@ -1217,20 +1232,21 @@ withdrawn.
 | Dental-imaging journals | Not checked | Fees, open access, review time, University subscription |
 
 **Council, 6 Dec 2026** (`RESULTS_LOG` 2026-12-06):
-- one six-page paper to CONECCT 2027 by 15 Dec;
+- one six-page paper to CONECCT 2027 by 15 Dec (dates superseded on 14 Dec, table above);
 - the journal as its extended version after notification;
 - nothing new run before submitting.
 
 On BRAR, 2 of 3 seats would put its MAE result in the six pages, through a dated amendment of
 the pre-registration's placement clause; one seat would keep it for a later paper. A separate
 BRAR paper sent while the conference paper is under review would overlap with it. **Residual
-risk:** a rejection on 15 Feb leaves no venue that decides before April.
+risk:** a rejection on 15 Feb leaves no venue that decides before April. *(14 Dec: CONECCT itself no
+longer decides before April.)*
 
 **8 Dec 2026: the CONECCT deadline confirmed, and a 24 Nov error not applied.** A venue search
 on 24 Nov (`docs/session-memory/2026-11-24-conference-venue-search.md`) gave the CONECCT
 deadline as 15 Feb 2027 and wrote it into an uncommitted edit of this section, which never
 reached `origin`. That date is the notification. The official home page, read 8 Dec, gives
-**15 Dec 2026** for paper submission. The 24 Nov edit was replaced by the two rows above, which
+**15 Dec 2026** for paper submission (moved to 30 Apr 2027 by 14 Dec, table above). The 24 Nov edit was replaced by the CONECCT and IC3ECSBHI rows above, which
 keep its other findings. Its session file is kept as written. Source:
 `docs/session-memory/2026-12-08-repo-revisit-and-venue-reconcile.md`.
 
@@ -1268,7 +1284,7 @@ Computers in Biology and Medicine as "both S-grade, no page limit", with an ISBI
 | Computers in Biology and Medicine | On hold with Clarivate since April 2024; **Web of Science coverage discontinued 17 Nov 2025**. Reported still in Scopus by a third-party post of 6 Jan 2026 — Scopus's own source list was not checked. Usable only if the college accepts Scopus without SCI(E). |
 | ISBI 2027 | Deadline **26 Oct 2026**. All technical content in four pages; a fifth ($200) for ethics, acknowledgments and references only. **In person only, Lausanne, 25–28 May 2027 — a paper not presented in person is withdrawn from the proceedings.** It must not be substantially similar to anything published or accepted elsewhere, so it cannot run "in parallel" with the journal paper. **Outside India, so it also needs University approval before submission** (guideline 3). |
 | NCC 2027 — National Conference on Communications | **33rd edition. IISc Bengaluru, 17–20 Feb 2027.** Deadline **16 Oct 2026**; notification 24 Dec 2026; camera-ready 8 Jan 2027. Six pages, IEEE conference format, **double-blind**. Technical co-sponsors: IEEE ComSoc, IEEE SPS, IEEE Bangalore Section. Topics include image, biomedical and machine-learning signal processing, so the paper is in scope — but this is a communications conference. The page does not state where the proceedings are indexed: verify (guideline 5). |
-| IEEE CONECCT 2027 | **13th edition. Bengaluru, 29–31 Jul 2027.** The home-page timeline reads: paper deadline **15 Dec 2026**, notification 15 Feb 2027. The call-for-papers page was not live on 10 Oct, so confirm the dates and the page limit when it opens. The IEEE Bangalore Section's flagship conference. |
+| IEEE CONECCT 2027 | **Superseded 14 Dec 2026, see the 6 Dec table above.** **13th edition. Bengaluru, 29–31 Jul 2027.** The home-page timeline reads: paper deadline **15 Dec 2026**, notification 15 Feb 2027. The call-for-papers page was not live on 10 Oct, so confirm the dates and the page limit when it opens. The IEEE Bangalore Section's flagship conference. |
 
 **Recommendation as of 10 Oct, for the mentor to accept or overrule.** The council that morning
 said journal first. The department guidelines arrived afterwards, and this paragraph is the

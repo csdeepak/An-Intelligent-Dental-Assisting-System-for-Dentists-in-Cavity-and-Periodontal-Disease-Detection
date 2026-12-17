@@ -5,13 +5,17 @@ here can be settled from the repository.
 
 ## Must resolve before any submission
 
-1. **[ASK AUTHOR] Author block** — names, affiliations, e-mail addresses (placeholder in the title block).
+1. **Author block** — done 14 Dec 2026 (`paper/authors.tex`, `a691880`). The PDFs were rebuilt with it on
+   14 Dec under tectonic with a Times-metric font; `paper/ieee/main.pdf` now runs to 11 pages, because of
+   the author block. A pdfLaTeX build is still needed before any upload.
 2. **[ASK AUTHOR] CPU model** for the 1.70 s/image runtime (Section IV).
 3. **[ASK AUTHOR] Data and code availability** — release decision; a public anchor for the lesion
    detector's pre-registration commit (`ef3f453`, private repository).
 4. **[ASK AUTHOR] Ethics statement** — whether the institution requires an exemption statement for
    public de-identified datasets.
-5. **[ASK AUTHOR] Acknowledgment / AI-use wording** — draft in the paper and in `disclosure.md`.
+5. **[ASK AUTHOR] AI-use statement** — removed from every manuscript at the owner's request, 14 Dec 2026
+   (a draft stays in `disclosure.md`). IEEE requires AI-generated content to be disclosed in the
+   acknowledgments, so an IEEE submission needs the authors' own wording.
 6. **[LICENCE] DENTEX pixels** appear in Figures 1, 4 and 7 under CC BY-NC-SA 4.0; share-alike must be
    reconciled with the venue's copyright form or the figures replaced (`PAPER_MATERIAL.md` §8.19).
 7. **[LICENCE] Kaggle "dual-labelled" FDI set** has no stated licence and is in the default detector's
@@ -121,3 +125,18 @@ here can be settled from the repository.
   - confirm the 2027 page limit and fee once the 2027 call-for-papers page is live.
 
   The GL/GI gates were not re-run on the cut, and no independent reader has reviewed it.
+
+## Six-page paper restructured and reviewed (14 Dec 2026)
+
+- The section above describes the 7 Dec version. The current one is built from
+  `conecct/paper_tagged.md`; its own list is `conecct/open_issues.md`, its reviews `conecct/reviews/`.
+- **Wrong in the 14-page `paper.md`, found by the integrity check, not changed here:**
+  - "five repairs ... under a rule fixed in advance": three were tested under the plan and two had
+    failed before it was written. The plan and its results share one commit (`b799f8c`), so the
+    order cannot be shown. The same sentence is in `paper/paper.md`.
+  - The molar comparison 46.3 / 28.4 / 21.8% mixes third molars with first and second, and uses the
+    constant before teeth are found. On first and second molars only it is 47.2 / 30.9 / 25.9%.
+- **Missing from the 14-page paper:** the four repeated images across the CariesXrays split; the
+  comparison at equal flag volume; that a missed tooth costs every arm and only a miscoded one costs
+  the constant alone; that the classifier-against-constant comparison under the current tooth
+  detector was chosen after the matrix had been read (`RESULTS_LOG` 2026-12-14).

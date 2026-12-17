@@ -1,0 +1,251 @@
+{
+ "seat": "domain",
+ "phase": "review",
+ "packet_id": "pkt-aa8097f2",
+ "commitment_sha256": "7b8b354f5d6649957597c335289b33084385450b4652d31803c7bc7cc74f4ac8",
+ "criteria": [
+  {
+   "criterion_id": "DO1",
+   "judgement": "partly",
+   "location": {
+    "section": "III-B. An Image-Blind Constant",
+    "quote": "The best set therefore holds exactly the codes with $p_c > \\tfrac{1}{2}F_1^{*}$",
+    "paragraph": 2
+   },
+   "note": "Sound: the F1 formula and the threshold rule are correct (reworked, and checked against exhaustive search); 0.205 > 0.196 > 0.128 is consistent with F1 0.392; all six F1 values in Table 2 follow from P and R; the pooled Ningxia values follow from the site rows and lesion counts. From the published site intervals I reproduce the random-effects mean 9.61, [-0.54, 19.76], the Hartung-Knapp interval to rounding, I2 81% and the prediction interval (k-2 degrees of freedom). Radiographs are the bootstrap unit, differences are paired, and the median is the right constant for MAE. Not sound: the external comparator is optimal for F1 but judged by lesion agreement at unequal flag volumes (DO-1), and is called image-blind although it passes through tooth detection and numbering (DO-2). Minor points: DO-3 to DO-9."
+  },
+  {
+   "criterion_id": "DO2",
+   "judgement": "partly",
+   "location": {
+    "section": "IV-D. RQ3: Bone Loss",
+    "quote": "it is not a periodontitis diagnosis, stage or grade",
+    "paragraph": 2
+   },
+   "note": "Terms are used carefully: FDI codes are explained correctly, bone loss is kept apart from periodontitis, Stage 4 is named for what its label shows, the whole-tooth labels of DENTEX are separated from lesion labels, and every flag is called a radiographic finding. Who made the labels and how bone loss was measured is missing for every cohort behind a main claim (DO-10). Minor points: DO-11 and DO-12."
+  },
+  {
+   "criterion_id": "DO3",
+   "judgement": "partly",
+   "location": {
+    "section": "I. Introduction",
+    "quote": "we noticed no baseline that withholds the image",
+    "paragraph": 3
+   },
+   "note": "No absolute novelty claim. The parent idea is credited to visual question answering, language inference, chest radiography and F1-optimal thresholding, and the paper adds results on several dental cohorts. I know of no earlier paper that makes this contribution for panoramic caries, but I cannot verify that here. The search behind the gap is too vaguely described (DO-13)."
+  },
+  {
+   "criterion_id": "DO4",
+   "judgement": "partly",
+   "location": {
+    "section": "I. Introduction",
+    "quote": "Dental imaging also reports high figures: a sensitivity of 0.9800 for tooth numbering",
+    "paragraph": 3
+   },
+   "note": "Four of the five kinds are present and fairly described in the space available: caries on panoramic radiographs, tooth numbering, shortcut learning with input-ablated baselines, and external validation. Earlier figures carry their task and measure, and are not compared with the paper's own. Image-based bone-loss estimation is absent although RQ3 depends on it (DO-14). Minor point: DO-15."
+  }
+ ],
+ "findings": [
+  {
+   "id": "DO-1",
+   "criterion_id": "DO1",
+   "severity": "major",
+   "location": {
+    "section": "Abstract",
+    "quote": "On another cohort it was 22.42 points behind.",
+    "paragraph": 1
+   },
+   "problem": "The constant is derived to be optimal for micro-averaged F1, but every external caries result is scored by lesion agreement, which has no penalty for false alarms. For that measure the F1-optimal eight molars are not 'the best answer available without the image' (Section I): flagging every tooth would score near 1, and the fair blind comparator is the best list at the system's own flag volume. An equal-volume constant is given only for F1 on DENTEX (Table 2), never for lesion agreement. The effect is large and can be checked from Table 3. Dividing agreement by flags per image, the constant is ahead of the classifier in all seven rows, and the lesion detector is ahead of the constant in all seven. On CariesXrays the constant, scaled down to the classifier's 4.84 flags at its own hit rate, would reach about 0.415 against 0.379, a gap near 4 points and not 22.42 (a rough estimate). The classifier's gains on DENTEX, test2 and test4 fall where it flags 42% to 66% more teeth than the constant. Section III-C states that the measure rises with flags, but the paper never says that the constant is optimal for F1 only, and the abstract gives 22.42 points with no flag count.",
+   "why_it_matters": "RQ1 asks whether the model beats the best image-blind answer, and the external cohorts are scored with a measure for which that answer was not derived. The sizes +17.12 and -22.42, and much of the swing between sites, largely follow flag volume, so a reader will take them as evidence about image reading when they mostly reflect operating points. The paper's direction of conclusion survives, and would probably be strengthened for both systems, but the quoted magnitudes mislead.",
+   "repair_goal": "The text must limit 'best' to F1 wherever the constant is introduced, and the external comparison must be readable at matched flag volume: either a volume-matched image-blind comparator (or hits per flag) for lesion agreement on each cohort, or the headline differences stated together with the flag volumes and the share of the gap that volume explains."
+  },
+  {
+   "id": "DO-2",
+   "criterion_id": "DO1",
+   "severity": "major",
+   "location": {
+    "section": "VII. Conclusion",
+    "quote": "On our pooled external sites a standard crop classifier could not be told apart from that second part.",
+    "paragraph": 1
+   },
+   "problem": "The comparator in Table 3 and Figure 1 is not computed without an image. Section III-C says it flags whichever of the eight molars the tooth detector finds, so it passes through tooth detection and numbering on each radiograph. Its score on Ningxia moved from 0.399 to 0.591 when only the tooth detector changed, which an image-blind answer could not do. The abstract ('one list of tooth codes given for every radiograph') and the conclusion ('can be computed without an image') describe a different object. Section III-C also says that numbering errors can cost the constant but not the two systems, yet this is not carried to the result: it is absent from the 'three things' that limit the lead in Section IV-C and from the limitations, and numbering accuracy on Ningxia is neither reported nor said to be unmeasurable. Evidence against a large effect exists in the paper but is not used: with the previous tooth detector the adopted lesion detector scored 0.500 against, apparently, 0.399 for the constant, a similar lead.",
+   "why_it_matters": "The +9.28 points are the paper's main positive caries result. A handicap that only the comparator carries, of unknown size, flatters both systems, and the one measured change in the tooth detector moved the comparator by 19 points, twice the lead. The paper itself asks others to report the numbering accuracy that carries findings to teeth (Section V).",
+   "repair_goal": "The constant used on the external cohorts must be named for what it is (blind to decay, but located by the pipeline's tooth detector and numbering) in the abstract, Table 3 and the conclusion. The possible loss from detection and numbering on Ningxia must be bounded with available evidence, or listed among the limits of the lead if it cannot be."
+  },
+  {
+   "id": "DO-3",
+   "criterion_id": "DO1",
+   "severity": "minor",
+   "location": {
+    "section": "III-C. Lesion Agreement",
+    "quote": "Its agreement is thus the share of lesions on those molars, and runs from 0.494 to 0.709 between Ningxia sites.",
+    "paragraph": 1
+   },
+   "problem": "The paper's own DENTEX figures contradict this description. By the experts' tooth codes the eight molars hold 0.600 of the 477 carious teeth, and 0.581 when limited to detected molars (Table 2, recall), yet the constant's lesion agreement on the same carious teeth is 0.630 (Table 3). Matching by place therefore credits the constant with lesions that the annotators put on other teeth, probably through misnumbered or overlapping tooth boxes. The text mentions only the opposite effect, that numbering errors cost the constant.",
+   "why_it_matters": "The measure is the authors' own, and the size and sign of this effect decide how the constant's row is read. Neighbouring tooth boxes overlap on panoramic images, and lesions between teeth lie where they do, so a flag on the wrong neighbour may also count as a hit for the systems.",
+   "repair_goal": "The definition must agree with the reported numbers: explain the difference between 0.600, 0.581 and 0.630, and state that matching by place can credit a flag on a neighbouring tooth."
+  },
+  {
+   "id": "DO-4",
+   "criterion_id": "DO1",
+   "severity": "minor",
+   "location": {
+    "section": "II. Data",
+    "quote": "we treat its four test sets as four external sites",
+    "paragraph": 1
+   },
+   "problem": "The same sentence calls the source a three-hospital dataset, so at least two of the four 'sites' must share a hospital, or a test set is not a hospital. The abstract, contribution 2, Table 3 and the random-effects model (four units) all use 'four external sites' without this qualification, and the paper does not say what separates the test sets.",
+   "why_it_matters": "Breadth of external validation is a claim in itself, and the random-effects mean and prediction interval treat the units as independent draws. The conclusion that the lead is not shown for a new site would not change.",
+   "repair_goal": "Say what distinguishes the four test sets and how they map to the three hospitals as far as the release reports it, and make the abstract and the description of the pooling consistent with that."
+  },
+  {
+   "id": "DO-5",
+   "criterion_id": "DO1",
+   "severity": "minor",
+   "location": {
+    "section": "II. Data",
+    "quote": "No caries cohort includes healthy controls, so specificity for caries cannot be estimated.",
+    "paragraph": 3
+   },
+   "problem": "This holds for patient-level specificity but not for the tooth level at which the paper works. The paper reports that the classifier flags 48.2% of molars with no marked caries, which is a false-positive rate and so a specificity of 51.8% for molars on those crops, and it scores 16 DENTEX images without marked caries (164 scored, 148 with caries).",
+   "why_it_matters": "Tooth-level specificity is the quantity that would show the cost of the classifier's high flag volume, and a reader is told it does not exist.",
+   "repair_goal": "Restrict the statement to the level at which it is true, and keep it consistent with the tooth-level false-positive figure already reported."
+  },
+  {
+   "id": "DO-6",
+   "criterion_id": "DO1",
+   "severity": "minor",
+   "location": {
+    "section": "IV-B. RQ1: The Crop Classifier Against the Constant",
+    "quote": "within one of four tooth types, where position helps less, its AUC is 0.745 [0.660, 0.842]",
+    "paragraph": 3
+   },
+   "problem": "Several comparators and scores are used without a definition. It is not clear whether 0.745 is one tooth type, an average over four types, or an AUC over pairs drawn within the same type. The 'position prior' that gives macro-F1 0.483 (Stage 3b), macro-F1 0.334 (Stage 4b) and average precision 0.25 (Stage 4) is never described. The classes over which the Stage 4b macro-F1 is averaged are not given.",
+   "why_it_matters": "The within-type AUC is the paper's only evidence that the crop classifier is not blind, and the position priors are the image-blind rows for three stages, which is the practice the paper recommends.",
+   "repair_goal": "Each of these must be defined well enough to recompute: how the within-type AUC is formed, what the position prior predicts and on which data it is fitted, and the number of classes behind each macro-F1."
+  },
+  {
+   "id": "DO-7",
+   "criterion_id": "DO1",
+   "severity": "minor",
+   "location": {
+    "section": "Abstract",
+    "quote": "with a mean absolute error of 0.104, against 0.136 for age and sex",
+    "paragraph": 1
+   },
+   "problem": "The abstract gives the error without a unit or scale. The label is a fraction of root length, which is first stated in Section III-E.",
+   "why_it_matters": "The stated audience does not know dentistry and cannot tell whether 0.104 is in millimetres, a score or a proportion.",
+   "repair_goal": "The unit of the error must be clear wherever the number stands alone."
+  },
+  {
+   "id": "DO-8",
+   "criterion_id": "DO1",
+   "severity": "minor",
+   "location": {
+    "section": "I. Introduction",
+    "quote": "in closed form, from F1-optimal thresholding (Lipton et al., 2014) (Section III-B)",
+    "paragraph": 5
+   },
+   "problem": "The derivation is correct: I reworked the F1 formula and the threshold rule and checked the rule against exhaustive search on simulated counts, and it holds up to ties at exactly half the optimum. It is not a closed form, however. The rule defines the best set through its own optimum F1*, and the paper does not say how to find F1* (rank the codes by prevalence and take the best leading group).",
+   "why_it_matters": "The paper asks others to publish such a row, so an engineer needs the procedure and not only the condition that the answer satisfies.",
+   "repair_goal": "Describe the result as what it is, an optimality condition, and state in a few words how the set is found from the prevalences."
+  },
+  {
+   "id": "DO-9",
+   "criterion_id": "DO1",
+   "severity": "minor",
+   "location": {
+    "section": "III-C. Lesion Agreement",
+    "quote": "is the share of expert-marked lesions that fall in a flagged tooth",
+    "paragraph": 1
+   },
+   "problem": "The field already has this quantity. It is lesion-level sensitivity, known as the lesion localisation fraction in free-response (FROC) analysis, and it is normally reported together with false-positive marks per image. 'Agreement' usually means concordance between readers in radiology, often corrected for chance. The paper presents the measure under a new name with no link to the standard one. I am certain that this line of methods exists and that it pairs sensitivity with false marks at matched operating points.",
+   "why_it_matters": "Specialists may read 'agreement' as reader concordance, and the missing link hides the standard remedy for the volume problem in DO-1.",
+   "repair_goal": "Relate the measure to the established lesion-level quantity, and avoid a name that suggests concordance between readers or a score that accounts for false alarms."
+  },
+  {
+   "id": "DO-10",
+   "criterion_id": "DO2",
+   "severity": "major",
+   "location": {
+    "section": "VI. Limitations",
+    "quote": "Every caries label was read from a panoramic image",
+    "paragraph": 1
+   },
+   "problem": "For the labels behind the main claims the paper does not say who made them or how. For DENTEX, Ningxia and CariesXrays it says only 'expert-marked'; the annotators' number, qualification and any consensus or agreement are neither given nor declared unreported, and the form of the Ningxia lesion label (box, mask or point) is missing. For BRAR, the label behind RQ3 is 'the bone loss at the patient's most affected tooth as a fraction of root length', with no statement of which landmarks were used, who measured them, the measurement error, or whether the fraction is a released column or was computed back from the age-adjusted ratio.",
+   "why_it_matters": "The authors suggest that part of the molar pattern may be a labelling habit, so who labelled the images bears directly on RQ1. For RQ3, an error of 0.104 and a gain of 0.032 of root length cannot be weighed without knowing the repeatability of the measurement. If the fraction had been derived from an age-adjusted value, age would enter the label.",
+   "repair_goal": "For each cohort behind RQ1 to RQ3, a dental reader must be able to tell what was marked or measured, by whom and with what agreement, or that the release does not report it; for BRAR also the landmarks and the origin of the fraction. One compact table or a sentence per cohort would be enough."
+  },
+  {
+   "id": "DO-11",
+   "criterion_id": "DO2",
+   "severity": "minor",
+   "location": {
+    "section": "III-A. The Pipeline",
+    "quote": "DENTEX's disease subset labels only about six teeth per image"
+   },
+   "problem": "Precision and F1 in Table 2 count a flag on any unmarked tooth as an error, so an unmarked tooth is treated as sound. The paper does not say this, although it reports that the subset marks only about six teeth per image and that early caries is often missed on radiographs.",
+   "why_it_matters": "An unmarked tooth is a tooth without an annotation, not a tooth shown to be free of caries. This affects every precision figure and all systems, probably not the direction of the comparisons.",
+   "repair_goal": "State how unmarked teeth are scored and that their status is unknown rather than sound."
+  },
+  {
+   "id": "DO-12",
+   "criterion_id": "DO2",
+   "severity": "minor",
+   "location": {
+    "section": "IV-D. RQ3: Bone Loss",
+    "quote": "in the right band (below 15%, 15–33%, above 33%)",
+    "paragraph": 3
+   },
+   "problem": "The 15% and 33% cut-offs are used without a source. A dental reader will recognise them as the radiographic bone-loss limits used in staging periodontitis, while the same section says that the label is not a stage.",
+   "why_it_matters": "Without the source an engineer cannot tell why these limits were used, and a dental reader may take the bands as stages.",
+   "repair_goal": "Give the origin of the cut-offs and say that here they divide a radiographic measure and do not assign a stage."
+  },
+  {
+   "id": "DO-13",
+   "criterion_id": "DO3",
+   "severity": "minor",
+   "location": {
+    "section": "I. Introduction",
+    "quote": "though the review did not record baselines as a field",
+    "paragraph": 3
+   },
+   "problem": "The evidence for the gap is the authors' own review of 117 papers, with no sources, search terms, dates or selection rule, and the paper says that the review did not record the item in question. The wording is suitably modest ('we noticed'), and the idea is credited to visual question answering, language inference and chest radiography, so novelty is not overclaimed. A reader still cannot tell what the search covered.",
+   "why_it_matters": "The gap is the reason for the study. 'We noticed none' from a review that did not look for it systematically is weak support.",
+   "repair_goal": "State the scope of the review (sources, period, how papers were selected) and either check the 49 dental papers for an image-blind or prior-only baseline or keep the claim explicitly at the level of an incidental observation."
+  },
+  {
+   "id": "DO-14",
+   "criterion_id": "DO4",
+   "severity": "major",
+   "location": {
+    "section": "IV-D. RQ3: Bone Loss",
+    "quote": "RQ3 needs a model trained on bone loss.",
+    "paragraph": 2
+   },
+   "problem": "No earlier study that estimates bone loss from dental images is described. The periodontal sources are the staging framework and the BRAR dataset article, which appears as the origin of the label with one sentence on its task; what its classifiers achieved is not mentioned. The introduction gives earlier figures for tooth numbering, caries and apical lesions, but none for bone loss. I am very sure that this literature exists: studies that locate the cemento-enamel junction, the bone crest and the root apex, or segment bone and teeth, on panoramic or periapical images and report percentage bone loss or a category per tooth or site, as well as reviews of them. I am less sure how many compare against age; I expect few.",
+   "why_it_matters": "RQ3 and contribution 4 rest on this topic. Without it a specialist cannot see how a single patient-level value at the worst tooth differs from the usual tooth-level or site-level output, or whether earlier work tested age as a competitor, which is what makes the result new.",
+   "repair_goal": "Engage this kind of work, even in two or three sentences: what earlier systems estimate, at what unit and against what comparator, and how the BRAR article's own task and result relate to RQ3, without setting unlike measures side by side."
+  },
+  {
+   "id": "DO-15",
+   "criterion_id": "DO4",
+   "severity": "minor",
+   "location": {
+    "section": "I. Introduction",
+    "quote": "Caries sits mostly on the first and second molars, so a system can earn part of its score",
+    "paragraph": 2
+   },
+   "problem": "The premise of the paper has no source. Work on how caries is distributed over tooth types in adults exists (I am certain of the kind of work) and is not cited. The paper's own external data are less clear than 'mostly': the constant on these eight molars reaches 0.494 and 0.500 at two of the four Ningxia sites.",
+   "why_it_matters": "The whole argument starts from this prior, and its strength varies between populations, which is also why the constant performs differently at each site.",
+   "repair_goal": "Support the premise with a source on caries distribution or with the paper's own counts, and word it so that it fits the variation the paper reports."
+  }
+ ],
+ "departures": [
+  {
+   "criterion_id": "DO1",
+   "reason": "I committed to 'partly' for minor problems or one contained major problem, and to 'fails' when a main result cannot be relied on as defined. There are two major problems. I still judge 'partly', because the derivation and statistics are correct, Section III-C does define the comparator as it was used, and neither problem reverses a conclusion: both concern how the comparator is named and how large the differences read."
+  }
+ ],
+ "injection_suspected": []
+}

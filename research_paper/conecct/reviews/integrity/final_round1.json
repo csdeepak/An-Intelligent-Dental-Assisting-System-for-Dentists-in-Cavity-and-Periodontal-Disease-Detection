@@ -1,0 +1,169 @@
+{
+ "draft_sha256": "17213bef7fae5b8961227e0837c26aa94fae47db736945d69e84304f4c05eea4",
+ "round": 1,
+ "isolation": "isolated",
+ "modes": {
+  "M1": {
+   "status": "CLEAR",
+   "evidence": [
+    "outputs/stage1_switch/{C_dentex,E_cariesxrays,F_ningxia_caries}_{pipeline,constant-molars,lesion-detector}_arm3c/*.json: per-image counts summed with my own code; all 21 agreement cells, 21 flag rates, 21 lesions-per-flag cells and 14 differences of Table 3 match",
+    "Own bootstrap (20,000 multinomial resamples, other seed): every Table 3 interval within 0.6 points (widest at test4, 53 images); no pooled reading changes",
+    "outputs/stage1_switch/*/stdout.log, models/*/run_summary.txt: a run record exists for every model whose result is printed",
+    "research_paper/conecct/derived_2026-12-14.json reproduced independently: equal volume -8.01, -3.51, -12.53; classifier random effects 1.66 [-15.08, 18.40], I2 92.8, PI [-77.79, 81.11]; 0.661 and 2.3 points"
+   ],
+   "detail": "No implementation error found behind a printed number. One approximation is not stated: the equal-volume figure is agreement x (fewer flags / more flags), which is the exact expectation only if each lesion lies in one flagged tooth. The external matcher counts a lesion inside ANY flagged box (scripts/eval/ningxia_external.py match_by_centroid), and boxes overlap: on CariesXrays 93 more of the constant's flags hit a lesion than its covered lesions explain, over 91 images. A doubly covered lesion survives thinning more often, so the system that is cut is scored slightly too low: 3.51 on CariesXrays is a little small and 12.53 on Ningxia a little large. Say 'in expectation, as agreement times the ratio of flags'."
+  },
+  "M2": {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "evidence": [
+    "bundle alignment rows A001-A018: 17 supported, 1 not_checkable (A018)",
+    "research_paper/literature/quotes_conecct_2026-12-14.json li2024multicenter: quotes 'two additional dentists' who reviewed; no quote for who outlined first or how many",
+    "research_paper/literature/quotes_conecct_2026-12-14.json xia2025brar: quote gives kappa 0.88 between 'the two attending physicians', not what was graded; outputs/brar_bone_loss/AUDIT_PLAN.md section 0 and PAPER_MATERIAL.md 8.48 say 50 images",
+    "research_paper/literature/quotes_conecct_2026-12-14.json tonetti2018staging: no 15% or 33% cut-off in the quote",
+    "corpus/source_registry.json: 23 of 24 sources resolved; SRC-017 is software, and its use is in the run logs (Ultralytics 8.4.127, YOLO11l)"
+   ],
+   "detail": "Nothing points to an invented source. What the saved quotes cannot settle: (1) 'Two dentists outlined the lesions' (Section II); (2) 'Examiners agreed at kappa = 0.88 on a three-level grade derived from it' (Section II): the quote does not say what was graded, and the records add 'on 50 images', which the sentence drops; (3) the 15% and 33% cut-offs credited to Tonetti et al. (Section IV-C); (4) four statements of absence: CariesXrays gives neither the number of annotators nor the hospital, none of three articles reports agreement, BRAR gives no measurement error. Saved quotes for 1 to 3 and a note of the sections searched for 4 would clear the mode, or cut the clauses. Record slip: .rcs/open_issues.md names SRC-019 as YOLO11, SRC-001 as Schwendicke and SRC-018 as OralBBNet; in the registry these are Kuhn, Zech and He, so a person asked to check SRC-017 would look up the wrong work."
+  },
+  "M3": {
+   "status": "CLEAR",
+   "evidence": [
+    "Table 2 recomputed from outputs/stage1_switch/D_fdiset_*/ and outputs/c1_vlm/: all P, R, F1; +4.27, +0.41, +17.80, +13.94, -1.95, -7.32, -17.04 with intervals; matched-volume column equals outputs/review_round1/constant_stability_and_curve.json",
+    "Table 4 and the exploratory paragraph recomputed from outputs/brar_bone_loss/test_rows.json: MAEs, differences, Spearman, partial 0.597 and 0.063, AUC 0.898/0.813 and 0.833/0.835, bands 134/122, McNemar 0.162, 27 zeros mean 0.150, 1316 px 0.107/0.146 and 64 of 77",
+    "Table 1 against stage1_switch_results.json rows A, B, P, models/18, models/19, models/20 run_summary.txt: all match; three runs on record for every 'three runs'",
+    "60.0% = 286/477; 0.630 = 302/479; 350/624 = 56.1%; 203/477 = 42.6%; 320/1,013 = 31.6%; 3.0% = 8/266; 33.6% = 83/247; 15.89 [12.12, 19.63] acceptance_rule_B-single.json; 10.07 [6.10, 14.00] stage1_switch_results.json"
+   ],
+   "detail": "Every number traces to a saved record. Four are described more widely than the record allows and need rewording: (a) Stage 4 'Its average precision was 0.35, against 0.25 for a position prior' holds on the 48 test radiographs that carry a mask; on all 143, the set behind '50 of 182' in the sentence before, it is 0.183 against 0.080 (models/18 run_summary.txt; v2_retrain/test_summary.json). (b) 'left 203 of 477 annotated carious teeth unflagged, and 350 of its 624 flags fell on teeth without a caries mark' counts tooth codes, so a carious tooth flagged under a neighbour's code is in both numbers; by place 194 of 479 outlines were missed. (c) 'No caries cohort includes disease-free patients': 10 of the 1,200 CariesXrays images carry no lesion mark (per_image lesions = 0). (d) the per-type threshold interval +0.006 [-0.034, +0.041] exists only in RESULTS_LOG 2026-08-31, with no artefact and no resample count."
+  },
+  "M4": {
+   "status": "CLEAR",
+   "evidence": [
+    "Draft III-B and VI state that DENTEX is in-domain, CariesXrays is the lesion detector's validation split, and Ningxia results informed both choices; records agree (PAPER_MATERIAL.md 8.30, 8.31; RESULTS_LOG 2026-10-11f, g)",
+    "Overlap: RESULTS_LOG 2026-08-25d (Ningxia against Tufts and four DENTEX sets, 0), 2026-09-01 (CariesXrays against DENTEX 250, 705, 623, 0), outputs/stage1_switch/cariesxrays_1200_leak_check.json (0), outputs/review_round1/dentex_near_duplicates.json (86 copies found, none in the 164)",
+    "Thresholds: 0.25 frozen in lever_B PRE_REGISTRATION.md section 7; argmax in src/classifiers.py run_caries",
+    "C023 and C063 (bundle UNMATCHED_COMPARISON): both arms are scored on the same images; flag counts and an equal-volume figure are printed for C023; C063 is matched on the same 48 radiographs"
+   ],
+   "detail": "Selection and in-domain evaluation are disclosed next to the results. One gap: the CariesXrays train/validation overlap was checked by file name only (scripts/yolo/build_cariesxrays_detector_dataset.py line 181), while the release holds 8 byte-identical repeats (RESULTS_LOG 2026-09-01). Whether a pair crosses the split is not on record; say so or check it. Stage 4a's average precision is on an easier subset that the sentence does not name (see M3 a)."
+  },
+  "M5": {
+   "status": "CLEAR",
+   "evidence": [
+    "E011, E035: reported in the long version, no claim made here; E016, E017, E023, E034: reported as negative in Section IV-A, IV-D and Table 1",
+    "Classifier's development lead is tested, not explained away: +0.41 [-2.24, +3.14] against the placed constant; -1.95 under the previous tooth detector",
+    "BRAR: three seeds, the reported one fixed in advance and the weakest (PRE_REGISTRATION.md section 2, test_summary.json)"
+   ],
+   "detail": "No reversed or surprising result is sold as a finding. One sentence argues a bad number down further than the evidence goes: 'That overstates its deficit' (12.53 points behind on Ningxia at equal volume). The support offered mixes two measures and two constants: 8.01 is against the placed constant on agreement, the F1 lead is against a grown constant that also names absent teeth; against the placed constant the F1 lead is not separable. Write 'may overstate'. 'Attempts on the same crops did not help' is too broad: contrast equalisation and wider crops raised precision separably at the default threshold (+5.6 and +5.5 points, outputs/caries_arms/arms_comparison.json); none raised average precision."
+  },
+  "M6": {
+   "status": "SUSPECTED",
+   "evidence": [
+    "Draft III-D and IV-B against scripts/eval/lesion_localization.py, cariesxrays_external.py and src/classifiers.py lesion_preds_to_tooth_idx: every arm can flag only detected tooth boxes",
+    "outputs/stage1_switch/stage1_switch_results.json C all-teeth m11: flagging every detected tooth reached 346 of 479 lesions (0.722); RESULTS_LOG 2026-09-01: 22.1% of CariesXrays lesions lay in no detected tooth, 'a ceiling that binds every tooth-level arm'",
+    "outputs/brar_bone_loss/PRE_REGISTRATION.md section 11: the post hoc analysis may be reported 'labelled as post hoc and exploratory'",
+    "outputs/caries_position_bias/caries_position_bias_test.json ci_method: 5000 resamples; outputs/caries_v4/run_summary.txt: 5,000 resamples",
+    "RESULTS_LOG 2026-10-11i: classifier minus constant 'was chosen after the matrix had been read'; F_ningxia_random_effects.json: 'Post hoc sensitivity analysis, not pre-registered'",
+    "outputs/lever_A_multicorpus_detector_v2/PRE_REGISTRATION.md section 5: primary criterion is DENTEX numbering"
+   ],
+   "detail": "Five statements of method or process do not match the records. (1) 'Only the placed constant needs tooth numbers, so a missed or misnumbered molar can cost it a lesion but not the two systems' and 'only the placed constant pays for missed or misnumbered molars' are wrong for missed teeth: a tooth that is not detected gives the classifier no crop and the detector's box no tooth, so all three lose the lesion. The paper's own change of tooth detector shows it: on Ningxia the constant rose 19.25 points, the classifier 19.35, the detector 18.46. Only a found tooth with a wrong code or none is the constant's cost alone. L017 and C066 carry the same error, and the 2.3-point case charges undetected teeth to the constant only. (2) The abstract ('In a pre-registered test ..., mainly through advanced cases') and the conclusion state a post hoc finding with no post hoc label, against section 11 of the protocol. (3) 'from 10,000 resamples unless stated' is untrue for 0.745 [0.660, 0.842] and -0.15 [-8.86, +8.21], both 5,000. (4) The list in Section VI of what 'came after the main results' omits the classifier-minus-constant agreement comparison under the current detector, which is RQ1's answer, and the random-effects analysis. (5) 'Our written rule for a new tooth detector asked that agreement ... not fall and that accuracy on Tufts be kept' leaves out the rule's primary test, numbering on DENTEX, which passed, and its margins (2 and 4 points). Checked and correct: lesion-detector rule and outcome, 14 passes (20 less 6, RESULTS_LOG line 8043), commits ef3f453, cf3090a, c816524 and their dates, single BRAR test pass at e2e1c52 after c816524, split 692/99/197, recipe, epochs, crop counts, 650/4,800 training mix, 86 removed, 78 fit images."
+  },
+  "M7": {
+   "status": "CLEAR",
+   "evidence": [
+    "story/rq_check.md and story/spine.md: RQ1 to RQ3 as recorded cover the questions in the draft; .rcs/state.json story_changes has 5 entries with reasons",
+    "story/alternatives.md: five alternatives for the caries findings and two for bone loss, each with a status",
+    "Draft Section V gives two readings for RQ1 and limits RQ2 and RQ3"
+   ],
+   "detail": "The questions did not move from the recorded ones. Two records lag: no story_changes entry covers the revision after the panel (new equal-volume, random-effects and CariesXrays-only results, L017 to L020, reworded RQ1 and RQ2, a different main contribution), and the last entry says no result, figure or limitation changed; alternatives.md does not list the numbering cost as an explanation of the lesion detector's lead, though the draft discusses it."
+  }
+ },
+ "alignment": [
+  {
+   "row": "A001",
+   "verdict": "supported",
+   "note": "Quote gives 0.861 and the prevalence gap."
+  },
+  {
+   "row": "A002",
+   "verdict": "supported"
+  },
+  {
+   "row": "A003",
+   "verdict": "supported",
+   "note": "Goyal: models ignore the image, dataset balanced; Poliak: hypothesis-only baseline."
+  },
+  {
+   "row": "A004",
+   "verdict": "supported",
+   "note": "31 of 516; 54.1 to 32.7."
+  },
+  {
+   "row": "A005",
+   "verdict": "supported",
+   "note": "Chang: CEJ and bone levels, tooth axis, radiologists' diagnoses (the saved abstract names staging); Krois 2019: six dentists, segments."
+  },
+  {
+   "row": "A006",
+   "verdict": "supported",
+   "note": "Quote also names tooth loss; the sentence does not claim to be complete."
+  },
+  {
+   "row": "A007",
+   "verdict": "supported",
+   "note": "Attribution of the threshold result. The set form is the authors' own."
+  },
+  {
+   "row": "A008",
+   "verdict": "supported",
+   "note": "Three hospitals, one unit, age 12 and over are all quoted."
+  },
+  {
+   "row": "A009",
+   "verdict": "supported",
+   "note": "Under-18s excluded; PAPER_MATERIAL.md (section 9) records two hospitals in Ningxia and one in Shenzhen. The next sentence, 'Two dentists outlined the lesions', has no quote (see M2)."
+  },
+  {
+   "row": "A010",
+   "verdict": "supported",
+   "note": "'dental professionals' is quoted. That the article gives no number and no hospital is a statement of absence with no record of the search."
+  },
+  {
+   "row": "A011",
+   "verdict": "supported",
+   "note": "Patients, ages and hospital are quoted. 'On one X-ray unit' is not in the saved quotes; AUDIT_PLAN.md section 0 records one device (DEXIS OC200D). Add the quote."
+  },
+  {
+   "row": "A012",
+   "verdict": "supported",
+   "note": "Sources are cited for the datasets. 'Whose other images are training data' is loose: 700 train, 150 validation, and 7 test images not scored."
+  },
+  {
+   "row": "A013",
+   "verdict": "supported",
+   "note": "He and Kuhn quoted. SRC-017 is in no index; the run logs show the software in use. A person should confirm author, year and version."
+  },
+  {
+   "row": "A014",
+   "verdict": "supported",
+   "note": "The algebra was checked: adding c raises F1 exactly when n_c/N > F1/2."
+  },
+  {
+   "row": "A015",
+   "verdict": "supported",
+   "note": "The source supports the cluster bootstrap. The project half of the sentence, '10,000 resamples unless stated', is wrong for two intervals (see M6)."
+  },
+  {
+   "row": "A016",
+   "verdict": "supported"
+  },
+  {
+   "row": "A017",
+   "verdict": "supported",
+   "note": "Source names the model. The prompt on record gives the FDI codes and asks for the carious teeth."
+  },
+  {
+   "row": "A018",
+   "verdict": "not_checkable",
+   "note": "The saved quote holds no 15% or 33% cut-off, and the source was read as an abstract. Save the passage with the staging thresholds. Not a high-impact row."
+  }
+ ],
+ "notes_private": "The stage-pre report and the review diagnostics were not opened (agents/integrity_agent.md). Seen besides the listed inputs: lines 30 to 45 of research_paper/integrity_check_report.md, an older report on the long paper, and the first 60 lines of draft v003. No model run, no radiograph opened, no network. Articles could not be opened, so literature was judged from saved quotes and project records. Smaller points: Section VI 'the tooth detector behind every result' does not hold for the 863-crop tests, the Stage 3b test, BRAR or the two results under the previous detector; Section V 'led the constant on its development data only' is at cohort level, since the classifier also led at test2 (+12.32 [5.01, 19.20]); 'every position prior' for Stage 3b includes two majority-class priors; the widened UFBA figure rests on an aspect ratio nobody verified (RESULTS_LOG 2026-10-12b); 'On DENTEX no such cost shows' is in-domain, while on Tufts the eight codes reach 81.7% of true first and second molars, and of the 172 missed 92 were undetected and 80 miscoded or uncoded; Tufts is released under a signed agreement, so 'public' is loose, and no record was found that CariesXrays and the Kaggle set are de-identified."
+}

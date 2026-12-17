@@ -1,0 +1,287 @@
+{
+ "retrieved": "2026-12-14",
+ "via": "OpenAlex, PubMed and PMC E-utilities, arXiv abstract page, AAAI proceedings PDF; earlier saved abstracts in this folder and outputs/citation_audit/",
+ "check": "each quote was matched verbatim (whitespace-normalised) against the retrieved text before saving; [...] joins separate passages",
+ "quotes": {
+  "bai2025qwen25vl": {
+   "used_for": "vision-language model under test",
+   "quote": "We introduce Qwen2.5-VL, the latest flagship model of Qwen vision-language series",
+   "location": "abstract",
+   "depth": "abstract"
+  },
+  "budagam2024oralbbnet": {
+   "used_for": "UFBA-425 dataset",
+   "quote": "This study presents UFBA-425, a dental dataset derived from the UFBA-UESC dataset, featuring bounding box and polygon annotations for 425 panoramic dental X-rays.",
+   "location": "abstract",
+   "depth": "abstract"
+  },
+  "chen2024cariesxrays": {
+   "used_for": "6,000 images from 5,380 patients; 4,800 / 1,200 split by image",
+   "quote": "the CariesXrays dataset encompasses a total of 6,000 panoramic dental X-ray images obtained from 5,380 distinct patients. [...] a training set containing 4,800 images and a test set comprising 1,200 images",
+   "location": "full text, AAAI proceedings PDF",
+   "depth": "partial",
+   "more": [
+    {
+     "used_for": "who annotated",
+     "quote": "all meticulously annotated by dental professionals"
+    }
+   ]
+  },
+  "dersimonian1986meta": {
+   "used_for": "random-effects pooling",
+   "quote": "We discuss a random effects approach to combining evidence from a series of experiments comparing two treatments.",
+   "location": "abstract, PMID 3802833",
+   "depth": "abstract"
+  },
+  "field2007bootstrapping": {
+   "used_for": "cluster bootstrap",
+   "quote": "the cluster bootstrap gives consistent estimates under both the transformation and the random-effect model",
+   "location": "abstract",
+   "depth": "abstract"
+  },
+  "geirhos2020shortcut": {
+   "used_for": "shortcuts pass benchmarks and fail elsewhere",
+   "quote": "Shortcuts are decision rules that perform well on standard benchmarks but fail to transfer to more challenging testing conditions",
+   "location": "abstract",
+   "depth": "abstract"
+  },
+  "goyal2017making": {
+   "used_for": "language priors let VQA models ignore the image",
+   "quote": "inherent structure in our world and bias in our language tend to be a simpler signal for learning than visual modalities, resulting in models that ignore visual information, leading to an inflated sense of their capability",
+   "location": "abstract, arXiv:1612.00837",
+   "depth": "abstract",
+   "more": [
+    {
+     "used_for": "the benchmark was rebalanced",
+     "quote": "we balance the popular VQA dataset by collecting complementary images"
+    }
+   ]
+  },
+  "hamamci2023dentex": {
+   "used_for": "DENTEX dataset",
+   "quote": "fully annotated quadrant-enumeration-diagnosis data, inclusive of four different diagnoses",
+   "location": "abstract; added quotes from the full text",
+   "depth": "partial",
+   "more": [
+    {
+     "used_for": "one X-ray unit, age 12 and over",
+     "quote": "All images were captured with a VistaPano S X-ray unit (made by Dürr Dental, Germany) from patients aged 12 years and older."
+    },
+    {
+     "used_for": "three hospitals in Türkiye, ethics approval",
+     "quote": "the scans were randomly selected from the database of three hospitals in Türkiye, and full ethics committee approval was obtained for their use"
+    },
+    {
+     "used_for": "students marked, one of two experts checked",
+     "quote": "Each image was first annotated by final-year dental students. Subsequently, these annotations were independently verified and corrected by one of two expert dentists"
+    }
+   ]
+  },
+  "he2016resnet": {
+   "used_for": "ResNet architecture",
+   "quote": "We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously.",
+   "location": "abstract",
+   "depth": "abstract"
+  },
+  "inthout2014hartung": {
+   "used_for": "HKSJ interval",
+   "quote": "the HKSJ method consistently resulted in more adequate error rates than the DL method",
+   "location": "abstract",
+   "depth": "abstract"
+  },
+  "jocher2024yolo11": {
+   "used_for": "detector software",
+   "quote": "Ultralytics YOLO11",
+   "location": "software title; no index record expected",
+   "depth": "partial",
+   "more": [
+    {
+     "used_for": "authors, version and year; docs.ultralytics.com/models/yolo11, read 14 Dec 2026",
+     "quote": "author = {Glenn Jocher and Jing Qiu}, title = {Ultralytics YOLO11}, version = {11.0.0}, year = {2024}, url = {https://github.com/ultralytics/ultralytics}"
+    }
+   ]
+  },
+  "kim2019design": {
+   "used_for": "31 of 516 studies validated externally",
+   "quote": "Of 516 eligible published studies, only 6% (31 studies) performed external validation.",
+   "location": "abstract; added quotes from the full text",
+   "depth": "partial",
+   "more": [
+    {
+     "used_for": "external validation is rare",
+     "quote": "Only 6% (31 of 516) of the studies performed external validation."
+    }
+   ]
+  },
+  "krois2021generalizability": {
+   "used_for": "F1 54.1 to 32.7 at a second centre",
+   "quote": "Models trained only on Charité images showed a (mean ± SD) F1-score of 54.1 ± 0.8% on Charité and 32.7 ± 0.8% on KGMU data",
+   "location": "abstract; added quotes from the full text",
+   "depth": "partial",
+   "more": [
+    {
+     "used_for": "F1 at home and at a second centre",
+     "quote": "models trained only on Charité images showed a (mean ± SD) F1-score of 54.1 ± 0.8% if evaluated on Charité test data and 32.7 ± 0.8% on KGMU test data"
+    }
+   ]
+  },
+  "kuhn1955hungarian": {
+   "used_for": "assignment method",
+   "quote": "the “assignment problem” is the quest for an assignment of persons to jobs so that the sum of the n scores so obtained is as large as possible",
+   "location": "abstract",
+   "depth": "abstract"
+  },
+  "li2024multicenter": {
+   "used_for": "three-hospital dataset",
+   "quote": "our dataset comprises three datasets obtained from different hospitals.",
+   "location": "abstract, PMC11031544; added quotes from the full text",
+   "depth": "partial",
+   "more": [
+    {
+     "used_for": "sites against hospitals",
+     "quote": "test2 and the training set are from the same center, and the remaining three are cross-center testing sets from different centers"
+    },
+    {
+     "used_for": "adults only",
+     "quote": "Images of patients below the age of 18, images with excessive noise or blurred vision, and images with severe distortion are excluded from the study."
+    },
+    {
+     "used_for": "two further dentists reviewed",
+     "quote": "two additional dentists conducted a review and made necessary modifications to the annotated images"
+    },
+    {
+     "used_for": "ethics approval",
+     "quote": "The acquisition process of this dataset is fully ethical and has been approved by the Medical Ethics Review Committee of the General Hospital of Ningxia Medical University"
+    },
+    {
+     "used_for": "two dentists outlined the lesions",
+     "quote": "performed the manual annotation by outlining closed curves along the contours of impacted teeth, areas affected by caries, and positions of bone absorption"
+    },
+    {
+     "used_for": "how many",
+     "quote": "Two independent dentists, one of them is a university professor with 25 years of clinical experience"
+    }
+   ]
+  },
+  "lipton2014optimal": {
+   "used_for": "F1-optimal threshold is half the optimal F1",
+   "quote": "the optimal threshold is half the optimal F1 score",
+   "location": "abstract",
+   "depth": "abstract"
+  },
+  "mohammadrahimi2022deep": {
+   "used_for": "panoramic caries accuracy 86.1-96.1%, study quality low",
+   "quote": "86.1% to 96.1% on panoramic radiographs [...] Reported accuracy seems promising, while study and reporting quality are currently low.",
+   "location": "abstract",
+   "depth": "abstract"
+  },
+  "panetta2022tufts": {
+   "used_for": "Tufts dataset",
+   "quote": "This dataset consists of 1000 panoramic dental radiography images with expert labeling of abnormalities and teeth.",
+   "location": "abstract",
+   "depth": "abstract"
+  },
+  "poliak2018hypothesis": {
+   "used_for": "hypothesis-only baseline",
+   "quote": "We propose a hypothesis only baseline for diagnosing Natural Language Inference (NLI). [...] assessing entailment relations while ignoring the provided context is a degenerate solution.",
+   "location": "abstract, arXiv:1805.01042",
+   "depth": "abstract"
+  },
+  "riley2011interpretation": {
+   "used_for": "prediction interval for a new setting",
+   "quote": "Inclusion of prediction intervals, which estimate the likely effect in an individual setting",
+   "location": "abstract",
+   "depth": "abstract"
+  },
+  "schwendicke2015radiographic": {
+   "used_for": "radiographs have low sensitivity for early caries. No figure is quoted: the abstract labels its sensitivity range 'pooled DOR', and the 2021 corrigendum (J Dent 114:103783) is paywalled and unread",
+   "quote": "117 studies (13,375 teeth, 19,108 surfaces) were included [...] The detection of any kind (i.e. also initial) lesions had low sensitivities (pooled DOR [95% CI]: 0.24 [0.21/0.26] to 0.42 [0.31/0.34])",
+   "location": "abstract",
+   "depth": "abstract"
+  },
+  "tonetti2018staging": {
+   "used_for": "periodontitis is staged from bone loss relative to root length and from probing measures",
+   "quote": "Stage I to IV of periodontitis is defined based on severity (primarily periodontal breakdown with reference to root length and periodontitis-associated tooth loss), complexity of management (pocket depth",
+   "location": "abstract",
+   "depth": "abstract"
+  },
+  "xia2025brar": {
+   "used_for": "1,104 patients, one hospital",
+   "quote": "A total of 1104 patients who underwent routine dental examination including panoramic radiography at Shanghai Stomatological Hospital",
+   "location": "full text, PMC12830377",
+   "depth": "partial",
+   "more": [
+    {
+     "used_for": "the label: worst-tooth bone loss over root length",
+     "quote": "BL denotes radiographic bone loss (the vertical distance from the cemento-enamel junction (CEJ) to the alveolar crest for the tooth with the greatest loss on the panoramic radiograph)"
+    },
+    {
+     "used_for": "examiner agreement on the grade",
+     "quote": "inter-rater agreement between the two attending physicians was evaluated using Cohen’s kappa statistic, yielding a value of 0.88"
+    },
+    {
+     "used_for": "ages, ethics approval",
+     "quote": "(4) ages ranging from 18 to 75 years. This study received formal approval from the Institutional Ethics Committee of Shanghai Stomatological Hospital"
+    },
+    {
+     "used_for": "what the examiners assessed",
+     "quote": "To ensure reliability of radiographic assessments, inter-rater agreement between the two attending physicians was evaluated using Cohen’s kappa statistic, yielding a value of 0.88"
+    },
+    {
+     "used_for": "one X-ray unit",
+     "quote": "Panoramic images were acquired using Panoramic radiography machine (Oc 200D, DEXIS, Envista, USA)"
+    },
+    {
+     "used_for": "ratio divided by age",
+     "quote": "defined as BRAR = (BL/RL)/Age"
+    }
+   ]
+  },
+  "zech2018variable": {
+   "used_for": "sorting by hospital alone scored AUC 0.861 because prevalence differed",
+   "quote": "The prevalence of pneumonia was high enough at MSH (34.2%) relative to NIH and IU (1.2% and 1.0%) that merely sorting by hospital system achieved an AUC of 0.861",
+   "location": "abstract, PMID 30399157; added quotes from the full text",
+   "depth": "partial",
+   "more": [
+    {
+     "used_for": "unequal prevalence between training sites raised internal but not external scores",
+     "quote": "When models were trained on pooled data from sites with different pneumonia prevalence, they performed better on new pooled data from these sites but not on external data."
+    },
+    {
+     "used_for": "hospital prevalence alone",
+     "quote": "A trivial model that ranked cases based only on the average pneumonia prevalence in each hospital system achieved AUC 0.861"
+    }
+   ]
+  },
+  "chang2020deep": {
+   "used_for": "bone level, CEJ and teeth traced; percentage of loss",
+   "quote": "the percentage rate analysis of the radiographic bone loss combined the tooth long-axis with the periodontal bone and CEJ levels",
+   "location": "full text",
+   "depth": "partial",
+   "more": [
+    {
+     "used_for": "compared with radiologists' stages",
+     "quote": "The Pearson correlation coefficient of the automatic method with the diagnoses by radiologists was 0.73 overall for the whole jaw"
+    },
+    {
+     "used_for": "15% and 33% cut-offs of staging",
+     "quote": "(2) if the RBL was between 15% and 33% (in the coronal third of the root), it was classified as the stage two"
+    }
+   ]
+  },
+  "krois2019deep": {
+   "used_for": "image segments judged against six dentists",
+   "quote": "For comparison, six dentists assessed the image segments for PBL.",
+   "location": "abstract, PMID 31186466",
+   "depth": "abstract"
+  }
+ },
+ "absence_checks": {
+  "date": "2026-12-14",
+  "how": "the full text of each article was searched for the patterns listed, and the dataset and annotation sections were read",
+  "DENTEX (arXiv 2305.19112)": "kappa, agreement, multi-rater: no figure; the article says annotations were verified by one expert and not made by several raters",
+  "Ningxia (PMC11031544)": "kappa, agreement, consisten-, discrepan-: no agreement figure",
+  "CariesXrays (AAAI 2024 PDF)": "dentist, radiologist, expert, annotator, kappa, inter-, hospital, collected from, ethic, consent, licen-: 'annotated by dental professionals' only; no number, hospital, agreement figure, ethics statement or licence",
+  "BRAR (s41597-025-06400-y)": "measurement error, repeatability, reproducibility, intraclass, ICC, Bland: no measurement error; agreement is Cohen's kappa 0.88"
+ }
+}

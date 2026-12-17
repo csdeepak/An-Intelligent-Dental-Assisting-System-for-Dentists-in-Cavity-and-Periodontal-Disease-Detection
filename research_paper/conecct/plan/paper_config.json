@@ -1,0 +1,24 @@
+{
+ "mode": "restructure",
+ "audience_mode": "B",
+ "audience_description": "Engineering and machine-learning conference reviewers who know deep learning and basic statistics, but not dentistry, FDI numbering or these datasets",
+ "venue": "IEEE-style Indian conference, six pages; CONECCT 2027 or ICICI 2027, undecided",
+ "deliverable": "six-page IEEE conference paper, research_paper/paper_conecct.md",
+ "paper_type": "empirical",
+ "citation_style": "IEEE",
+ "languages": [
+  "en"
+ ],
+ "length_limit_words": 4300,
+ "oversight": "FULL",
+ "no_experiments": false,
+ "contamination_cutoff_year": 2024,
+ "budget": {
+  "max_web_queries": 40,
+  "max_sources": 30,
+  "est_tokens": null,
+  "worst_case_round_trips": 2
+ },
+ "confirmed_by": "project user, in chat",
+ "confirmed_at": "2026-12-14 (approved the plan with 'Yes, full plan' and the outline with 'Approve outline')"
+}

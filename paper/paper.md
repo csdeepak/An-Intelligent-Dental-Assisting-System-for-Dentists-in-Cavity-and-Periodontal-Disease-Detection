@@ -1,6 +1,6 @@
 # What a Tooth-Level Caries Score Cannot Tell You: Positional Priors, Image-Blind Baselines and External Validation in Panoramic Dental Screening
 
-[ASK AUTHOR: author names, affiliations and e-mail addresses]
+<!-- authors: paper/authors.tex -->
 
 ## Abstract
 
@@ -262,9 +262,5 @@ The theory of Section III was formulated after the measurements, so Table 7 is a
 ## IX. Conclusion
 
 A tooth-level caries score mixes what a system sees with where caries usually is. Its image-blind part has a closed form, here the eight first and second molars; our pipeline sat above, level with and below it on three cohorts, and a lesion detector led it on four pooled external sites with fewer flags. The floor differs between populations, so the score should travel with an image-blind row and per-site results.
-
-## Acknowledgment
-
-[ASK AUTHOR: confirm wording] Drafted with the Research Communication Engine and Claude Opus 5.5 from the project's saved artifacts; the authors are responsible for its content.
 
 ## References

@@ -1,0 +1,124 @@
+{
+ "packet_id": "pkt-aa8097f2",
+ "answers": {
+  "Q1": {
+   "answer": "Panoramic dental X-ray systems that report findings tooth by tooth can score well simply because decay usually sits on the first and second molars. The paper asks whether reported caries and bone-loss estimates come from the image or from that prior knowledge, which a normal score does not reveal.",
+   "locations": [
+    "Abstract",
+    "I para 1-2",
+    "VII"
+   ],
+   "confidence": 5
+  },
+  "Q2": {
+   "answer": "A system that charts findings in advance is useful only if its findings come from the image. Similar shortcuts in chest radiography, VQA and NLI looked good on benchmarks and failed harder tests. The consequence for a dental patient or dentist of a prior-driven system (missed unusual lesions, over-flagged molars) is never stated; I inferred it.",
+   "locations": [
+    "I para 1 last sentences",
+    "I para 3"
+   ],
+   "confidence": 3,
+   "missing": "A stated, concrete consequence of relying on the prior in dental charting."
+  },
+  "Q3": {
+   "answer": "Dental papers report high scores, seldom test externally, and (as far as the authors noticed in their own 117-paper review) do not report a baseline that withholds the image. The authors say their review did not record baselines as a field, so this gap is an impression and not a count.",
+   "locations": [
+    "I para 3"
+   ],
+   "confidence": 4,
+   "missing": "A systematic count of papers with or without an image-blind baseline."
+  },
+  "Q4": {
+   "answer": "They built a six-stage panoramic X-ray pipeline (tooth detection, FDI numbering, caries by crop classifier or by lesion detector, caries grade, abnormality flag, record and overlay). They derived the F1-optimal fixed list of tooth codes (eight molars, fitted on 78 DENTEX training images) and scored both caries systems beside it, with paired radiograph-level bootstrap intervals, on DENTEX, CariesXrays and four Ningxia test sets. Separately they trained a whole-radiograph ResNet18 on BRAR to estimate bone loss at the worst tooth and compared it with median regressions on age and sex in a test fixed in advance.",
+   "locations": [
+    "I contributions",
+    "II",
+    "III-A to III-E",
+    "Table 1"
+   ],
+   "confidence": 4,
+   "missing": "Operating thresholds of the two caries systems and where they were set; how the constant treats teeth that the detector finds but numbers wrongly on Ningxia."
+  },
+  "Q5": {
+   "answer": "The constant is the best F1 answer that uses only prevalence, so beating it is the minimum evidence that the image is used. Lesion agreement was used because external cohorts lack per-tooth records. Radiographs were resampled because teeth in one image are not independent. The lesion detector was tried because repairs to the crop classifier did not help and having to place a box was expected to make position guessing costly. Age and sex are the image-free priors for bone loss.",
+   "locations": [
+    "III-B",
+    "III-C",
+    "III-D",
+    "IV-B para 3",
+    "IV-C para 1",
+    "III-E"
+   ],
+   "confidence": 4,
+   "missing": "Why an F1-optimal set is the right comparator for lesion agreement, a measure that F1 optimality does not address."
+  },
+  "Q6": {
+   "answer": "(1) Detection and numbering on Tufts, UFBA-425 and DENTEX. (2) F1 of both caries systems, the constant (three variants) and two vision-language models on 164 DENTEX images. (3) Lesion agreement of classifier, constant and lesion detector on DENTEX, CariesXrays and four Ningxia sites, pooled as fixed and as random. (4) A check of classifier scores by tooth type and three repairs on 34 radiographs. (5) An ablation of the lesion detector's training data. (6) Stage 4 abnormality flags. (7) Bone loss on 197 held-out BRAR patients against four priors, three seeds, plus exploratory thresholds. (8) Caries grade against a position prior.",
+   "locations": [
+    "IV-A to IV-E",
+    "Tables 1-4",
+    "Figure 1"
+   ],
+   "confidence": 4
+  },
+  "Q7": {
+   "answer": "Lesion detector +9.28 points [+4.72, +13.73] over the constant in lesion agreement on the pooled Ningxia sites with 4.35 against 7.15 flags per image. Crop classifier not separable from the constant there (+0.89 [-3.86, +5.57]) and 22.42 points behind on CariesXrays. On DENTEX F1 the classifier's 4.27-point lead falls to 0.41 [-2.24, +3.14] when the constant is limited to detected molars. Bone loss MAE 0.104 against 0.136 for age and sex, difference -0.032 [-0.047, -0.017].",
+   "locations": [
+    "IV-B",
+    "IV-C",
+    "IV-D",
+    "Tables 2-4"
+   ],
+   "confidence": 5
+  },
+  "Q8": {
+   "answer": "That this one crop classifier cannot be relied on to do better than a fixed molar list outside its development data; that on these four particular test sets, with these detectors, the lesion detector covers more marked lesions than the list while flagging fewer teeth; and that at one hospital an image model predicts worst-tooth bone loss with lower average error than age and sex, mainly for advanced loss.",
+   "locations": [
+    "IV-B",
+    "IV-C",
+    "IV-D",
+    "V"
+   ],
+   "confidence": 4
+  },
+  "Q9": {
+   "answer": "Not that the lesion detector will lead at a new site, nor that locating lesions (as opposed to new training data) caused the lead; not that Ningxia is an untouched external test, since its results informed model choice; not specificity; not periodontitis diagnosis; not what the bone-loss model reads; not any benefit for mild bone loss; not clinical usefulness.",
+   "locations": [
+    "II para 2",
+    "IV-C para 2",
+    "IV-D",
+    "V",
+    "VI"
+   ],
+   "confidence": 5
+  },
+  "Q10": {
+   "answer": "The practice of scoring tooth-level findings beside a computable image-blind constant, with the demonstration that a standard crop classifier fails to beat it on external data. The lesion detector and the bone-loss test read as secondary applications of the same question.",
+   "locations": [
+    "I contributions",
+    "V 'What to report'",
+    "VII"
+   ],
+   "confidence": 4,
+   "missing": "The paper lists four contributions of equal rank and does not say which is primary."
+  },
+  "Q11": {
+   "answer": "Ningxia results entered model selection; the lead is not shown for a new site; task and training data changed together; lesion agreement ignores false alarms; DENTEX is in-domain; CariesXrays split is by image and is the detector's validation set; no healthy controls; the tooth detector broke its own adoption rule; bone loss rests on one hospital and device, with the gain almost all in one image format; pre-registrations are commits in the authors' own repository; no dentist or patient evaluation.",
+   "locations": [
+    "II para 2",
+    "III-C",
+    "IV-C para 2",
+    "VI"
+   ],
+   "confidence": 5
+  },
+  "Q12": {
+   "answer": "Before believing a tooth-level caries score, compare it with a fixed list of the eight first and second molars. A standard classifier could not beat that list on outside data; a lesion detector did on four sites, with caveats.",
+   "locations": [
+    "Abstract",
+    "V",
+    "VII"
+   ],
+   "confidence": 5
+  }
+ }
+}
