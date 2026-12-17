@@ -1,0 +1,17 @@
+# Final-review video: rendered media, licensed image data and caches stay local.
+# The sources that rebuild everything (scripts, narration, composition, timeline) are tracked.
+*.mp4
+*.wav
+*.jpg
+*.png
+work/voice/
+work/stills/
+work/chrome-profile*/
+work/parts/
+work/site/assets/
+work/site/data.js
+work/*_log.txt
+work/x264pass*
+
+# render progress logs
+work/render_log_*.txt

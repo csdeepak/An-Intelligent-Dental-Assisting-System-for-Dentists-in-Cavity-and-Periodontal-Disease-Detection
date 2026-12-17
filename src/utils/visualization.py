@@ -43,10 +43,11 @@ def plot_overlap_distribution(overlaps, threshold, save_path=None):
     Plot overlap score distribution with threshold line.
 
     Args:
-        overlaps: Array of overlap scores
+        overlaps: Overlap scores, as an array or any sequence of numbers
         threshold: Current decision threshold
         save_path: Optional path to save figure
     """
+    overlaps = np.asarray(overlaps, dtype=float)   # a list cannot be compared with a float below
     fig, axes = plt.subplots(1, 3, figsize=(18, 5))
 
     axes[0].hist(overlaps, bins=50, color='steelblue',

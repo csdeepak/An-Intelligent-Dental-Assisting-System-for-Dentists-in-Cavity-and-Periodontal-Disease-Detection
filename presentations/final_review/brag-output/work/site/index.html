@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Capstone Final Review — PW26_MHR_06</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="blobA"></div><div class="blob" id="blobB"></div>
+
+  <!-- chrome -->
+  <div id="hdr"><div class="num">1</div><div class="lab">The problem</div></div>
+  <div id="nav"><span>Problem</span><span>Prior work</span><span>Approach</span><span>Results</span><span>Outcome</span></div>
+  <div id="source"></div>
+  <div id="prog"><div id="progFill"></div></div>
+
+  <!-- 01 TITLE ================================================================== -->
+  <section class="scene" id="s01_title" data-source="Radiograph: DENTEX test_0 (CC BY-NC-SA 4.0)">
+    <div class="wrap">
+      <img class="logo" src="assets/tpl_s3_83.png" style="left:1753px;top:54px" data-at="0.2" data-fx="fade">
+      <div class="abs kick" style="left:96px;top:250px" data-at="0.3">Capstone Final Review · UE23CS441A · PW26_MHR_06</div>
+      <div class="abs h1" style="left:96px;top:300px;width:840px" data-at="0.55" data-d="0.9" data-dy="34">Reading the<br>radiograph</div>
+      <div class="abs lead" style="left:96px;top:520px;width:780px" data-at="dental">An intelligent dental assisting system for cavity and periodontal disease detection</div>
+      <div class="abs" style="left:96px;top:660px;display:flex;gap:14px" data-at="tooth">
+        <span class="chip o">6 stages</span><span class="chip">one record per tooth</span><span class="chip">1.70 s on a CPU</span>
+      </div>
+      <div class="abs small" style="left:96px;top:820px;width:860px;font-size:21px" data-at="1.3" data-fx="fade">Archana · AVSN Sai Srujan · Chennupati Gunadeep · C S Deepak<br>Guide: Dr. Mamatha H R · PES University</div>
+      <div class="xray" id="t_xray" style="left:960px;top:300px;width:864px;height:402px" data-at="0.4" data-fx="left" data-dx="60">
+        <img src="assets/opg.jpg"><div class="scan" id="t_scan"></div>
+      </div>
+      <div class="abs sub" style="left:960px;top:730px;width:864px;font-size:22px" data-at="reads#1">It finds every tooth, numbers it, and reports caries — and proves it reads the image.</div>
+    </div>
+  </section>
+
+  <!-- 02 PROBLEM ================================================================ -->
+  <section class="scene" id="s02_problem" data-source="Radiograph: DENTEX test_0 (CC BY-NC-SA 4.0)">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="0.3">One image. Every tooth.</div>
+      <div class="xray" id="p_xray" style="left:96px;top:250px;width:1260px;height:586px" data-at="0.5" data-fx="fade">
+        <img src="assets/opg.jpg"><svg id="p_svg" viewBox="0 0 2829 1316"></svg><div class="mag" id="p_mag"></div>
+      </div>
+      <div class="card stat abs" style="left:1410px;top:250px;width:414px" data-at="exposure"><div class="v">1 exposure</div><div class="l">every tooth and both jaws, at a low dose of about 7 µSv</div></div>
+      <div class="card stat abs" style="left:1410px;top:460px;width:414px" data-at="thirty-two"><div class="v">32 teeth</div><div class="l">charted by eye, one at a time</div></div>
+      <div class="cardS stat abs" style="left:1410px;top:670px;width:414px" data-at="faint"><div class="v" style="color:var(--steelD);font-size:48px">A faint shadow</div><div class="l">is all early caries leaves on the image</div></div>
+    </div>
+  </section>
+
+  <!-- 03 GOAL =================================================================== -->
+  <section class="scene" id="s03_goal" data-source="Record: tooth 45 of the demo run (opg-report/1.7)">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="goal">A second reader</div>
+      <div class="xray" style="left:96px;top:262px;width:800px;height:372px" data-at="From" data-fx="fade">
+        <img src="assets/opg.jpg"><svg id="g_svg" viewBox="0 0 2829 1316"></svg>
+      </div>
+      <div class="card rec abs" style="left:960px;top:250px;width:864px" data-at="record" data-fx="left" data-dx="50">
+        <div class="h3" style="margin-bottom:16px">One record per tooth</div>
+        <div class="rrow" data-at="where"><div class="k">Where</div><div class="v" id="g_box"></div></div>
+        <div class="rrow" data-at="number"><div class="k">FDI number</div><div class="v"><b>45</b><small>lower right · second premolar</small></div></div>
+        <div class="rrow" data-at="caries"><div class="k">Caries</div><div class="v" id="g_car"></div></div>
+        <div class="rrow" data-at="severity"><div class="k">Severity</div><div class="v" id="g_sev"></div></div>
+      </div>
+      <div class="abs" style="left:96px;top:690px;display:flex;gap:14px">
+        <span class="chip o" data-at="seconds">In seconds</span><span class="chip" data-at="laptop">On an ordinary laptop</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SURVEY ================================================================= -->
+  <section class="scene" id="s04_survey" data-source="Our survey paper · Phase 3 report Ch. 3">
+    <div class="wrap">
+      <div class="abs kick" style="left:96px;top:160px" data-at="survey">Our survey</div>
+      <div class="abs" style="left:88px;top:190px;font-family:var(--disp);font-size:250px;line-height:1;color:var(--oliveD)" data-at="forty-seven" data-fx="count" data-to="47" data-dec="0" data-d="1.0">47</div>
+      <div class="abs lead" style="left:96px;top:450px;width:720px" data-at="studies">deep-learning studies on panoramic and dental radiographs</div>
+      <div class="abs" style="left:110px;top:600px;width:660px;height:300px" id="years" data-at="from2021to2026" data-fx="fade"></div>
+      <div class="card tile abs" style="left:900px;top:170px;width:452px;height:214px" data-at="caries"><span class="c">C1</span><div class="n">18 papers</div><div class="t">Caries detection & severity</div><div class="i">the largest group</div></div>
+      <div class="card tile abs" style="left:1372px;top:170px;width:452px;height:214px" data-at="periodontal"><span class="c">C2</span><div class="n">15 papers</div><div class="t">Periodontal disease & bone loss</div><div class="i">bone-level and staging methods</div></div>
+      <div class="card tile abs" style="left:900px;top:404px;width:452px;height:214px" data-at="multi-task"><span class="c">C3</span><div class="n">7 papers</div><div class="t">Multi-task & end-to-end OPG</div><div class="i">several findings at once</div></div>
+      <div class="card tile abs" style="left:1372px;top:404px;width:452px;height:214px" data-at="explainable"><span class="c">C4</span><div class="n">3 of 47</div><div class="t">Explainable AI</div><div class="i">Grad-CAM and attention maps</div></div>
+      <div class="card tile abs" style="left:900px;top:638px;width:452px;height:214px" data-at="datasets"><span class="c">C5</span><div class="n">5 public sets</div><div class="t">Datasets & validation</div><div class="i">DENTEX, Tufts, CariesXrays …</div></div>
+      <div class="card tile abs" style="left:1372px;top:638px;width:452px;height:214px" data-at="numbering"><span class="c">C6</span><div class="n">4 papers</div><div class="t">Segmentation & numbering</div><div class="i">pooled sensitivity 0.92</div></div>
+    </div>
+  </section>
+
+  <!-- 05 PAPERS ================================================================= -->
+  <section class="scene" id="s05_papers" data-source="Figures reproduced from the cited papers · values as verified in the Phase 3 report §3.2–3.3">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="strong">Strong on single tasks</div>
+      <div class="card paper" style="left:96px" data-at="Attention-based" data-dy="40">
+        <div class="th"><img src="assets/p2_2_01_yolov7_cbam.jpg"></div>
+        <div class="who">Ayhan et al., 2025</div><div class="ven">BMC Oral Health</div>
+        <div class="key">F1 0.830</div><div class="what">YOLOv7 with CBAM attention finds caries hidden under crowns and bridges.</div>
+      </div>
+      <div class="card paper" style="left:537px" data-at="U-Nets" data-dy="40">
+        <div class="th"><img src="assets/p2_2_07_unet_pediatric.jpg"></div>
+        <div class="who">Asci et al., 2024</div><div class="ven">Children (MDPI)</div>
+        <div class="key">F1 0.8675</div><div class="what">A U-Net segments caries across 6,075 children's panoramic radiographs.</div>
+      </div>
+      <div class="card paper" style="left:978px" data-at="CariesXrays" data-dy="40">
+        <div class="th"><div class="st">6,000</div></div>
+        <div class="who">Chen et al., 2024 — CariesXrays</div><div class="ven">AAAI</div>
+        <div class="key">AP50 84.1</div><div class="what">A public benchmark: 6,000 OPGs with 13,783 expert lesion boxes.</div>
+      </div>
+      <div class="card paper" style="left:1419px" data-at="numbering" data-dy="40">
+        <div class="th"><div class="st">0.98</div></div>
+        <div class="who">Tuzoff et al., 2019</div><div class="ven">Dentomaxillofacial Radiology</div>
+        <div class="key">Expert level</div><div class="what">Tooth numbering sensitivity of 0.98 on detected teeth.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 GAPS / MATRIX ========================================================== -->
+  <section class="scene" id="s06_gaps" data-source="Capability comparison: Phase 3 report Table 3.1 (as reported in each study's abstract)">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="0.3">Six capabilities, one system</div>
+      <div class="stamp" id="m_stamp" style="left:1500px;top:128px" data-at="six#1" data-fx="stamp">All six ✓</div>
+      <div class="mx" id="mx"></div>
+    </div>
+  </section>
+
+  <!-- 07 FLOOR ================================================================== -->
+  <section class="scene" id="s07_floor" data-source="Closed-form constant: research_paper/paper.md §III-B (Lipton et al., 2014)">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="baseline">The image-blind floor</div>
+      <div class="abs" id="chart" style="left:96px;top:290px;width:900px;height:220px" data-at="Caries" data-fx="fade"></div>
+      <div class="abs sub" style="left:96px;top:520px;width:900px" data-at="eight">The same eight molars, named in every image — without looking at it.</div>
+      <div class="cardS abs" style="left:96px;top:620px;width:900px;height:200px;padding:30px 34px" data-at="scores">
+        <div style="display:flex;align-items:baseline;gap:26px"><div class="midnum" style="color:var(--steelD)">F1 0.320</div>
+        <div class="lead" style="font-size:27px">on 164 scored DENTEX images —<br>a score earned from position alone</div></div>
+      </div>
+      <div class="card abs" style="left:1060px;top:290px;width:764px;height:530px;padding:36px 40px">
+        <div class="kick" style="color:var(--sage)" data-at="derived">Derived in closed form</div>
+        <div class="fx" style="margin-top:34px" data-at="derived +0.3">F1(S) = 2 · Σ n<sub>c</sub> ⁄ ( |S| · N + P )</div>
+        <div class="lead" style="margin-top:30px;text-align:center;font-size:29px" data-at="closed">add tooth code c only if &nbsp;<b>p<sub>c</sub> &gt; ½ · F1</b></div>
+        <div class="sub" style="margin-top:22px;text-align:center" data-at="form">→ the optimal list is exactly {16, 17, 26, 27, 36, 37, 46, 47}</div>
+        <div class="chip o" style="position:absolute;left:40px;right:40px;bottom:36px;justify-content:center;font-size:27px;padding:16px" data-at="clear" data-fx="pop">Every result we report must clear it</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 PIPELINE =============================================================== -->
+  <section class="scene" id="s08_pipeline" data-source="Pipeline: scripts/run_inference.py · models/README.md · research_paper/paper.md Fig. 3">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="six">Six stages, one per-tooth report</div>
+      <div class="card node" id="n1" style="left:96px" data-at="YOLO"><div class="badge">1</div><div class="nm">Detect</div><div class="md">YOLOv11l · 25.31 M</div><div class="ds">finds every tooth; trained on three public corpora</div></div>
+      <div class="card node" id="n2" style="left:388px" data-at="ResNet"><div class="badge">2</div><div class="nm">Number</div><div class="md">ResNet-18 · 11.19 M</div><div class="ds">32 FDI codes, plus box position</div>
+        <div class="chip o" style="margin-top:14px;font-size:18px;padding:7px 14px" data-at="Hungarian" data-fx="pop">Hungarian: no code twice</div></div>
+      <div class="card node" id="n3" style="left:680px" data-at="lesion"><div class="badge">3a</div><div class="nm">Caries</div><div class="md">YOLOv11l lesion detector</div><div class="ds">reads the whole image; each lesion goes to its tooth</div></div>
+      <div class="card node" id="n4" style="left:972px" data-at="second"><div class="badge">3b</div><div class="nm">Severity</div><div class="md">ResNet-18</div><div class="ds">caries or deep caries</div></div>
+      <div class="card node" id="n5" style="left:1264px" data-at="abnormality"><div class="badge">4</div><div class="nm">Flag</div><div class="md">ResNet-18</div><div class="ds">learned from expert abnormality masks</div></div>
+      <div class="card node" id="n6" style="left:1556px" data-at="last"><div class="badge">5–6</div><div class="nm">Report</div><div class="md">JSON + overlay</div><div class="ds">one record per tooth, with hash-pinned models</div></div>
+      <div class="wire" style="left:227px;width:1460px;top:712px" data-at="YOLO" data-fx="fade"></div>
+      <div class="packet" id="packet" style="top:700px"></div>
+      <div class="abs" style="left:96px;top:790px;display:flex;gap:14px" data-at="report">
+        <span class="chip o">95.34 M parameters</span><span class="chip">1.70 s per OPG</span><span class="chip">CPU only — no GPU</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 DEMO =================================================================== -->
+  <section class="scene" id="s09_demo" data-source="Demo run, 8 Dec 2026 · DENTEX test_0, held out (CC BY-NC-SA 4.0)">
+    <div class="wrap">
+      <div class="xray" style="left:96px;top:150px;width:1340px;height:623px" data-at="0.3" data-fx="fade">
+        <div id="d_zoom" style="position:absolute;inset:0"><img src="assets/opg.jpg"><svg id="d_svg" viewBox="0 0 2829 1316"></svg></div>
+      </div>
+      <div class="abs" style="left:96px;top:800px;display:flex;gap:14px;align-items:center" data-at="Four">
+        <span class="chip" style="background:var(--oliveL);border-color:var(--oliveL)">flagged for caries</span>
+        <span class="chip" style="border-style:dashed">expert caries outline</span>
+        <span class="small">Held-out image · shipped pipeline · laptop CPU</span>
+      </div>
+      <div class="abs" style="left:1480px;top:150px;width:344px">
+        <div class="card counter" data-at="Thirty"><div class="v" data-at="Thirty" data-fx="count" data-to="30" data-dec="0" data-d="1.2">30</div><div class="l">teeth detected</div></div>
+        <div class="card counter" data-at="distinct"><div class="v">30</div><div class="l">distinct FDI numbers</div></div>
+        <div class="card counter" data-at="duplicates"><div class="v">0</div><div class="l">duplicates</div></div>
+        <div class="cardO counter" data-at="Four"><div class="v">4</div><div class="l">teeth flagged for caries</div></div>
+        <div class="cardO counter" data-at="expert-marked"><div class="v" style="font-size:44px">✓ 26 · ✓ 45</div><div class="l">expert-marked caries found; 45 graded deep</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 REPORT ================================================================= -->
+  <section class="scene" id="s10_report" data-source="opg-report/1.7 from the demo run · app.py (Streamlit) · Dockerfile">
+    <div class="wrap">
+      <div class="abs kick" style="left:96px;top:150px" data-at="0.3">Tooth 45 · structured record</div>
+      <div class="card abs" style="left:96px;top:200px;width:770px;height:660px" data-at="0.4" data-fx="fade">
+        <div class="code" id="json" data-at="structured" data-fx="type" data-d="3.4"></div>
+      </div>
+      <div class="browser" style="left:910px;top:200px;width:914px;height:571px" data-at="model" data-fx="left" data-dx="60">
+        <div class="bar"><i></i><i></i><i></i><span>localhost:8501 · OPG Pipeline — Deployment Demo</span></div>
+        <img src="assets/app_demo_main.png" style="width:100%;display:block">
+      </div>
+      <div class="abs" style="left:910px;top:806px;display:flex;gap:12px;flex-wrap:wrap;width:914px">
+        <span class="chip o" data-at="seconds">1.70 s per image</span><span class="chip" data-at="laptop">laptop CPU</span>
+        <span class="chip" data-at="browser">browser demo</span><span class="chip" data-at="Docker">Docker container</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 FLOOR RESULT =========================================================== -->
+  <section class="scene" id="s11_floor" data-source="FDI-set F1: docs/results/model_metrics.md · research_paper/paper.md Table 5">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="results">Clearing the image-blind floor</div>
+      <div class="abs sub" style="left:96px;top:216px" data-at="On">FDI-set F1 · 164 leak-free DENTEX images · 477 carious teeth</div>
+      <div class="hlab" style="left:96px;top:342px" data-at="On">Image-blind constant · 8 molars</div>
+      <div class="hbar" style="left:560px;top:330px;width:405px;background:var(--steelL)" data-at="On +0.2" data-fx="grow"></div>
+      <div class="hval" style="left:985px;top:338px" data-at="On +0.6" data-fx="fade">0.320</div>
+      <div class="hlab" style="left:96px;top:452px" data-at="hundred">Constant on the detected molars</div>
+      <div class="hbar" style="left:560px;top:440px;width:453px;background:var(--steel)" data-at="hundred +0.2" data-fx="grow"></div>
+      <div class="hval" style="left:1033px;top:448px" data-at="hundred +0.6" data-fx="fade">0.358</div>
+      <div class="hlab" style="left:96px;top:562px" data-at="images">Crop classifier (ours, comparison arm)</div>
+      <div class="hbar" style="left:560px;top:550px;width:459px;background:var(--sage)" data-at="images +0.2" data-fx="grow"></div>
+      <div class="hval" style="left:1039px;top:558px" data-at="images +0.6" data-fx="fade">0.362</div>
+      <div class="hlab" style="left:96px;top:672px;font-weight:700;color:var(--oliveD)" data-at="lesion">Lesion detector (ours, default)</div>
+      <div class="hbar" style="left:560px;top:660px;width:631px;background:var(--olive)" data-at="lesion +0.3" data-fx="grow" data-d="1.4"></div>
+      <div class="hval" style="left:1211px;top:668px;color:var(--oliveD)" data-at="zero" data-fx="count" data-from="0" data-to="0.498" data-dec="3" data-d="1.5">0.498</div>
+      <div class="abs" style="left:1012px;top:418px;width:0;height:338px;border-left:3px dashed var(--steelD)" data-at="floor" data-fx="fade"></div>
+      <div class="abs small" style="left:880px;top:770px;width:270px;text-align:center;color:var(--steelD);font-weight:600" data-at="floor">best image-blind floor</div>
+      <div class="cardO abs" style="left:1420px;top:320px;width:404px;height:430px;padding:36px 34px" data-at="clearing">
+        <div class="bignum" style="font-size:112px" data-at="clearing" data-fx="count" data-from="0" data-to="13.94" data-dec="2" data-pre="+" data-d="1.6">+13.94</div>
+        <div class="lead" style="font-size:27px;margin-top:14px">F1 points above the best image-blind floor</div>
+        <div class="sub" style="margin-top:24px;font-size:23px" data-at="interval">95% CI [+9.63, +18.15] — entirely above zero</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 VLM ==================================================================== -->
+  <section class="scene" id="s12_vlm" data-source="Qwen2.5-VL zero-shot on the same 164 images: docs/results/model_metrics.md">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="0.3">Twice the score, a fraction of the size</div>
+      <div class="cardS abs" style="left:96px;top:260px;width:700px;height:620px;padding:36px 40px" data-at="thirty-three-billion-parameter">
+        <div class="h3">Qwen2.5-VL-32B <span class="small">zero-shot</span></div>
+        <div class="midnum" style="color:var(--steelD);margin-top:22px">33.45 B</div><div class="sub">parameters · data-centre GPU (H100, 70 GB)</div>
+        <div class="abs" style="left:40px;top:236px;width:620px">
+          <div class="small" style="font-weight:600">FDI-set F1</div>
+          <div style="position:relative;height:56px;margin-top:8px"><div class="hbar" style="left:0;top:0;width:230px;height:56px;background:var(--steel)" data-at="vision-language" data-fx="grow"></div>
+          <div class="hval" style="left:246px;top:6px">0.246</div></div>
+        </div>
+        <div class="abs" style="right:40px;bottom:32px;width:262px;height:262px;background:var(--steel);opacity:.85;border-radius:6px" data-at="hundred" data-fx="pop"></div>
+      </div>
+      <div class="cardO abs" style="left:1124px;top:260px;width:700px;height:620px;padding:36px 40px" data-at="pipeline">
+        <div class="h3">Our pipeline</div>
+        <div class="midnum" style="margin-top:22px">95.34 M</div><div class="sub">parameters · laptop CPU</div>
+        <div class="abs" style="left:40px;top:236px;width:620px">
+          <div class="small" style="font-weight:600">FDI-set F1</div>
+          <div style="position:relative;height:56px;margin-top:8px"><div class="hbar" style="left:0;top:0;width:465px;height:56px;background:var(--olive)" data-at="pipeline +0.2" data-fx="grow"></div>
+          <div class="hval" style="left:481px;top:6px;color:var(--oliveD)">0.498</div></div>
+        </div>
+        <div class="abs" style="right:40px;bottom:32px;width:14px;height:14px;background:var(--olive);border-radius:2px" data-at="hundred" data-fx="pop"></div>
+        <div class="abs small" style="left:40px;bottom:28px;width:400px" data-at="smaller">squares drawn to scale by parameter count →</div>
+      </div>
+      <div class="abs" style="left:816px;top:400px;width:308px;text-align:center" data-at="doubles" data-fx="pop">
+        <div class="bignum" style="font-size:150px">2×</div><div class="sub">the F1 score</div>
+      </div>
+      <div class="abs" style="left:816px;top:660px;width:308px;text-align:center" data-at="smaller" data-fx="pop">
+        <div class="midnum" style="font-size:64px;color:var(--sageD)">351×</div><div class="sub">smaller</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 EXTERNAL =============================================================== -->
+  <section class="scene" id="s13_external" data-source="Lesion agreement: docs/results/model_metrics.md · Ningxia never trained or tuned on">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="lead">The lead holds at unseen hospitals</div>
+      <div class="abs" style="left:96px;top:270px;width:400px">
+        <div class="kick" style="color:var(--sage)" data-at="four">Ningxia · external</div>
+        <div class="card" style="margin-top:16px;padding:18px 24px;font-size:25px" data-at="four"><span style="color:var(--olive)">●</span>&nbsp; Ningxia test1</div>
+        <div class="card" style="margin-top:12px;padding:18px 24px;font-size:25px" data-at="four +0.15"><span style="color:var(--olive)">●</span>&nbsp; Ningxia test2</div>
+        <div class="card" style="margin-top:12px;padding:18px 24px;font-size:25px" data-at="four +0.3"><span style="color:var(--olive)">●</span>&nbsp; Ningxia test3</div>
+        <div class="card" style="margin-top:12px;padding:18px 24px;font-size:25px" data-at="four +0.45"><span style="color:var(--olive)">●</span>&nbsp; Ningxia test4</div>
+        <div class="small" style="margin-top:18px" data-at="sites">337 images · 1,013 expert lesions · never trained or tuned on</div>
+      </div>
+      <div class="abs" style="left:560px;top:270px;width:640px;height:470px">
+        <div class="small" style="font-weight:600" data-at="finds">Lesion agreement — share of expert lesions found</div>
+        <div class="abs" style="left:70px;top:60px;width:200px;height:410px">
+          <div class="vbar" style="left:0;width:200px;height:310px;background:var(--steel)" data-at="finds" data-fx="growy"></div>
+          <div class="vval" style="bottom:322px" data-at="finds +0.5" data-fx="fade">0.591</div>
+        </div>
+        <div class="abs" style="left:370px;top:60px;width:200px;height:410px">
+          <div class="vbar" style="left:0;width:200px;height:359px;background:var(--olive)" data-at="more" data-fx="growy"></div>
+          <div class="vval" style="bottom:371px;color:var(--oliveD)" data-at="more +0.5" data-fx="fade">0.684</div>
+        </div>
+        <div class="vlab" style="top:484px;left:0;width:340px" data-at="finds">Image-blind constant</div>
+        <div class="vlab" style="top:484px;left:300px;width:340px;font-weight:700;color:var(--oliveD)" data-at="more">Lesion detector</div>
+      </div>
+      <div class="card abs" style="left:560px;top:820px;width:640px;padding:18px 26px" data-at="flagging">
+        <div style="display:flex;align-items:baseline;gap:18px"><span class="sub" style="color:var(--ink2)">teeth flagged</span>
+        <span class="h3" style="color:var(--steelD)">2,410</span><span class="h3">→</span><span class="h3" style="color:var(--oliveD)">1,465</span>
+        <span class="chip o" style="font-size:22px;padding:6px 16px" data-at="fewer" data-fx="pop">39% fewer</span></div>
+      </div>
+      <div class="cardO abs" style="left:1260px;top:270px;width:564px;height:350px;padding:34px 36px" data-at="plus">
+        <div class="bignum" style="font-size:118px" data-at="plus" data-fx="count" data-from="0" data-to="9.28" data-dec="2" data-pre="+" data-d="1.4">+9.28</div>
+        <div class="lead" style="font-size:27px;margin-top:12px">points of lesion agreement, four sites pooled</div>
+        <div class="sub" style="font-size:22px;margin-top:14px">95% CI [+4.72, +13.73]</div>
+      </div>
+      <div class="card abs" style="left:1260px;top:650px;width:564px;height:280px;padding:30px 36px" data-at="CariesXrays">
+        <div class="midnum" data-at="CariesXrays +0.3" data-fx="count" data-from="0" data-to="15.38" data-dec="2" data-pre="+" data-d="1.3">+15.38</div>
+        <div class="lead" style="font-size:26px;margin-top:10px">points on CariesXrays (1,200 images)</div>
+        <div class="sub" style="font-size:22px;margin-top:8px">95% CI [+12.96, +17.73]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 NUMBERING ============================================================== -->
+  <section class="scene" id="s14_numbering" data-source="Tooth numbering, end to end: docs/results/model_metrics.md (multi-corpus detector)">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="Tooth">Tooth identity, end to end</div>
+      <div class="ring" style="left:180px;top:270px" data-at="ninety-nine" data-fx="fade">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e3e6cf" stroke-width="10"/>
+          <circle class="arc" cx="60" cy="60" r="52" fill="none" stroke="#79876e" stroke-width="10" stroke-linecap="round" pathLength="100" data-at="ninety-nine" data-fx="ring" data-to="99.6"/></svg>
+        <div class="rv" data-at="ninety-nine" data-fx="count" data-to="99.6" data-dec="1" data-suf="%">99.6%</div>
+        <div class="rl">of DENTEX teeth<br>detected</div>
+      </div>
+      <div class="ring" style="left:770px;top:270px" data-at="ninety-two" data-fx="fade">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e3e6cf" stroke-width="10"/>
+          <circle class="arc" cx="60" cy="60" r="52" fill="none" stroke="#55613f" stroke-width="10" stroke-linecap="round" pathLength="100" data-at="ninety-two" data-fx="ring" data-to="92.8"/></svg>
+        <div class="rv" data-at="ninety-two" data-fx="count" data-to="92.8" data-dec="1" data-suf="%">92.8%</div>
+        <div class="rl">numbered right end to end<br>DENTEX · 936 teeth</div>
+      </div>
+      <div class="ring" style="left:1360px;top:270px" data-at="seventy-seven" data-fx="fade">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e3e6cf" stroke-width="10"/>
+          <circle class="arc" cx="60" cy="60" r="52" fill="none" stroke="#79909c" stroke-width="10" stroke-linecap="round" pathLength="100" data-at="seventy-seven" data-fx="ring" data-to="77.2"/></svg>
+        <div class="rv" style="color:var(--steelD)" data-at="seventy-seven" data-fx="count" data-to="77.2" data-dec="1" data-suf="%">77.2%</div>
+        <div class="rl">end to end on UFBA-425 —<br>a corpus no model trained on</div>
+      </div>
+      <div class="abs chip o" style="left:735px;top:780px;font-size:26px;padding:14px 28px" data-at="thirty-four" data-fx="pop">58.4% → 92.8% &nbsp;·&nbsp; +34.4 points with the multi-corpus detector</div>
+      <div class="abs small" style="left:96px;top:880px;width:1728px;text-align:center" data-at="seventy-seven +0.4" data-fx="fade">End to end = the tooth is detected and given its exact FDI number · UFBA-425 images widened to panoramic shape · 11,591 teeth</div>
+    </div>
+  </section>
+
+  <!-- 15 TRUST ================================================================== -->
+  <section class="scene" id="s15_trust" data-source="Calibration and abstention: docs/results/model_metrics.md · PAPER_MATERIAL.md §8.15">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="knows">It knows when to be unsure</div>
+      <div class="card abs" style="left:96px;top:270px;width:840px;height:600px;padding:40px 44px" data-at="Calibration">
+        <div class="kick" style="color:var(--sage)">Calibration · isotonic regression</div>
+        <div class="sub" style="margin-top:8px">expected calibration error (lower is better)</div>
+        <div class="bignum" style="margin-top:30px" data-at="from" data-fx="count" data-from="0.136" data-to="0.043" data-dec="3" data-d="2.6">0.043</div>
+        <div style="position:relative;height:170px;margin-top:40px">
+          <div class="small" style="position:absolute;top:0;left:0">before</div>
+          <div class="hbar" style="left:110px;top:-8px;width:544px;height:44px;background:var(--steel)" data-at="Calibration" data-fx="grow"></div>
+          <div class="hval" style="left:670px;top:-6px;font-size:30px">0.136</div>
+          <div class="small" style="position:absolute;top:80px;left:0">after</div>
+          <div class="hbar" style="left:110px;top:72px;width:172px;height:44px;background:var(--olive)" data-at="four" data-fx="grow"></div>
+          <div class="hval" style="left:298px;top:74px;font-size:30px;color:var(--oliveD)" data-at="four +0.4" data-fx="fade">0.043 &nbsp;<span class="chip o" style="font-size:20px;padding:4px 14px;vertical-align:middle">−68%</span></div>
+        </div>
+      </div>
+      <div class="card abs" style="left:984px;top:270px;width:840px;height:600px;padding:40px 44px" data-at="deferring">
+        <div class="kick" style="color:var(--sage)">Abstention · numbering</div>
+        <div class="sub" style="margin-top:8px">defer the 25% least-confident tooth numbers</div>
+        <div class="bignum" style="margin-top:30px" data-at="lifts" data-fx="count" data-from="93.2" data-to="98.0" data-dec="1" data-suf="%" data-d="1.8">98.0%</div>
+        <div class="sub" style="margin-top:6px" data-at="lifts">accuracy on the teeth it keeps, up from 93.2%</div>
+        <div style="position:relative;height:120px;margin-top:40px">
+          <div class="small" style="position:absolute;top:0;left:0">coverage</div>
+          <div class="abs" style="left:130px;top:-6px;width:600px;height:44px;border-radius:0 12px 12px 0;background:var(--line)"></div>
+          <div class="hbar" style="left:130px;top:-6px;width:450px;height:44px;background:var(--olive)" data-at="deferring" data-fx="grow"></div>
+          <div class="hval" style="left:596px;top:-4px;font-size:30px">75%</div>
+          <div class="chip o abs" style="left:0;top:76px;font-size:22px" data-at="ninety-eight" data-fx="pop">+4.76 points · 95% CI [+3.29, +6.54]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 SEVERITY + BONE ======================================================== -->
+  <section class="scene" id="s16_severity" data-source="Stage 3b and BRAR: docs/results/model_metrics.md · RESULTS_LOG.md">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="Severity">Severity and bone loss</div>
+      <div class="card abs" style="left:96px;top:270px;width:840px;height:620px;padding:40px 44px" data-at="Severity">
+        <div class="kick" style="color:var(--sage)">Caries severity · Stage 3b</div>
+        <div class="sub" style="margin-top:8px">macro-F1, caries vs deep caries · 395 held-out crops</div>
+        <div class="abs" style="left:110px;top:150px;width:260px;height:380px">
+          <div class="vbar" style="left:30px;width:200px;height:164px;background:var(--steel)" data-at="against" data-fx="growy"></div>
+          <div class="vval" style="bottom:176px" data-at="against +0.4" data-fx="fade">0.483</div>
+        </div>
+        <div class="abs" style="left:440px;top:150px;width:260px;height:380px">
+          <div class="vbar" style="left:30px;width:200px;height:262px;background:var(--olive)" data-at="macro-F1" data-fx="growy"></div>
+          <div class="vval" style="bottom:274px;color:var(--oliveD)" data-at="seven" data-fx="count" data-from="0" data-to="0.772" data-dec="3" data-d="1.2">0.772</div>
+        </div>
+        <div class="vlab" style="left:110px;top:540px;width:260px" data-at="against">position prior</div>
+        <div class="vlab" style="left:440px;top:540px;width:260px;font-weight:700;color:var(--oliveD)" data-at="macro-F1">our severity head</div>
+      </div>
+      <div class="card abs" style="left:984px;top:270px;width:840px;height:620px;padding:40px 44px" data-at="radiograph">
+        <div class="kick" style="color:var(--sage)">Bone loss from the OPG alone · BRAR</div>
+        <div class="sub" style="margin-top:8px">AUC for more than one-third bone loss · 197 held-out patients</div>
+        <div class="abs" style="left:110px;top:150px;width:260px;height:380px">
+          <div class="vbar" style="left:30px;width:200px;height:276px;background:var(--steel)" data-at="detects" data-fx="growy"></div>
+          <div class="vval" style="bottom:288px" data-at="detects +0.4" data-fx="fade">0.813</div>
+        </div>
+        <div class="abs" style="left:440px;top:150px;width:260px;height:380px">
+          <div class="vbar" style="left:30px;width:200px;height:305px;background:var(--olive)" data-at="AUC" data-fx="growy"></div>
+          <div class="vval" style="bottom:317px;color:var(--oliveD)" data-at="AUC +0.3" data-fx="count" data-from="0" data-to="0.898" data-dec="3" data-d="1.2">0.898</div>
+        </div>
+        <div class="vlab" style="left:110px;top:540px;width:260px" data-at="detects">age + sex model</div>
+        <div class="vlab" style="left:440px;top:540px;width:260px;font-weight:700;color:var(--oliveD)" data-at="AUC">radiograph model</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17 COMPARE ================================================================ -->
+  <section class="scene" id="s17_compare" data-source="Phase 3 report Ch. 3 and Ch. 9 · research_paper/paper.md">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="Compared">Building on the literature — and beyond it</div>
+      <div class="abs kick" style="left:346px;top:240px;color:var(--steelD)" data-at="Compared">The literature</div>
+      <div class="abs kick" style="left:1026px;top:240px" data-at="Compared">Our project</div>
+      <div class="crow" style="top:282px" data-at="numbering"><div class="a">Numbering</div><div class="l">on detected, cropped teeth</div><div class="ar">→</div><div class="r">end to end, after detection: 92.8%</div></div>
+      <div class="crow" style="top:437px" data-at="external"><div class="a">External tests</div><div class="l">rare, one pooled figure</div><div class="ar">→</div><div class="r">four hospital sites, site by site · pooled +9.28</div></div>
+      <div class="crow" style="top:592px" data-at="measure"><div class="a">Baseline</div><div class="l">none reported</div><div class="ar">→</div><div class="r">image-blind floor in closed form: +13.94</div></div>
+      <div class="crow" style="top:747px" data-at="print"><div class="a">Trust</div><div class="l">Grad-CAM in 3 of 47 papers</div><div class="ar">→</div><div class="r">calibrated confidence and abstention in every report</div></div>
+    </div>
+  </section>
+
+  <!-- 18 OUTCOMES =============================================================== -->
+  <section class="scene" id="s18_outcomes" data-source="transfer.md §1 · Phase 3 report Table 9 · tests/">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="outcome">What the project delivered</div>
+      <div class="cardO out" style="left:96px;top:240px" data-at="working"><div class="ic" style="width:auto;padding:0 18px;font-family:var(--disp)">6</div><div class="t">A working assistant</div><div class="d">six stages · 1.70 s per OPG on a CPU · Streamlit demo and Docker image</div></div>
+      <div class="card out" style="left:685px;top:240px" data-at="survey"><div class="ic" style="width:auto;padding:0 18px;font-family:var(--disp)">47</div><div class="t">A survey paper</div><div class="d">47 studies, a system taxonomy and a research roadmap</div></div>
+      <div class="card out" style="left:1274px;top:240px" data-at="Phase"><div class="ic" style="width:auto;padding:0 18px;font-family:var(--disp)">P3</div><div class="t">The Phase 3 report</div><div class="d">design, methods, results and a user manual</div></div>
+      <div class="cardO out" style="left:96px;top:580px" data-at="paper"><div class="ic" style="font-family:var(--disp)">→</div><div class="t">A research paper</div><div class="d">prepared for IEEE CONECCT 2027</div></div>
+      <div class="card out" style="left:685px;top:580px" data-at="tests"><div class="ic" style="width:auto;padding:0 18px;font-family:var(--disp)">210</div><div class="t">Tests pass</div><div class="d">across the pipeline, the report schema and the data invariants</div></div>
+      <div class="card out" style="left:1274px;top:580px" data-at="verified"><div class="ic" style="width:auto;padding:0 18px;font-family:var(--disp)">215</div><div class="t">of 215 numbers verified</div><div class="d">every manuscript number checked against a saved result</div></div>
+    </div>
+  </section>
+
+  <!-- 19 NEXT =================================================================== -->
+  <section class="scene" id="s19_next" data-source="Phase 3 report Ch. 11 · transfer.md §3">
+    <div class="wrap">
+      <div class="abs h2" style="left:96px;top:136px" data-at="Next">Next</div>
+      <div class="card out" style="left:96px;top:300px;height:280px" data-at="periodontal"><div class="ic" style="font-family:var(--disp)">1</div><div class="t">Periodontal measurement</div><div class="d">bone loss from CEJ and bone-crest landmarks, building on the BRAR model</div></div>
+      <div class="card out" style="left:685px;top:300px;height:280px" data-at="saliency"><div class="ic" style="font-family:var(--disp)">2</div><div class="t">Saliency explanations</div><div class="d">show on the overlay why each tooth was flagged</div></div>
+      <div class="card out" style="left:1274px;top:300px;height:280px" data-at="reader"><div class="ic" style="font-family:var(--disp)">3</div><div class="t">A reader study</div><div class="d">with dentists, in a real reading workflow</div></div>
+    </div>
+  </section>
+
+  <!-- 20 CLOSE ================================================================== -->
+  <section class="scene" id="s20_close" data-source="">
+    <div class="wrap">
+      <img class="logo" src="assets/tpl_s3_83.png" style="left:925px;top:150px;height:110px" data-at="0.2" data-fx="fade">
+      <div class="abs h1" style="left:0;top:330px;width:1920px;text-align:center;font-size:88px" data-at="dental">Reading the radiograph —</div>
+      <div class="abs h1" style="left:0;top:440px;width:1920px;text-align:center;font-size:88px;color:var(--oliveD)" data-at="proves">and proving it.</div>
+      <div class="rule" style="left:900px;top:590px;width:120px" data-at="proves +0.3" data-fx="grow"></div>
+      <div class="abs h3" style="left:0;top:640px;width:1920px;text-align:center" data-at="Thank">Thank you</div>
+      <div class="abs small" style="left:0;top:720px;width:1920px;text-align:center;font-size:22px" data-at="Thank +0.3" data-fx="fade">Archana · AVSN Sai Srujan · Chennupati Gunadeep · C S Deepak — guide Dr. Mamatha H R<br>Team PW26_MHR_06 · UE23CS441A Capstone Project Phase 3 · PES University</div>
+    </div>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
