@@ -8,6 +8,8 @@ here can be settled from the repository.
 1. **Author block** — done 14 Dec 2026 (`paper/authors.tex`, `a691880`). The PDFs were rebuilt with it on
    14 Dec under tectonic with a Times-metric font; `paper/ieee/main.pdf` now runs to 11 pages, because of
    the author block. A pdfLaTeX build is still needed before any upload.
+   The Turnitin copy (`turnitin/paper_no_citations.pdf`) carries no author block since 17 Dec 2026
+   (`tools/build_no_citations.py` strips it).
 2. **[ASK AUTHOR] CPU model** for the 1.70 s/image runtime (Section IV).
 3. **[ASK AUTHOR] Data and code availability** — release decision; a public anchor for the lesion
    detector's pre-registration commit (`ef3f453`, private repository).

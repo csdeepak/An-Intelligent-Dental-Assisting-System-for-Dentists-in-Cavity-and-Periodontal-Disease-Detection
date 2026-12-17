@@ -1,8 +1,8 @@
 """Build a citation-free copy of the paper for a similarity (plagiarism) check, e.g. Turnitin.
 Run from the repo root after build_paper.py. Writes research_paper/turnitin/ only; the real paper is untouched.
 
-Removes every in-text citation marker ([@key] -> nothing) and the reference list; text, numbers,
-tables and figures are otherwise identical to research_paper/paper_clean.md.
+Removes every in-text citation marker ([@key] -> nothing), the reference list and the author block;
+text, numbers, tables and figures are otherwise identical to research_paper/paper_clean.md.
 """
 import re, subprocess, sys
 from pathlib import Path
@@ -11,14 +11,17 @@ R = Path("research_paper"); T = R / "turnitin"; T.mkdir(exist_ok=True)
 md = (R / "paper_clean.md").read_text(encoding="utf-8")
 md = re.sub(r"\s*\[@[\w,]+\]", "", md)
 md = re.sub(r"\n## References\s*$", "\n", md.rstrip() + "\n")
-assert "[@" not in md
+md = md.replace("<!-- authors: paper/authors.tex -->\n\n", "")
+assert "[@" not in md and "authors.tex" not in md
 (T / "paper_no_citations.md").write_text(md, encoding="utf-8")
 
 src = (R / "tools/md_to_ieee_rp.py").read_text(encoding="utf-8")
-src = src.replace('Path("research_paper/paper_clean.md")', 'Path("research_paper/turnitin/paper_no_citations.md")')
-src = src.replace('OUT = Path("research_paper")', 'OUT = Path("research_paper/turnitin")')
-src = src.replace('(OUT / "paper.tex")', '(OUT / "paper_no_citations.tex")')
-src = src.replace('(OUT / "references.bib")', '(OUT / "_unused.bib")')
+for a, b in [('"research_paper/paper_clean.md"', '"research_paper/turnitin/paper_no_citations.md"'),
+             ('OUT = Path("research_paper")', 'OUT = Path("research_paper/turnitin")'),
+             ('(OUT / f"{STEM}.tex")', '(OUT / "paper_no_citations.tex")'),
+             ('(OUT / f"{BIBNAME}.bib")', '(OUT / "_unused.bib")')]:
+    assert src.count(a) == 1, f"md_to_ieee_rp.py changed; patch not applied: {a}"
+    src = src.replace(a, b)
 exec(compile(src, "md_to_ieee_rp(no-citations)", "exec"), {"__name__": "__main__"})
 
 tex_p = T / "paper_no_citations.tex"
@@ -26,7 +29,8 @@ tex = tex_p.read_text(encoding="utf-8")
 tex = tex.replace("\\bstctlcite{IEEEexample:BSTcontrol}\n", "")
 tex = tex.replace("\\bibliographystyle{IEEEtran}\n\\bibliography{references}\n", "")
 tex = tex.replace("\\usepackage{graphicx}", "\\usepackage{graphicx}\n\\graphicspath{{../}}")
-assert "\\cite" not in tex and "\\bibliography" not in tex
+tex = re.sub(r"% \\linebreakand starts.*?\\maketitle", lambda m: "\\author{}\n\\maketitle", tex, count=1, flags=re.S)
+assert "\\cite" not in tex and "\\bibliography" not in tex and "IEEEauthorblock" not in tex
 tex_p.write_text(tex, encoding="utf-8")
 (T / "_unused.bib").unlink(missing_ok=True)
 (T / "IEEEtran.cls").write_bytes((R / "IEEEtran.cls").read_bytes())
